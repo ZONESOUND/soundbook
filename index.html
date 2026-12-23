@@ -427,6 +427,7 @@
 </style>
 </head>
 <body>
+<nav aria-label="內部試用的頁面" style="display:flex;flex-wrap:wrap;align-items:center;gap:2px 14px;margin:0;padding:4px 16px;background:#23284a;color:#cfd5ff;font:500 14px/1.5 system-ui,-apple-system,'PingFang TC','Noto Sans TC',sans-serif"><span style="opacity:.8">內部試用</span><b style="color:#fff;font-weight:800;padding:8px 4px">兩種做法模擬器</b><a href="plans.html" style="color:#cfd5ff;text-decoration:underline;text-underline-offset:3px;padding:8px 4px">需求與方案</a></nav>
 <div class="apb apb-page" id="apb">
 <div class="apb-in">
 
@@ -4676,16 +4677,25 @@ window.BOOK_OPTIONS = {
     $("stale").hidden = !dirty;
   }
 
+  // 每一列三個按鈕給報讀軟體的說明。改名的時候也用這個，名稱才會馬上跟著換
+  function rowLabels(name) {
+    return { playbtn: "試聽〈" + name + "〉", del: "拿掉〈" + name + "〉", grip: "移動〈" + name + "〉。按上下鍵換位置，或直接拖曳" };
+  }
+  function labelRow(li, name) {
+    var L = rowLabels(name), k, b;
+    for (k in L) { b = li.querySelector("." + k); if (b) b.setAttribute("aria-label", L[k]); }
+  }
+
   function renderPad(focus) {
     var ol = $("slist");
     ol.innerHTML = "";
     st.pad.forEach(function (it, i) {
-      var li = el("li", "srow"), t = it.secs ? "約 " + Math.round(it.secs) + " 秒" : "";
+      var li = el("li", "srow"), t = it.secs ? "約 " + Math.round(it.secs) + " 秒" : "", L = rowLabels(esc(it.name));
       li.dataset.id = it.id;
-      li.innerHTML = '<span class="no">' + (i + 1) + '</span><button class="playbtn" type="button" aria-label="試聽〈' + esc(it.name) + '〉">' + ICON.play +
+      li.innerHTML = '<span class="no">' + (i + 1) + '</span><button class="playbtn" type="button" aria-label="' + L.playbtn + '">' + ICON.play +
         '</button><div class="name"><input maxlength="12" autocomplete="off" enterkeyhint="done" aria-label="第 ' + (i + 1) + ' 段的名稱" value="' + esc(it.name) +
-        '"><small data-t="' + t + '">' + t + '</small></div><button class="icon del" type="button" aria-label="拿掉〈' + esc(it.name) + '〉">' + ICON.cross +
-        '</button><button class="icon grip" type="button" aria-label="移動〈' + esc(it.name) + '〉。按上下鍵換位置，或直接拖曳">' + ICON.grip + "</button>";
+        '"><small data-t="' + t + '">' + t + '</small></div><button class="icon del" type="button" aria-label="' + L.del + '">' + ICON.cross +
+        '</button><button class="icon grip" type="button" aria-label="' + L.grip + '">' + ICON.grip + "</button>";
       if (it.fresh) { li.classList.add("fresh"); it.fresh = false; W.setTimeout(function () { li.classList.remove("fresh"); }, 1400); }
       ol.appendChild(li);
     });
@@ -5340,9 +5350,9 @@ window.BOOK_OPTIONS = {
     st.book = D.makeBook(seed, keys);
     st.me = clamp(parseInt((String(st.book.group).match(/\d+/) || ["1"])[0], 10) || 1, 1, GROUPS);
     st.pad = st.book.spreads.map(function (sp) { return soundItem(sp.soundKey); });
+    st.sending = null;                     // 上一本書放到一半的清單不算數：新的書一律用自己的聲音
     commitBook();
     endTrip();
-    st.sending = null;
     st.page = 0; st.pressed = false; st.hint = ""; st.linked = false;
     st.ph = 0; st.wrong = false; st.auto = false; st.paused = false; st.last = {};
     sheetPage = null;
@@ -5456,6 +5466,7 @@ window.BOOK_OPTIONS = {
       var i = padIndex(e.target);
       if (i < 0 || e.target.tagName !== "INPUT") return;
       st.pad[i].name = e.target.value.replace(/\s+/g, " ").trim() || st.pad[i].base;
+      labelRow(e.target.closest(".srow"), st.pad[i].name);
       renderPadState();
     });
     $("slist").addEventListener("change", function (e) {
@@ -5464,6 +5475,8 @@ window.BOOK_OPTIONS = {
     });
     $("slist").addEventListener("keydown", function (e) {
       var g = e.target.closest ? e.target.closest(".grip") : null, i;
+      // 用中文輸入法選字的時候，Enter 是拿來確定選字的，不是打完了（Safari 選完字才送出的那一下 keyCode 是 229）
+      if (e.isComposing || e.keyCode === 229) return;
       if (e.target.tagName === "INPUT" && e.key === "Enter") { e.target.blur(); return; }
       if (!g || (e.key !== "ArrowUp" && e.key !== "ArrowDown")) return;
       e.preventDefault();
