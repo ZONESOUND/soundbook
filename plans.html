@@ -58,7 +58,7 @@
 .plans table{border-collapse:collapse;border-spacing:0}
 .plans th,.plans td{text-align:left;vertical-align:top}
 .plans summary{font-family:inherit}
-.plans ul,.plans ol{list-style:none}
+.plans ul,.plans ol,.plans li{list-style:none}
 .plans h1,.plans h2,.plans h3,.plans h4,.plans h5{font-size:inherit;font-weight:800;line-height:1.4}
 .plans b{font-weight:700;font-style:normal;color:inherit;text-decoration:none}
 .plans button,.plans input{font:inherit;color:inherit;letter-spacing:inherit}
@@ -66,7 +66,7 @@
 .plans button{-webkit-appearance:none;appearance:none;background:none;border:0;border-radius:0;padding:0;margin:0;text-align:inherit;cursor:pointer;touch-action:manipulation;
   box-shadow:none;text-transform:none;text-shadow:none;float:none;opacity:1;min-width:0;width:auto;height:auto;transition:none}
 .plans input{margin:0;padding:0;border:0;float:none}
-.plans svg{max-width:none}
+.plans svg{max-width:none;fill:none;stroke:none}
 .plans button:disabled{cursor:default}
 .plans :focus-visible{outline:3px solid var(--pl-sky);outline-offset:2px;border-radius:5px}
 .plans h2:focus{outline:0}
@@ -114,12 +114,14 @@
 .plans .pl-needlink:hover{text-decoration-color:var(--pl-ink)}
 
 /* 可以打開的說明 */
-.plans .pl-d>summary{display:inline-flex;flex-wrap:wrap;max-width:100%;align-items:center;gap:2px 5px;list-style:none;cursor:pointer;min-height:38px;padding:4px 2px;font-size:calc(var(--pl-u)*14.5);font-weight:700}
+.plans .pl-d>summary{display:inline-flex;flex-wrap:wrap;max-width:100%;align-items:center;gap:2px 5px;list-style:none;cursor:pointer;min-height:38px;padding:4px 2px 4px 22px;position:relative;font-size:calc(var(--pl-u)*14.5);font-weight:700}
 .plans .pl-d>summary::-webkit-details-marker{display:none}
 .plans .pl-d-s{text-decoration:underline;text-underline-offset:4px}
 .plans .pl-d-n{font-size:calc(var(--pl-u)*13.5);font-weight:500;color:var(--pl-soft);margin-left:3px;white-space:normal;min-width:0}
 /* 標題後面的條數很長時自己折到下一行，不要把標題擠成一行一個字（2026-12-23 第 3 次驗收） */
-.plans .pl-d>summary>.pl-d-s{flex:0 1 auto;min-width:min(100%,8em)}
+/* 第四輪：原本的 min-width 用了百分比，短的標題會掉到箭頭下面一行。箭頭改成固定在左邊、不佔位置；標題排第一個，後面的條數放不下就自己折到下一行 */
+.plans .pl-d>summary>.pl-chev{position:absolute;left:2px;top:calc(50% - 7.5px)}
+.plans .pl-d>summary>.pl-d-s{flex:0 1 auto;min-width:0}
 .plans .pl-chev{width:15px;height:15px;transition:transform .15s}
 .plans .pl-d[open]>summary .pl-chev{transform:rotate(90deg)}
 .plans .pl-d-b{padding:2px 0 6px 20px;font-size:calc(var(--pl-u)*15)}
@@ -169,50 +171,50 @@
 .plans .pl-brief-h .pl-d-gloss{margin-left:auto}
 .plans .pl-brief-h .pl-d-gloss[open]{flex:1 1 100%;margin-left:0}
 .plans .pl-brief-h h2{font-size:calc(var(--pl-u)*20);line-height:1.3}
-.plans .pl-brief-h p{font-size:calc(var(--pl-u)*13.5);font-weight:500;color:var(--pl-soft)}
+.plans .pl-brief-h p{font-size:calc(var(--pl-u)*14);font-weight:500;color:var(--pl-soft)}
 .plans .pl-bt{width:100%;font-size:calc(var(--pl-u)*14.5);line-height:1.45}
 .plans .pl-bt thead{display:none}
 .plans .pl-bt tr{display:block;padding:7px 0 6px;border-top:1px solid var(--pl-line)}
 .plans .pl-bt th,.plans .pl-bt td{display:block;padding:0;font-weight:400}
 .plans .pl-bt td{margin-top:4px;padding-left:10px;border-left:3px solid var(--pl-line)}
-.plans .pl-bt td::before{content:attr(data-col);display:block;font-size:calc(var(--pl-u)*12.5);font-weight:700;color:var(--pl-soft)}
+.plans .pl-bt td::before{content:attr(data-col);display:block;font-size:calc(var(--pl-u)*14);font-weight:700;color:var(--pl-soft)}
 .plans .pl-bt-go{display:inline-flex;flex-wrap:wrap;align-items:baseline;gap:0 8px;min-height:30px;padding:2px 0;text-align:left;line-height:1.35}
-.plans .pl-bt-no{font-size:calc(var(--pl-u)*12.5);font-weight:700;color:var(--pl-soft);white-space:nowrap}
+.plans .pl-bt-no{font-size:calc(var(--pl-u)*14);font-weight:700;color:var(--pl-soft);white-space:nowrap}
 .plans .pl-bt-t{font-weight:800;text-decoration:underline;text-decoration-color:rgba(35,40,74,.45);text-decoration-thickness:1.5px;text-underline-offset:4px}
 .plans .pl-bt-go:hover .pl-bt-t{text-decoration-color:var(--pl-ink)}
 .plans .pl-bt-pick{display:flex;flex-wrap:wrap;align-items:center;gap:1px 7px}
 .plans .pl-bt-pick b{font-weight:800}
-.plans .pl-bt-who{font-size:calc(var(--pl-u)*13);font-weight:700;color:var(--pl-soft);white-space:nowrap}
-.plans .pl-short{font-size:calc(var(--pl-u)*12.5);font-weight:500;color:#4b5072}
+.plans .pl-bt-who{font-size:calc(var(--pl-u)*14);font-weight:700;color:var(--pl-soft);white-space:nowrap}
+.plans .pl-short{font-size:calc(var(--pl-u)*14);font-weight:500;color:#4b5072}
 .plans .pl-brief-whos{margin:2px 0 7px}
 .plans .pl-brief-sub{display:flex;flex-wrap:wrap;align-items:baseline;gap:0 10px;font-size:calc(var(--pl-u)*14);padding-bottom:2px;border-bottom:2px solid var(--pl-ink)}
-.plans .pl-brief-sub-n{font-size:calc(var(--pl-u)*12.5);font-weight:500;color:var(--pl-soft)}
-.plans .pl-brief-who{display:flex;flex-direction:column;font-size:calc(var(--pl-u)*13.5);line-height:1.5}
+.plans .pl-brief-sub-n{font-size:calc(var(--pl-u)*14);font-weight:500;color:var(--pl-soft)}
+.plans .pl-brief-who{display:flex;flex-direction:column;font-size:calc(var(--pl-u)*14);line-height:1.5}
 .plans .pl-brief-who>li{display:grid;grid-template-columns:minmax(0,1fr);gap:0 12px;padding:2px 0 1px;border-bottom:1px solid var(--pl-line)}
 .plans .pl-brief-who-go{display:inline-flex;flex-wrap:wrap;align-items:baseline;gap:0 6px;min-height:24px;text-align:left;line-height:1.35}
 .plans .pl-brief-who-n{font-weight:800;text-decoration:underline;text-decoration-color:rgba(35,40,74,.45);text-decoration-thickness:1.5px;text-underline-offset:4px}
 .plans .pl-brief-who-go:hover .pl-brief-who-n{text-decoration-color:var(--pl-ink)}
-.plans .pl-brief-who-c{font-size:calc(var(--pl-u)*12.5);font-weight:700;color:var(--pl-soft);white-space:nowrap}
+.plans .pl-brief-who-c{font-size:calc(var(--pl-u)*14);font-weight:700;color:var(--pl-soft);white-space:nowrap}
 .plans .pl-brief-who-t .pl-tag{font-size:calc(var(--pl-u)*12);padding:0 6px 0 4px;margin-right:5px;vertical-align:0}
 .plans .pl-brief-who-t .pl-tag .pl-i{width:12px;height:12px}
 .plans .pl-brief-who-t .pl-needlink{font-weight:500;line-height:1.5;margin-right:12px;padding:2px 0}
 .plans .pl-bt-none{color:var(--pl-soft)}
 .plans .pl-bt-clash{font-size:calc(var(--pl-u)*13);font-weight:600;color:#8a3d00}
 .plans .pl-tag-ask{border-style:dashed;color:#8a3d00;background:#fff7e8;font-size:calc(var(--pl-u)*12.5)}
-.plans .pl-brief-note{font-size:calc(var(--pl-u)*12.5);line-height:1.5;color:#4b5072;padding:4px 0 0;border-top:1px solid var(--pl-line)}
+.plans .pl-brief-note{font-size:calc(var(--pl-u)*14);line-height:1.5;color:#4b5072;padding:4px 0 0;border-top:1px solid var(--pl-line)}
 .plans .pl-brief-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:8px;margin-top:6px}
-.plans .pl-brief-c{background:var(--pl-cream);border-radius:9px;padding:7px 11px 2px;font-size:calc(var(--pl-u)*13.5);line-height:1.45;min-width:0}
+.plans .pl-brief-c{background:var(--pl-cream);border-radius:9px;padding:7px 11px 2px;font-size:calc(var(--pl-u)*14);line-height:1.45;min-width:0}
 .plans .pl-brief-c h3{font-size:calc(var(--pl-u)*15);margin-bottom:2px}
 .plans .pl-brief-pkg b{font-weight:800}
 .plans .pl-brief-proxy{display:grid;grid-template-columns:auto minmax(0,1fr);gap:5px;font-weight:600;color:#8a3d00}
 .plans .pl-brief-proxy .pl-i{width:15px;height:15px;margin-top:3px}
 .plans .pl-brief-totals{margin:3px 0}
 .plans .pl-brief-totals li{display:flex;flex-wrap:wrap;align-items:center;gap:0 8px;padding:1px 0;border-top:1px dashed rgba(168,111,23,.45)}
-.plans .pl-brief-q{font-size:calc(var(--pl-u)*12.5);font-weight:700;color:#4b5072;flex:1 1 100%}
+.plans .pl-brief-q{font-size:calc(var(--pl-u)*14);font-weight:700;color:#4b5072;flex:1 1 100%}
 .plans .pl-brief-v{display:inline-flex;flex-wrap:wrap;align-items:center;gap:2px 6px;font-weight:700}
 .plans .pl-brief-v .pl-num{font-size:calc(var(--pl-u)*18);line-height:1.2}
 .plans .pl-brief-v .pl-tag{font-size:calc(var(--pl-u)*12);padding:1px 6px 1px 4px}
-.plans .pl-brief-one{font-size:calc(var(--pl-u)*12.5);color:#4b5072}
+.plans .pl-brief-one{font-size:calc(var(--pl-u)*14);color:#4b5072}
 .plans .pl-brief-only{border-left:4px solid var(--pl-berry);padding-left:8px;margin-top:3px}
 .plans .pl-brief-only b{font-weight:800}
 .plans .pl-brief-must{display:grid;grid-template-columns:auto minmax(0,1fr);gap:5px;font-weight:700}
@@ -222,7 +224,7 @@
 .plans .pl-brief-miss{display:flex;flex-direction:column;gap:3px}
 .plans .pl-brief-miss li{padding-left:10px;border-left:4px solid var(--pl-berry)}
 .plans .pl-brief-miss .pl-needlink{font-weight:700;line-height:1.5}
-.plans .pl-brief-because{font-size:calc(var(--pl-u)*12.5);color:#4b5072;line-height:1.45}
+.plans .pl-brief-because{font-size:calc(var(--pl-u)*14);color:#4b5072;line-height:1.45}
 .plans .pl-brief-alt{color:#8a3d00;font-weight:600}
 .plans .pl-brief-steps{counter-reset:pl-bstep;display:flex;flex-direction:column;gap:3px}
 .plans .pl-brief-steps li{counter-increment:pl-bstep;position:relative;padding-left:24px}
@@ -230,7 +232,7 @@
 .plans .pl-brief-steps b{font-weight:800}
 .plans .pl-brief-more{display:flex;flex-wrap:wrap;align-items:center;gap:0 8px}
 .plans .pl-linkbtn{display:inline-block;min-height:30px;padding:5px 0;font-weight:700;text-align:left;text-decoration:underline;text-decoration-thickness:1.5px;text-underline-offset:4px;line-height:1.35}
-.plans .pl-brief .pl-d-gloss>summary{min-height:30px;padding:0 2px;font-size:calc(var(--pl-u)*13)}
+.plans .pl-brief .pl-d-gloss>summary{min-height:30px;padding:0 2px 0 22px;font-size:calc(var(--pl-u)*14)}
 
 /* 用詞說明 */
 .plans .pl-gloss{display:grid;grid-template-columns:minmax(0,1fr);gap:1px 14px;font-size:calc(var(--pl-u)*14.5);max-width:60em}
@@ -538,15 +540,21 @@
 /* 同一題各個選項的卡片，每一列對齊：多少錢對多少錢、好處對好處，比較的時候不用上下找 */
 @supports (grid-template-rows:subgrid){
   @container plans (min-width:640px){
-    .plans .pl-opt{display:grid;grid-template-rows:subgrid;grid-row:span 8;row-gap:12px}
+    .plans .pl-opt{display:grid;grid-template-rows:subgrid;grid-row:span 9;row-gap:12px}
     .plans .pl-opt-h{grid-row:1}
     .plans .pl-opt-one{grid-row:2}
     .plans .pl-opt-cost{grid-row:3}
     .plans .pl-opt-time{grid-row:4}
-    .plans .pl-pros{grid-row:5}
-    .plans .pl-cons{grid-row:6}
-    .plans .pl-opt-fit{grid-row:7}
-    .plans .pl-opt-x{grid-row:8;margin-top:-6px}
+    .plans .pl-opt-thick{grid-row:5}
+    .plans .pl-pros{grid-row:6}
+    .plans .pl-cons{grid-row:7}
+    .plans .pl-opt-fit{grid-row:8}
+    .plans .pl-opt-x{grid-row:9;margin-top:-6px}
+    .plans .pl-opts-flat .pl-opt{grid-row:span 8}
+    .plans .pl-opts-flat .pl-pros{grid-row:5}
+    .plans .pl-opts-flat .pl-cons{grid-row:6}
+    .plans .pl-opts-flat .pl-opt-fit{grid-row:7}
+    .plans .pl-opts-flat .pl-opt-x{grid-row:8}
   }
 }
 
@@ -689,10 +697,10 @@
   .plans .pl-bt th,.plans .pl-bt td{display:table-cell;padding:4px 12px 4px 0;border-top:1px solid var(--pl-line)}
   .plans .pl-bt td{margin:0;padding-left:12px;border-left:0}
   .plans .pl-bt td::before{content:none}
-  .plans .pl-bt thead th{border-top:0;border-bottom:2px solid var(--pl-ink);font-size:calc(var(--pl-u)*13);font-weight:800;padding-top:2px;padding-bottom:3px;vertical-align:bottom}
+  .plans .pl-bt thead th{border-top:0;border-bottom:2px solid var(--pl-ink);font-size:calc(var(--pl-u)*14);font-weight:800;padding-top:2px;padding-bottom:3px;vertical-align:bottom}
   .plans .pl-bt thead th+th{padding-left:12px}
   .plans .pl-bt .pl-bt-q{width:13.5em}
-  .plans .pl-bt .pl-bt-lean{width:43%}
+  .plans .pl-bt .pl-bt-lean{width:31%}
   .plans .pl-bt tbody th,.plans .pl-bt tbody td{padding-top:1px;padding-bottom:1px}
   .plans .pl-bt td .pl-bt-pick{min-height:30px}
   .plans .pl-gloss{grid-template-columns:11em minmax(0,1fr);row-gap:6px}
@@ -709,8 +717,9 @@
   .plans .pl-nav-s{display:none}
   .plans .pl-nav-top{margin-left:0}
   .plans .pl-needs.pl-needs-one{grid-template-columns:minmax(0,1fr)}
-  .plans .pl-brief-grid{grid-template-columns:minmax(0,1.32fr) minmax(0,1fr) minmax(0,1.08fr)}
-  .plans .pl-asked-cols{grid-template-columns:minmax(0,1.25fr) minmax(0,1fr)}
+  .plans .pl-brief-grid{grid-template-columns:minmax(0,1.7fr) minmax(0,1fr) minmax(0,1.08fr)}
+  .plans .pl-asked-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:26px;align-items:start}
+  .plans .pl-asked-list>li:nth-child(2){border-top:0;padding-top:0}
 }
 
 @media (prefers-reduced-motion:reduce){
@@ -802,10 +811,93 @@
   .plans .pl-linkbtn,.plans .pl-needlink,.plans .pl-bt-go,.plans .pl-brief-who-go,.plans .pl-brief .pl-d-gloss>summary{position:relative}
   .plans .pl-linkbtn::after,.plans .pl-needlink::after,.plans .pl-bt-go::after,.plans .pl-brief-who-go::after,.plans .pl-brief .pl-d-gloss>summary::after{content:"";position:absolute;left:0;right:0;top:50%;height:max(100%,40px);transform:translateY(-50%)}
 }
+
+/* ---------- 2026-12-23 晚上，照第三輪檢查加的 ---------- */
+
+/* 選項卡片：擋路的問題放最上面；金額照哪個做法算；書會多厚；不符合的條目 */
+.plans .pl-opt-stop{margin-top:8px;padding:7px 10px 8px;border:1.5px solid var(--pl-berry);border-radius:8px;background:var(--pl-rose);font-size:calc(var(--pl-u)*14.5);line-height:1.55}
+.plans .pl-opt-stop-h{display:flex;align-items:center;gap:6px;font-weight:800;color:#8f1c3c}
+.plans .pl-opt-stop-h .pl-i{width:16px;height:16px}
+.plans .pl-opt-stop li+li{margin-top:3px}
+.plans .pl-opt-stop .pl-d>summary{padding-top:0;padding-bottom:0}
+.plans .pl-cost-ctx,.plans .pl-cost-pkg{display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px;margin-top:3px;font-size:calc(var(--pl-u)*13.5);font-weight:600;line-height:1.5}
+.plans .pl-cost-ctx .pl-i,.plans .pl-cost-pkg .pl-i{width:15px;height:15px;margin-top:3px}
+.plans .pl-cost-ctx .pl-i-check{color:var(--pl-leaf)}
+.plans .pl-cost-pkg{margin-top:6px;padding:5px 8px;border-radius:7px;background:var(--pl-cream)}
+.plans .pl-opt-thick{padding-top:9px;border-top:1px solid var(--pl-line);min-width:0}
+.plans .pl-opt-thick-t{display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px;font-size:calc(var(--pl-u)*15)}
+.plans .pl-opt-thick-fig{margin-top:2px;font-size:calc(var(--pl-u)*13.5);color:var(--pl-soft)}
+.plans .pl-fit-none{margin-top:4px;font-size:calc(var(--pl-u)*14);color:var(--pl-soft)}
+.plans .pl-fitno{margin-top:6px;display:flex;flex-direction:column;gap:4px;font-size:calc(var(--pl-u)*14.5)}
+.plans .pl-fitno li{display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px;align-items:baseline}
+.plans .pl-own-by{font-weight:600}
+
+/* 建議的理由拆成一點一點；厚度的對照 */
+.plans .pl-reasons{display:flex;flex-direction:column;gap:6px;margin:5px 0 3px}
+.plans .pl-reasons li{padding-left:10px;border-left:3px solid var(--pl-desk)}
+.plans .pl-dec-ref{display:grid;grid-template-columns:auto minmax(0,1fr);gap:7px;margin-top:14px;font-size:calc(var(--pl-u)*14.5);line-height:1.6}
+.plans .pl-dec-ref .pl-i{width:16px;height:16px;margin-top:4px;color:var(--pl-soft)}
+.plans .pl-dec-ref b{margin-right:8px}
+
+/* 示意圖：線條用這一頁的顏色，圖上的編號對到旁邊的說明 */
+.plans .pl-fig{margin:2px 0 12px;padding:12px 14px;border:1.5px solid #c4c8dc;border-radius:10px;background:var(--pl-paper);min-width:0}
+.plans .pl-fig h4{display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px;font-size:calc(var(--pl-u)*17)}
+.plans .pl-fig h4 .pl-i{width:16px;height:16px}
+.plans .pl-fig-of{font-size:calc(var(--pl-u)*13.5);font-weight:600;color:var(--pl-soft)}
+.plans .pl-fig-ps{display:grid;grid-template-columns:minmax(0,1fr);gap:16px 24px;margin-top:8px}
+.plans .pl-fig-p{display:grid;grid-template-columns:minmax(0,1fr);gap:8px;min-width:0;align-content:start}
+.plans .pl-fig-p h5{font-size:calc(var(--pl-u)*14.5)}
+.plans .pl-fig-art{width:100%;max-width:300px}
+.plans .pl-fig-art-side{max-width:372px}
+.plans .pl-fig-svg{display:block;width:100%;height:auto;overflow:visible}
+.plans .pl-fig-paper{fill:var(--pl-cream);stroke:var(--pl-ink);stroke-width:1.5}
+.plans .pl-fig-fold{fill:none;stroke:var(--pl-soft);stroke-width:1;stroke-dasharray:4 3}
+.plans .pl-fig-tube{fill:var(--pl-mist);stroke:var(--pl-ink);stroke-width:1.5}
+.plans .pl-fig-cell{fill:var(--pl-desk);stroke:var(--pl-ink);stroke-width:1.2}
+.plans .pl-fig-cap{fill:var(--pl-ink);stroke:none}
+.plans .pl-fig-screw{fill:var(--pl-paper);stroke:none}
+.plans .pl-fig-dash{fill:none;stroke:var(--pl-soft);stroke-width:1.3;stroke-dasharray:5 3}
+.plans .pl-fig-wire{fill:none;stroke:var(--pl-berry);stroke-width:1.8}
+.plans .pl-fig-dim,.plans .pl-fig-lead,.plans .pl-fig-line{fill:none;stroke:var(--pl-soft);stroke-width:1}
+.plans .pl-fig-ink{fill:none;stroke:var(--pl-ink);stroke-width:1.5}
+.plans .pl-fig-dot{fill:var(--pl-ink);stroke:var(--pl-paper);stroke-width:1.5}
+.plans .pl-fig-n{fill:#fff;stroke:none;font:400 calc(var(--pl-u)*13)/1 var(--pl-round)}
+.plans .pl-fig-l{display:flex;flex-direction:column;gap:5px;font-size:calc(var(--pl-u)*14.5);line-height:1.55}
+.plans .pl-fig-l li{display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px;align-items:baseline}
+.plans .pl-fig-k{display:inline-grid;place-items:center;width:21px;height:21px;border-radius:50%;background:var(--pl-ink);color:#fff;font:400 calc(var(--pl-u)*12.5)/1 var(--pl-round)}
+.plans .pl-fig-note{margin-top:10px;font-size:calc(var(--pl-u)*13.5);line-height:1.6;color:var(--pl-soft)}
+@container plans (min-width:640px){
+  .plans .pl-fig-p{grid-template-columns:minmax(0,300px) minmax(0,1fr);column-gap:16px}
+  .plans .pl-fig-p h5{grid-column:1 / -1}
+}
+@container plans (min-width:1100px){
+  .plans .pl-fig-ps{grid-template-columns:minmax(0,1.1fr) minmax(0,1fr)}
+  .plans .pl-fig-p[data-fig=side]{grid-template-columns:minmax(0,1fr)}
+}
+
+/* 第一屏：文件建議旁邊的理由；這一套和大家說過的話對得上的地方 */
+.plans .pl-bt-why{font-size:calc(var(--pl-u)*14);color:#4b5072}
+.plans .pl-bt-sug .pl-bt-pick{display:block}
+.plans .pl-bt-sug .pl-bt-pick>*{margin-right:7px}
+.plans .pl-brief-points{margin-top:3px;display:flex;flex-direction:column;gap:2px}
+.plans .pl-brief-points li{display:grid;grid-template-columns:auto minmax(0,1fr);gap:5px}
+.plans .pl-brief-points .pl-i{width:14px;height:14px;margin-top:3px;color:var(--pl-leaf)}
+
+/* 要問人的事：只看要問某一方的 */
+.plans .pl-q-filter{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px;margin:2px 0 10px}
+.plans .pl-q-filter:empty{display:none}
+.plans .pl-q-filter-l{font-size:calc(var(--pl-u)*14.5);font-weight:700;color:var(--pl-soft);margin-right:2px}
+.plans .pl-chipbtn-n{font-weight:400;font-size:calc(var(--pl-u)*13)}
+.plans .pl-q-filter-note{flex:1 1 100%;font-size:calc(var(--pl-u)*14.5);font-weight:600}
+.plans .pl-brief .pl-d-n{font-size:calc(var(--pl-u)*14)}
+
+/* 合計和別的文件寫的不一樣時，數字旁邊的那句說明（資料的 totalNote） */
+.plans .pl-tnote{display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px;margin-top:6px;padding:6px 9px;border-left:4px solid var(--pl-desk-dark);border-radius:0 7px 7px 0;background:var(--pl-cream);font-size:calc(var(--pl-u)*14);line-height:1.55}
+.plans .pl-tnote .pl-i{width:15px;height:15px;margin-top:4px}
 </style>
 </head>
 <body>
-<nav aria-label="內部試用的頁面" style="display:flex;flex-wrap:wrap;align-items:center;gap:2px 14px;margin:0;padding:4px 16px;background:#23284a;color:#cfd5ff;font:500 14px/1.5 system-ui,-apple-system,'PingFang TC','Noto Sans TC',sans-serif"><span style="opacity:.8">內部試用</span><a href="./" style="color:#cfd5ff;text-decoration:underline;text-underline-offset:3px;padding:8px 4px">兩種做法模擬器</a><b style="color:#fff;font-weight:800;padding:8px 4px">需求與方案</b></nav>
+<nav aria-label="內部試用的頁面" style="display:flex;flex-wrap:wrap;align-items:center;gap:2px 14px;margin:0;padding:4px 16px;background:#23284a;color:#cfd5ff;font:500 14px/1.5 system-ui,-apple-system,'PingFang TC','Noto Sans TC',sans-serif"><span style="opacity:.8">內部試用</span><a href="./" style="color:#cfd5ff;text-decoration:underline;text-underline-offset:3px;padding:8px 4px">有聲繪本</a><a href="sim.html" style="color:#cfd5ff;text-decoration:underline;text-underline-offset:3px;padding:8px 4px">兩種做法模擬器</a><b style="color:#fff;font-weight:800;padding:8px 4px">需求與方案</b></nav>
 <div id="plans-root" data-plans-mode="page">
   <noscript><p>這一頁要能執行程式才看得到內容。請改用瀏覽器（Chrome、Safari、Edge）打開「需求與方案.html」。</p></noscript>
 </div>
@@ -856,6 +948,29 @@
 // - 上課要多久：補上 data-options.js 同一個前提的數字（一班 25 本：5 到 8 分鐘、19 到 23 分鐘、25 到 28 分鐘），
 //   和《班級傳輸座方案評估》的 8 到 31 分鐘並列，不挑一個。這兩組數字、約 200 本和 240 片、
 //   新舊電池文件對不上的地方，都列進 inconsistencies（33 項變 35 項）。
+// 2026-12-23 晚上（第四輪檢查之後）：
+// - 紀柏豪說兩項省電「都做」（需求原話第 30 句）。電池那一題、他那一套配法、還沒確認的事，補上《省電改版設計》的數字；
+//   省電前的數字留著當對照，兩組都標推估、沒有實測。
+// - 選項多了幾個可以不填的欄位：timeMore（另一份數字和保留）、thickness（書會多厚）、sketch（示意圖上的字）、
+//   costBy（同一個選項在不同做法底下的金額，數字都是原本 costText 裡的，沒有新算）。
+//   decisions[].thicknessRef（厚度的對照）、suggestion.because（why 裡的原句，放在第一屏）、packages[].moneyPoints。
+// 2026-12-23 晚上（第五輪檢查之後，三處，都回文件對過）：
+// - costBy 的 when 補上電池：13.5 萬到 16.8 萬元、2.7 萬到 3.4 萬元、每份 135 到 168 元是配三顆四號電池放書背算的，
+//   16.8 萬到 21.4 萬元、5.8 萬到 9.2 萬元是配兩顆四號電池算的，換了電池就不能再拿來當「照你選的做法算」。
+//   「自己設計電路板」沒有無線的版本拆成兩筆：兩顆四號電池約 140 元、充電電池 157 到 177 元（《自己做的價格曲線》第 4 節的每本合計）。
+//   「做幾份、怎麼發」多兩筆書自己開 Wi-Fi、自己設計、兩顆四號電池的金額：14.8 萬到 16.5 萬元、3 萬到 3.3 萬元
+//   （《需求與方案總整理》「三套搭配」那張表的第一列，那一份寫明第一套放兩顆四號電池）。沒有文件算過的電池配法不放數字。
+//   規則：when 沒寫到的題目，要嘛照連動限制只剩一個能選，要嘛 unit 寫明那一份估法「沒有寫是哪一種」；test_plans.py 會查。
+// - packages[lean].moneyPoints 第一句：原本說每本 135 到 168 元在 100 到 200 元以內，文件沒有對每本的合計下過這個判斷。
+//   改成《省電改版設計》第 6 節自己寫的那一句（電路板每片 121 到 137 元加最多約 10 元，仍在範圍內），並寫出還沒算的。
+//   同一個判斷在「書自己開 Wi-Fi」「班級傳輸座」「自己設計電路板」三個選項的 n28 和「自己設計電路板」的好處也有：
+//   有出處的照出處寫，沒有的寫明是這一頁自己加、自己比的，標記沒有動。
+// - 「自己設計電路板」的 costLow 從 140 改成 135：選了沒有單獨數字的做法時，畫面寫「這是幾種做法合起來的範圍」，
+//   原本的 140 到 177 只是沒有無線的版本，沒有包到有無線版本的 135（costBy 第一筆的低值，沒有新算）。
+// - packages[].totalNote 是新欄位（可以不填）：這一套的合計和別的文件不一樣時寫在這裡，畫面放在合計數字旁邊
+//   （第一屏、配法卡片、配配看的金額）。第一套用到：《需求與方案總整理》同一套寫的是 14.8 萬到 16.5 萬元、3 萬到 3.3 萬元。
+//   inconsistencies 第一項是這一組差異（35 項變 36 項）；用哪一組沒有替人決定。
+//
 window.BOOK_PLANS = {
   updated: "2026-12-23",
   internalNote: "內部討論用。裡面有內部對話、以前的售價和還沒查證的估價，請先不要對外分享。要給基金會看的話，另外出一份拿掉內部對話和售價的版本，由紀柏豪決定。",
@@ -1129,6 +1244,7 @@ window.BOOK_PLANS = {
       },
       suggestion: {
         option: "class_dock",
+        because: ["老師要能自己帶", "不要連到別人的書", "常改的東西（網頁、Wi-Fi、和平板的相容）都留在一臺可以更新的傳輸座上"],
         why: "這是三方檢查和價格調查的建議，不是決定；兩種做法都還沒有實體測過。建議的理由有三個。一，老師要能自己帶：學校的平板連不上時，班級傳輸座的書還能用線直接接電腦；書自己開 Wi-Fi 要每片多花約 33 元（推估）才有這條退路。二，不要連到別人的書：插著哪一本就是哪一本。三，常改的東西（網頁、Wi-Fi、和平板的相容）都留在一臺可以更新的傳輸座上；書自己開 Wi-Fi 的話，之後要改網頁得一本一本用線更新。另外兩點要先查才算數（未確認）：書有無線要辦無線審驗，標如果得每本另外貼，就碰到不想貼貼紙那一條，標如果能印在書上，這一點就不成立；查到的現成模組都沒有無線，所以想買現成模組就得配傳輸座，但有沒有帶無線的現成款、工廠能不能做有無線的，都沒查過。建議兩條路都先測再定：買兩片以上的開發板測書自己開 Wi-Fi，借舊模組和買樣品測傳輸座寫不寫得進去，再找一所學校用學校的平板各連一次。",
         against: "逐項看紀柏豪的理由。不用傳輸座、只要開發一樣東西：文件同意，而且這個做法已經有測試版的程式、上傳網頁和封底的 QR Code（可以編譯、在電腦上測過，還沒接過實體板子）；班級傳輸座的程式、分組排隊的網頁、傳輸座壞掉時用電腦寫入的小工具，都要新做。各組同時放聲音、不用排隊：文件同意。同樣自己設計電路板時比較便宜：文件同意。只算電路板和傳輸座，1,000 本約 12.1 萬到 13.7 萬元，班級傳輸座約 14.1 萬到 18.6 萬元（推估）；加上喇叭和電池座之後，是約 13.5 萬到 16.8 萬元對約 16.8 萬到 21.4 萬元，其中書背的硬管和電池蓋還沒有價錢。省下傳輸線：只同意一半，放聲音不用線，但充電電池要充電線，之後改網頁也要一本一本用線更新；一條線多少錢，文件沒有數字。傳輸座沒有什麼優勢：文件不同意，它的好處是不會傳錯書、連不上時有用線接電腦的退路、改網頁只更新一臺；但這些好處同樣沒有實測過。另外，班級傳輸座要多開發、多保管一臺機器，這筆工作費還沒估；每位學生一本時，一班可能要 2 臺。三方檢查裡選班級傳輸座的學生、老師、承辦人是 AI 扮演的，不是真人。《班級傳輸座方案評估》是在書自己開 Wi-Fi 已經不採用的前提下寫的，和他目前的傾向不一樣。"
       },
@@ -1164,7 +1280,7 @@ window.BOOK_PLANS = {
             "學校用 Chromebook 時網頁能不能用。之前只考慮 iPad。",
             "請工廠做有無線的款式做不做得到，沒有查過。"
           ],
-          fits: { n5: { mark: "部分", why: "書裡的電路目前只查到自己設計這條路，約 3 到 4.5 個月；7 月要先有試產版的話，最晚 4 月開始（推估）。" }, n10: { mark: "未確認", why: "推論的需求，只當提醒：書可以裝箱重複用，每本自己連線，不用另外帶傳輸座。" }, n13: { mark: "部分", why: "學校的平板連不上書的 Wi-Fi 時，沒有別的方法把聲音放進去，除非每片多花約 33 元（推估）。" }, n14: { mark: "未確認", why: "之前只考慮 iPad；Chromebook 上網頁能不能用、用什麼錄音都還沒測。" }, n17: { mark: "符合", why: "測試版的設計是每本印刷相同，Wi-Fi 名稱和封底的 QR Code 每本都一樣（專案的說明文件）；還沒實測。" }, n19: { mark: "部分", why: "只要開發書這一樣東西，不用傳輸座和傳輸線，也已經有測試版的程式和網頁；但書裡的電路目前只查到自己設計這條路，量產用的電路板要重畫。" }, n20: { mark: "未確認", why: "每一組都要自己連上自己的書，可能連到隔壁組；還沒找小朋友試過。" }, n21: { mark: "符合", why: "平板掃書背的 QR Code 直接連到書，在網頁上放聲音，不用線，也不用裝 App。" }, n22: { mark: "符合", why: "在網頁按「放進書裡」，聲音直接進到書，老師和學生都能自己做（未實測）。" }, n23: { mark: "符合", why: "上傳、改名、拖曳排順序都在網頁上做，兩種做法用的是同一個網頁。" }, n24: { mark: "部分", why: "可能連到隔壁組的書，靠書出聲和畫面上的確認來避免，還沒在教室實測。Fifi 覺得「連到別人的就提醒一下就好」。" }, n25: { mark: "符合", why: "各組同時放聲音，不用排隊；一班 6 組約 5 到 8 分鐘（推估）。" }, n26: { mark: "符合", why: "用線直接接不是這個做法的主要用法。要不要留這條備案（每片多約 33 元，推估），算在老師能不能自己帶那一條。" }, n28: { mark: "符合", why: "加上喇叭和三顆四號電池的接點或電池座，每本約 135 到 168 元（推估），在範圍內；書背的硬管和電池蓋還沒有價錢，也不含電池、運費、稅和無線審驗。他說的單價指哪個範圍，原話沒說。" }, n29: { mark: "部分", why: "1,000 本約 13.5 萬到 16.8 萬元，超過；每組一本、約 200 本時約 2.7 萬到 3.4 萬元，加打樣和試產 3 到 5 萬元是 5.7 萬到 8.4 萬元（都是推估，只算電子零件）。" }, n30: { mark: "部分", why: "同樣自己設計時總價較低，也不用開發傳輸座；但每本多一個無線零件，還要辦無線審驗，量產用的電路板要重畫。" }, n41: { mark: "未確認", why: "書有無線要辦無線審驗；審驗的標要不要每本另外貼、能不能直接印在書上，未確認。" } }
+          fits: { n5: { mark: "部分", why: "書裡的電路目前只查到自己設計這條路，約 3 到 4.5 個月；7 月要先有試產版的話，最晚 4 月開始（推估）。" }, n10: { mark: "未確認", why: "推論的需求，只當提醒：書可以裝箱重複用，每本自己連線，不用另外帶傳輸座。" }, n13: { mark: "部分", why: "學校的平板連不上書的 Wi-Fi 時，沒有別的方法把聲音放進去，除非每片多花約 33 元（推估）。" }, n14: { mark: "未確認", why: "之前只考慮 iPad；Chromebook 上網頁能不能用、用什麼錄音都還沒測。" }, n17: { mark: "符合", why: "測試版的設計是每本印刷相同，Wi-Fi 名稱和封底的 QR Code 每本都一樣（專案的說明文件）；還沒實測。" }, n19: { mark: "部分", why: "只要開發書這一樣東西，不用傳輸座和傳輸線，也已經有測試版的程式和網頁；但書裡的電路目前只查到自己設計這條路，量產用的電路板要重畫。" }, n20: { mark: "未確認", why: "每一組都要自己連上自己的書，可能連到隔壁組；還沒找小朋友試過。" }, n21: { mark: "符合", why: "平板掃書背的 QR Code 直接連到書，在網頁上放聲音，不用線，也不用裝 App。" }, n22: { mark: "符合", why: "在網頁按「放進書裡」，聲音直接進到書，老師和學生都能自己做（未實測）。" }, n23: { mark: "符合", why: "上傳、改名、拖曳排順序都在網頁上做，兩種做法用的是同一個網頁。" }, n24: { mark: "部分", why: "可能連到隔壁組的書，靠書出聲和畫面上的確認來避免，還沒在教室實測。Fifi 覺得「連到別人的就提醒一下就好」。" }, n25: { mark: "符合", why: "各組同時放聲音，不用排隊；一班 6 組約 5 到 8 分鐘（推估）。" }, n26: { mark: "符合", why: "用線直接接不是這個做法的主要用法。要不要留這條備案（每片多約 33 元，推估），算在老師能不能自己帶那一條。" }, n28: { mark: "符合", why: "電路板每片約 121 到 137 元，加省電改版最多約 10 元，《省電改版設計》寫仍在範圍內（推估）。加上喇叭和三顆四號電池的接點或電池座，這一頁加起來每本約 135 到 168 元，文件沒有拿這個合計去對過；書背的硬管和電池蓋還沒有價錢，也不含電池、運費、稅和無線審驗。他說的單價指哪個範圍，原話沒說。" }, n29: { mark: "部分", why: "1,000 本約 13.5 萬到 16.8 萬元，超過；每組一本、約 200 本時約 2.7 萬到 3.4 萬元，加打樣和試產 3 到 5 萬元是 5.7 萬到 8.4 萬元（都是推估，只算電子零件）。" }, n30: { mark: "部分", why: "同樣自己設計時總價較低，也不用開發傳輸座；但每本多一個無線零件，還要辦無線審驗，量產用的電路板要重畫。" }, n41: { mark: "未確認", why: "書有無線要辦無線審驗；審驗的標要不要每本另外貼、能不能直接印在書上，未確認。" } }
         },
         {
           key: "class_dock", name: "班級傳輸座", oneLine: "書裡沒有 Wi-Fi。每班一個傳輸座，平板連到它，書輪流用線插上去。",
@@ -1195,7 +1311,7 @@ window.BOOK_PLANS = {
             "傳輸座用哪一種機器：現成的小電腦開發最快（約 2 到 3 週），但有沒有臺灣的無線審驗文件未確認；小控制板每臺便宜約 800 元、有審驗文件，但最多同時連 15 臺平板，還要另外接電（都是推估）。",
             "向基金會確認數量。傳輸座的數量等於同時在上課的班級套組數。"
           ],
-          fits: { n5: { mark: "部分", why: "書買現成模組的話 1 到 2 個月；自己設計一樣要 3 到 4.5 個月。傳輸座的程式另外 2 到 5 週，可以同時做（推估）。" }, n10: { mark: "未確認", why: "推論的需求，只當提醒：一班一箱，裝書、1 臺傳輸座和線，可以重複用；多一臺機器要跟著箱子走。" }, n13: { mark: "符合", why: "老師只管一臺傳輸座；平板連不上或傳輸座壞了，書還能用線直接接電腦。代價是多一臺機器要保管。" }, n14: { mark: "未確認", why: "Chromebook 上網頁能不能用還沒測；連不上時可以請資訊組把傳輸座加進允許清單，或改用線接電腦。" }, n17: { mark: "符合", why: "書裡沒有無線，1,000 本印刷相同。" }, n19: { mark: "部分", why: "要開發書和傳輸座兩樣東西，多一臺機器要保管和發放；書本身比較簡單，沒有無線。" }, n20: { mark: "未確認", why: "整班只連一次傳輸座，之後排隊插書；AI 扮演學生走過一遍覺得可以，還沒找小朋友試過。" }, n21: { mark: "部分", why: "錄音、改名、排順序都在平板的網頁上，不用裝 App；但最後要把書用線插上傳輸座，不是平板直接傳進書。" }, n22: { mark: "符合", why: "在網頁按「放進書裡」，輪到時把書插上傳輸座，約 20 秒寫好（推估，未實測）。" }, n23: { mark: "符合", why: "上傳、改名、拖曳排順序都在網頁上做，兩種做法用的是同一個網頁。" }, n24: { mark: "符合", why: "插著哪一本就是哪一本，不會傳錯。" }, n25: { mark: "部分", why: "書要輪流插：一班 6 組約 9 到 12 分鐘，最後一組多等約 4 分鐘（推估）。Fifi 覺得「輪流上傳倒還好」。" }, n26: { mark: "符合", why: "用線直接接電腦只當備案，平常不用。" }, n28: { mark: "部分", why: "書本身每本約 138 到 152 元（電路板、喇叭、四號電池座），在範圍內；把 40 臺傳輸座攤進來，1,000 本時每本約 168 到 214 元，約 200 本時每本約 290 到 460 元（推估）。他說的單價含不含傳輸座，原話沒說。" }, n29: { mark: "部分", why: "1,000 本配自己設計的電路板約 16.8 萬到 21.4 萬元、配現成模組約 12.6 萬到 15.8 萬元，都超過；每組一本、約 200 本時，配現成模組約 5.2 萬到 8.4 萬元，配自己設計的約 5.8 萬到 9.2 萬元，另加打樣和試產 3 到 5 萬元（都是推估，只算電子零件）。" }, n30: { mark: "部分", why: "自己設計時總價較高，還多開發一樣東西；書可以改買現成模組，不用自己設計電路板，但傳輸座和排隊的網頁還是要開發。" }, n41: { mark: "符合", why: "書裡沒有無線，不用貼審驗的標；要辦審驗的只剩幾十臺傳輸座（推論）。" } }
+          fits: { n5: { mark: "部分", why: "書買現成模組的話 1 到 2 個月；自己設計一樣要 3 到 4.5 個月。傳輸座的程式另外 2 到 5 週，可以同時做（推估）。" }, n10: { mark: "未確認", why: "推論的需求，只當提醒：一班一箱，裝書、1 臺傳輸座和線，可以重複用；多一臺機器要跟著箱子走。" }, n13: { mark: "符合", why: "老師只管一臺傳輸座；平板連不上或傳輸座壞了，書還能用線直接接電腦。代價是多一臺機器要保管。" }, n14: { mark: "未確認", why: "Chromebook 上網頁能不能用還沒測；連不上時可以請資訊組把傳輸座加進允許清單，或改用線接電腦。" }, n17: { mark: "符合", why: "書裡沒有無線，1,000 本印刷相同。" }, n19: { mark: "部分", why: "要開發書和傳輸座兩樣東西，多一臺機器要保管和發放；書本身比較簡單，沒有無線。" }, n20: { mark: "未確認", why: "整班只連一次傳輸座，之後排隊插書；AI 扮演學生走過一遍覺得可以，還沒找小朋友試過。" }, n21: { mark: "部分", why: "錄音、改名、排順序都在平板的網頁上，不用裝 App；但最後要把書用線插上傳輸座，不是平板直接傳進書。" }, n22: { mark: "符合", why: "在網頁按「放進書裡」，輪到時把書插上傳輸座，約 20 秒寫好（推估，未實測）。" }, n23: { mark: "符合", why: "上傳、改名、拖曳排順序都在網頁上做，兩種做法用的是同一個網頁。" }, n24: { mark: "符合", why: "插著哪一本就是哪一本，不會傳錯。" }, n25: { mark: "部分", why: "書要輪流插：一班 6 組約 9 到 12 分鐘，最後一組多等約 4 分鐘（推估）。Fifi 覺得「輪流上傳倒還好」。" }, n26: { mark: "符合", why: "用線直接接電腦只當備案，平常不用。" }, n28: { mark: "部分", why: "書本身每本約 138 到 152 元（電路板、喇叭、四號電池座；這一頁照文件的單價加起來的，文件沒有拿這個合計去對過）；把 40 臺傳輸座攤進來，1,000 本時每本約 168 到 214 元，約 200 本時每本約 290 到 460 元（推估）。他說的單價含不含傳輸座，原話沒說。" }, n29: { mark: "部分", why: "1,000 本配自己設計的電路板約 16.8 萬到 21.4 萬元、配現成模組約 12.6 萬到 15.8 萬元，都超過；每組一本、約 200 本時，配現成模組約 5.2 萬到 8.4 萬元，配自己設計的約 5.8 萬到 9.2 萬元，另加打樣和試產 3 到 5 萬元（都是推估，只算電子零件）。" }, n30: { mark: "部分", why: "自己設計時總價較高，還多開發一樣東西；書可以改買現成模組，不用自己設計電路板，但傳輸座和排隊的網頁還是要開發。" }, n41: { mark: "符合", why: "書裡沒有無線，不用貼審驗的標；要辦審驗的只剩幾十臺傳輸座（推論）。" } }
         }
       ]
     },
@@ -1210,6 +1326,7 @@ window.BOOK_PLANS = {
       },
       suggestion: {
         option: "buy_module",
+        because: ["先花幾千元買樣品，測現成模組加班級傳輸座做不做得到，測得過就用現成的，測不過再自己做"],
         why: "價格調查的建議是先不要自己做電路板：先花幾千元買樣品，測現成模組加班級傳輸座做不做得到，測得過就用現成的，測不過再自己做。理由回到需求：紀柏豪點名的兩件事（學生很難換順序、更新檔案麻煩）是聲音怎麼放進去的問題，由傳輸座和網頁解決，三條路照理都做得到（還沒實測）。現成模組 1,000 個的公開標價每個 37 到 115 元（另一份文件寫到 121 元），在他說的單價 100 到 200 元以內或更低，也比自己設計的每份約 140 元低；但這是賣場掛的價格，含不含電池和喇叭未確認，運費和稅另計。不用設計電路板、不用寫書裡的程式，1 到 2 個月最快（推估）；但買現成模組就得配班級傳輸座，傳輸座的程式和排隊的網頁還是要開發，工作費還沒估。",
         against: "紀柏豪說舊模組「就是有很多問題跟不方便的地方」，而查得到的不方便多半會留著：舊款是舊式接頭不是 Type-C、寫入前要先撥開關、不會自己睡著、電池座沒有蓋子、規格由賣家訂、之後可能買不到同一款。買現成模組，書就不能自己開 Wi-Fi（查到的現成模組都沒有無線），和他對上一題的傾向衝突；照他的傾向走，不用開發傳輸座和排隊的網頁，而且已經有測試版的程式和上傳網頁。約 96 元那一款只是標題寫著和舊模組同一顆主晶片，是不是同一塊板、接頭是哪一種、含不含電池和喇叭都未確認；境外賣家開不出統一發票，基金會收不收還沒問；傳輸座寫不寫得進去也還沒實測。自己設計能控制的最多：按鍵行為、可換電池、播完自己斷電，規格不會被賣家改掉。"
       },
@@ -1282,7 +1399,12 @@ window.BOOK_PLANS = {
         {
           key: "own_board", name: "自己設計電路板，交給代工廠", oneLine: "融聲自己設計電路板和書裡的程式，交給電路板代工廠做 1,000 片。",
           costText: "沒有無線的版本（配班級傳輸座）：每份電子零件約 140 元（電路板、喇叭、四號電池座，不含電池），充電版 157 到 177 元。有無線的版本（書自己開 Wi-Fi）：電路板每片 121 到 137 元，加喇叭和三顆四號電池的接點或電池座每份約 135 到 168 元（書背的硬管和電池蓋未確認）。只花一次的費用：打樣和試產約 3 到 5 萬元，另加開發時間。零件和組裝用的是公開價目，查得到頁面；還沒裝零件的板子、代燒程式的人工、充電電池是推估，合計是算出來的。和現成模組一樣，都沒有詢價。",
-          costLow: 140, costHigh: 177,
+          costLow: 135, costHigh: 177,
+          costBy: [
+            { when: { transfer: "book_wifi", battery: "three_aaa_spine" }, low: 135, high: 168, unit: "元／份（1,000 份；有無線、配三顆四號電池的版本，不含書背的硬管和電池蓋；這是這一頁照文件的單價加起來的）", basis: "推估" },
+            { when: { transfer: "class_dock", battery: "two_aaa" }, low: 140, high: 140, unit: "元／份（1,000 份；沒有無線、配兩顆四號電池的版本，含電路板、喇叭、四號電池座，不含電池）", basis: "推估" },
+            { when: { transfer: "class_dock", battery: "flat_rechargeable" }, low: 157, high: 177, unit: "元／份（1,000 份；沒有無線、配充電電池的版本，電池用的是推估的每顆 30 到 50 元）", basis: "推估" }
+          ],
           costUnit: "元／份（1,000 份；沒有無線的版本 140 到 177 元，有無線、配三顆四號電池的版本 135 到 168 元）",
           basis: "推估",
           time: "3 到 4.5 個月（推估）。7 月研習要先有 50 份試產版的話，最晚 4 月開始設計。",
@@ -1290,7 +1412,7 @@ window.BOOK_PLANS = {
             "能控制的最多：按鍵行為、可換電池、播完自己斷電都能照需求做，規格不會被賣家改掉。",
             "可以做成 Type-C，傳聲音和充電共用一個孔。",
             "查過的三條路裡，只有這條能把 Wi-Fi 放進書裡（請工廠做有無線的款式沒有查過）。有無線的版本已經有測試版的程式、上傳網頁和封底的 QR Code。",
-            "兩種版本每份 140 到 177 元，在紀柏豪說的單價 100 到 200 元之內（他說的單價指哪個範圍沒有講明）。",
+            "沒有無線的兩種版本，每份約 140 元（可換電池）和 157 到 177 元（充電），數字在紀柏豪說的單價 100 到 200 元之內。這是這一頁自己比的，文件沒有這樣寫；他說的單價指哪個範圍，也沒有講明。",
             "換便宜零件的最省版每份約 109.6 元（推估），但聲音品質沒有實測，書裡的程式要換一套工具重寫，多出來的開發時間沒有估。"
           ],
           cons: [
@@ -1313,13 +1435,14 @@ window.BOOK_PLANS = {
             "下單前，在代工廠的線上試算頁確認兩筆費用怎麼收：包裝費如果是每片收，每片要多 16.5 元；固定板子的架子如果免收，每片少 5.4 元。",
             "紀柏豪同意後，向代工廠要還沒裝零件的板子的報價。現在每片 7 元是推估（可能 4 到 10 元）。"
           ],
-          fits: { n5: { mark: "部分", why: "3 到 4.5 個月，三條路裡最慢；7 月要先有 50 份試產版，最晚 4 月開始設計（推估）。" }, n8: { mark: "未確認", why: "推論的需求，只當提醒：三條路裡只有自己設計的電路和程式，可以由融聲決定要不要公開；要不要公開，基金會沒說。" }, n15: { mark: "符合", why: "書和裡面的電路都重新設計。" }, n16: { mark: "符合", why: "電路板交給代工廠做 1,000 片。" }, n18: { mark: "符合", why: "按鍵行為自己寫，可以照「按一下播下一段、播完回第一段」做；還沒有實體板。" }, n19: { mark: "部分", why: "有無線的版本只開發書這一樣東西，已經有測試版的程式和網頁，但量產用的電路板要重畫。沒有無線的版本，電路板和書裡的程式都要新做，還要開發傳輸座。兩種都還沒有實體板。" }, n22: { mark: "符合", why: "寫入的流程照需求設計；還沒有實體板，沒有實測。" }, n23: { mark: "符合", why: "網頁排好的順序直接寫進書；還沒有實體板，沒有實測。" }, n27: { mark: "符合", why: "可以做成 Type-C，傳聲音和充電共用書側邊的一個孔。" }, n28: { mark: "符合", why: "沒有無線的版本每份約 140 到 177 元，有無線、配三顆四號電池的版本約 135 到 168 元，都在範圍內（推估）；不含電池、運費、稅。" }, n29: { mark: "部分", why: "1,000 本每份約 140 元就是約 14 萬元，另加打樣和試產 3 到 5 萬元，超過。每組一本、約 200 本時：有無線的版本加打樣和試產約 5.7 萬到 8.4 萬元；沒有無線的版本加 40 臺傳輸座、打樣和試產約 8.8 萬到 14.2 萬元（都是推估，200 片的單價還沒重估）。" }, n30: { mark: "部分", why: "自己設計電路板本身就是開發，照公開標價單價也比現成模組高。有無線的版本不用開發傳輸座，已經有測試版的程式和網頁；沒有無線的版本，書裡的程式和傳輸座都要新做。" }, n32: { mark: "部分", why: "照公開標價，1,000 片到 10,000 片只降一成半：每片 116 元降到 99 元。這次會訂的是 200 或 1,000 片；200 片的單價沒有估過，會比 1,000 片高。" }, n34: { mark: "符合", why: "按鍵行為、接頭、播完自己斷電都能照需求做；還沒有實體板。" }, n35: { mark: "部分", why: "看電池：充電電池版放電池的地方 0.5 公分，兩顆四號電池版至少 1.2 公分。" }, n36: { mark: "部分", why: "可以選不用充電的兩顆四號電池；選充電電池的話，發熱要實測。" }, n37: { mark: "符合", why: "可以做成兩顆四號電池，老師自己買。" }, n39: { mark: "符合", why: "另外買和舊款同一類的小喇叭，每個約 11 元（查證，公開牌價）；蜂鳴片只有特定音高夠響，人聲要用喇叭。" }, n42: { mark: "部分", why: "她沒有反對自己做，只是說新功能做不到的話，買原本的也可以。這條路不是她說的退路。" } }
+          fits: { n5: { mark: "部分", why: "3 到 4.5 個月，三條路裡最慢；7 月要先有 50 份試產版，最晚 4 月開始設計（推估）。" }, n8: { mark: "未確認", why: "推論的需求，只當提醒：三條路裡只有自己設計的電路和程式，可以由融聲決定要不要公開；要不要公開，基金會沒說。" }, n15: { mark: "符合", why: "書和裡面的電路都重新設計。" }, n16: { mark: "符合", why: "電路板交給代工廠做 1,000 片。" }, n18: { mark: "符合", why: "按鍵行為自己寫，可以照「按一下播下一段、播完回第一段」做；還沒有實體板。" }, n19: { mark: "部分", why: "有無線的版本只開發書這一樣東西，已經有測試版的程式和網頁，但量產用的電路板要重畫。沒有無線的版本，電路板和書裡的程式都要新做，還要開發傳輸座。兩種都還沒有實體板。" }, n22: { mark: "符合", why: "寫入的流程照需求設計；還沒有實體板，沒有實測。" }, n23: { mark: "符合", why: "網頁排好的順序直接寫進書；還沒有實體板，沒有實測。" }, n27: { mark: "符合", why: "可以做成 Type-C，傳聲音和充電共用書側邊的一個孔。" }, n28: { mark: "符合", why: "沒有無線的版本，每份約 140 元（可換電池）和 157 到 177 元（充電），都是推估；數字在範圍內是這一頁自己比的，文件沒有這樣寫。有無線的版本，電路板每片 121 到 137 元，加省電改版最多約 10 元，《省電改版設計》寫仍在範圍內（推估）；加上喇叭和三顆四號電池的接點或電池座，這一頁加起來約 135 到 168 元，文件沒有拿這個合計去對過，書背的硬管和電池蓋也還沒有價錢。都不含電池、運費、稅。" }, n29: { mark: "部分", why: "1,000 本每份約 140 元就是約 14 萬元，另加打樣和試產 3 到 5 萬元，超過。每組一本、約 200 本時：有無線的版本加打樣和試產約 5.7 萬到 8.4 萬元；沒有無線的版本加 40 臺傳輸座、打樣和試產約 8.8 萬到 14.2 萬元（都是推估，200 片的單價還沒重估）。" }, n30: { mark: "部分", why: "自己設計電路板本身就是開發，照公開標價單價也比現成模組高。有無線的版本不用開發傳輸座，已經有測試版的程式和網頁；沒有無線的版本，書裡的程式和傳輸座都要新做。" }, n32: { mark: "部分", why: "照公開標價，1,000 片到 10,000 片只降一成半：每片 116 元降到 99 元。這次會訂的是 200 或 1,000 片；200 片的單價沒有估過，會比 1,000 片高。" }, n34: { mark: "符合", why: "按鍵行為、接頭、播完自己斷電都能照需求做；還沒有實體板。" }, n35: { mark: "部分", why: "看電池：充電電池版放電池的地方 0.5 公分，兩顆四號電池版至少 1.2 公分。" }, n36: { mark: "部分", why: "可以選不用充電的兩顆四號電池；選充電電池的話，發熱要實測。" }, n37: { mark: "符合", why: "可以做成兩顆四號電池，老師自己買。" }, n39: { mark: "符合", why: "另外買和舊款同一類的小喇叭，每個約 11 元（查證，公開牌價）；蜂鳴片只有特定音高夠響，人聲要用喇叭。" }, n42: { mark: "部分", why: "她沒有反對自己做，只是說新功能做不到的話，買原本的也可以。這條路不是她說的退路。" } }
         }
       ]
     },
 
     {
-      id: "battery", title: "電池", question: "書裡用哪一種電池？誰買？要充電還是換電池？", decidedBy: "紀柏豪和 Fifi；紀柏豪 2026-12-23 傍晚暫定三顆四號電池放書背，要等 Fifi 量完尺寸、看過紙樣才算成立",
+      id: "battery", title: "電池", question: "書裡用哪一種電池？誰買？要充電還是換電池？",
+      thicknessRef: "對照：舊書的封底從課堂照片推估約 0.5 公分，沒有量過（《電池怎麼解決》寫的是 0.5 到 0.7 公分）。", decidedBy: "紀柏豪和 Fifi；紀柏豪 2026-12-23 傍晚暫定三顆四號電池放書背，要等 Fifi 量完尺寸、看過紙樣才算成立",
       status: "還沒定",
       lean: {
         who: "紀柏豪", option: "three_aaa_spine", tentative: true, quote: "「好 先用三顆四號電池放書背當暫定方向 （居然要這麼多電！）」",
@@ -1331,6 +1454,7 @@ window.BOOK_PLANS = {
           option: "two_aaa",
           text: "《電池與充電評估》原本的主要建議是兩顆四號電池放封底。那一份算的是沒有無線的板子，查核後改成和充電版兩案並列；後來的《電池怎麼解決》把建議改成三顆四號電池放書背。"
         },
+        because: ["不用充電、書裡沒有充電電池、電池錢不算融聲的"],
         why: "先講前提：買現成模組的話沒得選，只能用它附的充電電池。自己設計或請工廠改的時候，後來寫的《電池怎麼解決》（2026-12-23）建議三顆四號電池放在書背、老師自己買，薄的充電電池加 Type-C 充電當備案（推估，沒有實測）。它的理由：不用充電、書裡沒有充電電池、電池錢不算融聲的，它列的五句原話顧到四句。書裡有 Wi-Fi 時，推得動的只剩四號電池和薄的充電電池，鈕扣電池不行。它也算了開 Wi-Fi 時的用電：一組新電池約可上 2 個一般課程（推估）。如果最後改成書裡沒有 Wi-Fi，那份文件的建議不變，還是四號電池、老師自己買，但只要兩顆，管子短 5 公分，一組電池估計撐 8 個一般課程（推估）。紀柏豪當天傍晚說先用它當暫定方向。",
         against: "書背要做成約 1.3 到 1.4 公分粗的硬管（推估）。這根管子目前只在紙上：沒有現成品、沒有報價，舊書也沒有量過，所以要先請 Fifi 量尺寸、做一本紙樣，不成立就改用薄的充電電池。Fifi 說的「做一本書的話 還是薄一點比較好」只顧到一半：書身不變，書背變粗。基金會和老師接不接受自己準備電池，還沒問。電池剩三到四成時開 Wi-Fi 可能重開機（推估，沒有實測）。那份文件自己列了會改建議的情況：Fifi 看過紙樣不能接受、硬管和電池蓋做不出來或報價超出預算、實測開 Wi-Fi 會重開機、基金會或老師不接受自備電池、電池蓋的規定做不到。"
       },
@@ -1340,7 +1464,41 @@ window.BOOK_PLANS = {
           oneLine: "書背做成一根硬管，裡面放三顆可以換的四號電池，老師自己買；書不用充電。紀柏豪 2026-12-23 傍晚暫定的方向。",
           costText: "接點或電池座每本 4 到 20 元（照零件商的公開牌價算）；書背的硬管和電池蓋沒有現成品，價錢未確認。電池一組三顆約 23 元，由老師買（查證：大賣場 48 顆裝 365 元的標價），一班 8 本約 183 元、28 本約 639 元。基金會或老師不接受自備電池的話，電池隨包附上，每本加約 23 元。",
           costLow: 4, costHigh: 20, costUnit: "元／本（接點或電池座；不含書背的硬管、電池蓋和電池）", basis: "推估",
-          time: "不用充電。一組新電池約可上 2 個一般課程；一直播不停約 6 到 8 小時。電池剩三到四成時開 Wi-Fi 可能重開機，播放不受影響。都是推估，沒有實測。「一般課程」是《電池怎麼解決》的假設：開 4 次 Wi-Fi 都忘了關、整本從頭播 30 遍、裝好電池後放兩週，沒有課堂紀錄可以對。",
+          time: "不用充電。照省電改版的設計，一組新電池約可上 2.4 到 4.0 個一般課程；省電前估的是約 2 個（1.7 到 2.5 個）。兩組都是推估，全部沒有實測。",
+          timeMore: [
+            "省電改版改三件事：Wi-Fi 用完自己關（上傳的網頁多一顆「排好了」，按了約 3 秒就關；沒按的話，網頁 3 分鐘沒人碰也會關）、睡著時少漏電、按鍵被壓住 10 秒就關掉 Wi-Fi。紀柏豪 2026-12-23 傍晚對前兩項說「都做」（紀柏豪對 AI 助理說的第 30 句）。出自《省電改版設計》；那份文件全文沒有任何實測，每個數字都是照規格書和程式算的推估。",
+            "省電後（推估）：每次都按「排好了」，一組新電池約可上 2.7 到 4.0 個一般課程；都沒按是 2.4 到 3.5 個。",
+            "省電前（推估，留著當對照）：一組新電池約可上 2 個一般課程（1.7 到 2.5 個）；一直播不停約 6 到 8 小時；電池剩三到四成時開 Wi-Fi 可能重開機，播放不受影響。出自《電池怎麼解決》。",
+            "《省電改版設計》自己寫的保留：省電前「睡著時漏掉多少電」這個起點可能高估了，所以實際省下的可能比紙上少。",
+            "這次改版沒有解決的事：電池用掉一半以後開 Wi-Fi，尤其一邊播聲音時，會不會電壓不夠而重開機。文件推估會低於無線零件的規格，要等打樣量。",
+            "「一般課程」是假設：開 4 次 Wi-Fi、整本從頭播 30 遍、裝好電池後放兩週，沒有課堂紀錄可以對。省電前的算法是 4 次都忘了關。"
+          ],
+          thickness: { text: "書背是一根約 1.3 到 1.4 公分粗、約 15 公分長的硬管；書身原本推估約 0.7 到 1 公分，漏算了電路板上插座和按鍵的高度，正在重算；封底會比原本厚。", basis: "推估" },
+          sketch: {
+            title: "書背放三顆四號電池，大概長這樣",
+            note: "示意圖，不是設計圖。只有電池的尺寸是規格書的數字，其他都是照片推估和假設；硬管和電池蓋沒有現成品。照片上舊書封面紙的兩條壓線相距約 2.3 到 2.5 公分，如果那就是書背，新的書背不會比舊的厚（沒有量過）。",
+            front: {
+              title: "書合起來，從正面看",
+              labels: [
+                "書背裡的硬管：約 15 公分長、1.3 到 1.4 公分粗",
+                "三顆四號電池頭尾相接：每顆長 44.5 公釐、直徑 10.5 公釐",
+                "電池蓋在書背下端，鎖一顆螺絲",
+                "電線跨過書背和封底之間的折線，每翻一次書就折一次，要測耐折",
+                "電路板和喇叭在封底裡，位置還沒定",
+                "圓洞：直徑和位置要請 Fifi 量",
+                "整本合起來接近 A5：寬約 14.8 公分、高約 21 公分"
+              ]
+            },
+            side: {
+              title: "從書的下緣看，靠書背的那一段",
+              labels: [
+                "書背的硬管：13 到 14 公釐粗",
+                "四號電池：直徑 10.5 公釐（規格書）；管壁 1 公釐、間隙 0.5 公釐是假設",
+                "書身：7 到 10.5 公釐（照片推估，沒有量過）",
+                "書背比書身鼓出 3 到 7 公釐"
+              ]
+            }
+          },
           pros: [
             "不用充電，書裡也沒有充電電池：發熱和一堆充電線都不會發生。",
             "電池可以換，由老師自己買，不算融聲的成本；一組三顆約 23 元。",
@@ -1358,6 +1516,7 @@ window.BOOK_PLANS = {
             "買現成模組時不能選；要用四號電池，只能自己設計或請工廠改。"
           ],
           opinions: [
+            "紀柏豪：「都做」（2026-12-23 傍晚，對 AI 助理說的第 30 句）。指的是兩項省電：Wi-Fi 傳完自動關、降低睡著時的漏電。助理問過兩次要不要維持「每本書自己開 Wi-Fi、自己做電路板」，他沒有直接回答這一題；這兩項省電只在書裡有 Wi-Fi、自己做板子時才成立。",
             "紀柏豪：「好 先用三顆四號電池放書背當暫定方向 （居然要這麼多電！）」（對 AI 助理說的第 29 句，2026-12-23 傍晚）。",
             "Fifi 還沒看過這個做法。她說過「做一本書的話 還是薄一點比較好」（Slack 11:10）；《電池怎麼解決》寫這一句只顧到一半：書身不變，書背變粗。",
             "《電池怎麼解決》的建議；它寫五句原話顧到四句。"
@@ -1381,14 +1540,19 @@ window.BOOK_PLANS = {
               "新書需不需要翻到完全攤平。書背有硬管，攤平的方式會不一樣。"
             ]
           },
-          fits: { n27: { mark: "未確認", why: "《電池怎麼解決》沒有寫這個做法留不留 Type-C 孔；書不用充電，孔只剩插線備案的用途。" }, n30: { mark: "未確認", why: "接點或電池座每本 4 到 20 元，但書背的硬管和電池蓋沒有現成品、沒有報價，合起來多少還不知道。" }, n35: { mark: "部分", why: "書身的厚度不變，但書背變成約 1.3 到 1.4 公分粗的硬管（推估）。《電池怎麼解決》寫這一句只顧到一半；Fifi 還沒看過紙樣。" }, n36: { mark: "符合", why: "不用充電，書裡也沒有充電電池。" }, n37: { mark: "符合", why: "一組三顆約 23 元，老師自己買；基金會和老師接不接受還沒問，不接受的話隨包附上，每本加約 23 元。" }, n38: { mark: "符合", why: "不用充電也不用線；換來的是每本要裝三顆電池、鎖一顆螺絲。一組新電池約可上 2 個一般課程（推估）。" } }
+          fits: { n27: { mark: "未確認", why: "《電池怎麼解決》沒有寫這個做法留不留 Type-C 孔；書不用充電，孔只剩插線備案的用途。" }, n30: { mark: "未確認", why: "接點或電池座每本 4 到 20 元，但書背的硬管和電池蓋沒有現成品、沒有報價，合起來多少還不知道。" }, n35: { mark: "部分", why: "書身的厚度不變，但書背變成約 1.3 到 1.4 公分粗的硬管（推估）。《電池怎麼解決》寫這一句只顧到一半；Fifi 還沒看過紙樣。" }, n36: { mark: "符合", why: "不用充電，書裡也沒有充電電池。" }, n37: { mark: "符合", why: "一組三顆約 23 元，老師自己買；基金會和老師接不接受還沒問，不接受的話隨包附上，每本加約 23 元。" }, n38: { mark: "符合", why: "不用充電也不用線；換來的是每本要裝三顆電池、鎖一顆螺絲。一組新電池約可上 2 個一般課程（省電前的推估）；照省電改版的設計是 2.4 到 4.0 個（推估，沒有實測）。" } }
         },
         {
           key: "flat_rechargeable", name: "薄的充電電池",
           oneLine: "封底放一片薄的充電電池，用 Type-C 線充電；傳聲音和充電是同一個孔，孔露在封底的側邊。",
           costText: "電池每本 30 到 50 元，由我們出（推估，沒查到量產價；另一份零件清單估的是 59 到 99 元）。每班另外要一個多孔充電器加幾條短線，約 900 到 1,800 元（推估，沒有報價）。以上出自《電池與充電評估》。《電池怎麼解決》查到的零售標價是每顆 113 到 210 元，1,000 顆的成交價未確認；充電器和線它寫每班 90 到 1,505 元（8 本）、28 本約 4,900 元（賣場標價）。兩份對不上，都列出來。",
           costLow: 30, costHigh: 50, costUnit: "元／本（電池本身，不含每班的充電器）", basis: "推估",
-          time: "6 到 8 本一起插，約 2.3 小時充飽；充一次約可把整本播 220 遍（推估，沒有實測）。這兩個數字出自《電池與充電評估》，照沒有無線的板子算。書自己開 Wi-Fi 時，《電池怎麼解決》估充飽約 4.3 小時、充一次約 1.6 個一般課程，一直播不停約 5.5 小時（推估，沒有實測）；兩份設的電池大小和充電快慢不同。",
+          time: "書自己開 Wi-Fi 時：充飽約 4.3 小時；充一次約 1.6 個一般課程，照省電改版的設計約 2.6 個；一直播不停約 5.5 小時（都是推估，沒有實測）。",
+          timeMore: [
+            "書裡沒有 Wi-Fi 時：6 到 8 本一起插，約 2.3 小時充飽；充一次約可把整本播 220 遍（推估，沒有實測）。這兩個數字出自《電池與充電評估》，照沒有無線的板子算。",
+            "書自己開 Wi-Fi 的數字出自《電池怎麼解決》和《省電改版設計》；兩份設的電池大小和充電快慢，和《電池與充電評估》不同。"
+          ],
+          thickness: { text: "電池厚約 0.5 公分，封底夾層原本推估要約 0.6 公分，同樣漏算了插座和按鍵，正在重算。", basis: "推估" },
           pros: [
             "書最薄：放電池的地方高 0.5 公分。",
             "一條線傳聲音也充電。",
@@ -1414,7 +1578,12 @@ window.BOOK_PLANS = {
           key: "two_aaa", name: "兩顆四號電池", oneLine: "封底放兩顆可以換的四號電池，老師自己買；Type-C 孔只用來傳聲音，書不用充電。",
           costText: "電池座每本 13 元（查證：零件商的公開牌價），加升壓電路約 4 元（推估）；電池兩顆約 15 元，由老師買。基金會要電池隨教具包附上的話，每本再加 15 元。電池蓋、螺絲、電池座的人工焊接都還沒算。書裡有 Wi-Fi 時升壓電路要選力道大的，《電池：不充電，老師自己換，電池放書背》寫這一組是 7.5 元，比這裡的 4 元高。",
           costLow: 17, costHigh: 32, costUnit: "元／本（電池座加升壓電路；上限含隨包附兩顆電池）", basis: "推估",
-          time: "兩顆新電池約可把整本播 300 遍，實際約少一到兩成（推估，沒有實測）。這是《電池與充電評估》照沒有無線的板子算的。書自己開 Wi-Fi 時，《電池怎麼解決》估兩顆四號電池加升壓電路一組只撐約 1.1 到 1.6 個一般課程；書裡沒有 Wi-Fi 時，估計撐 8 個一般課程（都是推估，沒有實測）。不用充電。",
+          time: "不用充電。書自己開 Wi-Fi 時：兩顆四號電池加升壓電路，一組只撐約 1.1 到 1.6 個一般課程（《電池怎麼解決》，推估，沒有實測）。",
+          timeMore: [
+            "書裡沒有 Wi-Fi 時：《電池怎麼解決》估計一組撐 8 個一般課程（推估，沒有實測）。",
+            "《電池與充電評估》照沒有無線的板子算：兩顆新電池約可把整本播 300 遍，實際約少一到兩成（推估，沒有實測）。"
+          ],
+          thickness: { text: "放電池的地方至少 1.2 公分，還沒算電池蓋；市售帶蓋的兩顆四號電池盒厚 1.6 公分。", basis: "推估" },
           pros: [
             "不用充電，書裡也沒有充電電池：發熱和一堆充電線都不會發生。",
             "電池可以換，由老師自己買，不算融聲的成本。",
@@ -1439,6 +1608,7 @@ window.BOOK_PLANS = {
           key: "coin_cell", name: "鈕扣電池（不能充電的那種）", oneLine: "紀柏豪說的「水銀電池那種」，薄，老師自己買來換。照規格書算，推不動新的板子。",
           costText: "電池座每本 5 元（查證：零件商的公開牌價）；電池由老師買。", costLow: 5, costHigh: 5, costUnit: "元／本（電池座）", basis: "查證",
           time: "兩顆的上限約 115 遍，實際估只有幾十遍（推估）。",
+          thickness: { text: "放電池的地方高 0.6 到 0.7 公分。", basis: "推估" },
           pros: ["薄：放電池的地方高 0.6 到 0.7 公分。", "電池不算我們的成本，也不用充電。"],
           cons: [
             "推不動：照規格書算，一顆電池一播聲音電壓就掉下去，低於零件能運作的下限（沒有實測）。兩顆或三顆勉強會響，音量只能像賀卡。",
@@ -1457,7 +1627,9 @@ window.BOOK_PLANS = {
           key: "module_battery", name: "現成模組附的充電電池",
           oneLine: "買現成模組的話，就用它附的電池，插線充電。舊款是兩顆可充電的鈕扣電池；Type-C 的幾款，商品圖上是一片薄的充電電池。",
           costText: "含在模組的標價裡，不另外算；有幾款含不含電池未確認。", costLow: null, costHigh: null, costUnit: "元／本", basis: "未確認",
-          time: "充飽能播多久，未確認。", pros: ["不用再設計和採購電池。", "薄：舊款整塊最厚約 0.5 公分。"],
+          time: "充飽能播多久，未確認。",
+          thickness: { text: "舊款整塊最厚約 0.5 公分（商品頁寫的，沒有實際量過）。", basis: "查證" },
+          pros: ["不用再設計和採購電池。", "薄：舊款整塊最厚約 0.5 公分。"],
           cons: [
             "舊款的電池拆得下來，電池座沒有蓋子；鈕扣電池有誤吞的風險（這是調查的人的判斷，不是檢驗結果）。玩具檢驗要試小電池摸不摸得到，過不過得了未確認。",
             "不能請老師買一般的鈕扣電池來換。",
@@ -1476,6 +1648,7 @@ window.BOOK_PLANS = {
       decidedBy: "新北市文化基金會；融聲把兩種計算方式都放進信裡讓對方選", status: "還沒定",
       suggestion: {
         option: "per_group_reuse",
+        because: ["紀柏豪問總額有沒有可能 10 萬內：只算電子零件的話，三種數量裡只有這一種接近"],
         why: "《班級傳輸座方案評估》建議主推這一種；信裡還是照紀柏豪說的，把每位學生一本也放進去，讓基金會選。這一題由基金會決定，下面只是整理理由。紀柏豪問總額有沒有可能 10 萬內：只算電子零件的話，三種數量裡只有這一種接近。約 200 本時，三種搭配約 2.7 萬到 9.2 萬元，自己設計的另加打樣和試產 3 到 5 萬元（推估）。它也和現在的課一樣，是一組一本。另外兩件事只能並列參考，不是依據：基金會現有的閱讀箱、展覽模組是重複使用的，但教具包要不要這樣發，基金會沒說過（推論）；基金會給過的唯一金額是另一個計畫的每位學生 200 元，不是教具包的預算。",
         against: "學生帶回家的是自己畫的內頁，不是會發聲的書。只有約 200 本，和會議筆記的「估量（1000份左右）」對不對得上，要問基金會；紀柏豪自己說的是「但我們有1000組」「一次1000份」。200 本的單價會比 1,000 本高，還沒重估；打樣和試產這種只花一次的錢，攤在 200 本上每本更重。那份評估是在書自己開 Wi-Fi 已經不採用的前提下寫的，金額都配了傳輸座；這個前提和紀柏豪目前的傾向不一樣，所以下面每一種數量都補了書自己開 Wi-Fi 的金額。"
       },
@@ -1483,7 +1656,13 @@ window.BOOK_PLANS = {
         {
           key: "per_student", name: "每位學生一本",
           oneLine: "1,000 位學生各有一本會發聲的書，可以帶回家。照一班 25 人算，是 40 班、1,000 本。",
-          costText: "只算電子零件，1,000 本（推估；現成模組那一項用的是公開標價）。書自己開 Wi-Fi、自己設計電路板：約 13.5 萬到 16.8 萬元，每位學生 135 到 168 元。班級傳輸座、自己設計電路板：約 16.8 萬到 21.4 萬元（含 40 臺傳輸座），每位學生 168 到 214 元；《班級傳輸座方案評估》把電池加喇叭估得比較高，是 21.1 萬到 30.6 萬元，每位學生 211 到 306 元，每班要 2 臺傳輸座的話是 24.1 萬到 36.8 萬元。班級傳輸座、買現成模組：約 12.6 萬到 15.8 萬元，每位學生 126 到 158 元，運費和稅另計。自己設計的兩種，另加只花一次的打樣和試產 3 到 5 萬元。",
+          costText: "只算電子零件，1,000 本（推估；現成模組那一項用的是公開標價）。書自己開 Wi-Fi、自己設計電路板：配三顆四號電池放書背約 13.5 萬到 16.8 萬元，每位學生 135 到 168 元（這一頁照文件的單價加起來的）；配兩顆四號電池，《需求與方案總整理》寫的是約 14.8 萬到 16.5 萬元。班級傳輸座、自己設計電路板：配兩顆四號電池約 16.8 萬到 21.4 萬元（含 40 臺傳輸座），每位學生 168 到 214 元；《班級傳輸座方案評估》把電池加喇叭估得比較高，是 21.1 萬到 30.6 萬元，每位學生 211 到 306 元，每班要 2 臺傳輸座的話是 24.1 萬到 36.8 萬元。班級傳輸座、買現成模組：約 12.6 萬到 15.8 萬元，每位學生 126 到 158 元，運費和稅另計。自己設計的兩種，另加只花一次的打樣和試產 3 到 5 萬元。",
+          costBy: [
+            { when: { transfer: "book_wifi", sourcing: "own_board", battery: "three_aaa_spine" }, low: 135000, high: 168000, unit: "元（1,000 本的電子零件；書自己開 Wi-Fi、自己設計電路板、三顆四號電池放書背；這是這一頁照文件的單價加起來的，書背的硬管和電池蓋不在裡面；不含只花一次的打樣和試產）", basis: "推估" },
+            { when: { transfer: "book_wifi", sourcing: "own_board", battery: "two_aaa" }, low: 148000, high: 165000, unit: "元（1,000 本的電子零件；書自己開 Wi-Fi、自己設計電路板、兩顆四號電池；這是《需求與方案總整理》寫的數字；不含只花一次的打樣和試產，那一份寫加上去是 17.8 萬到 21.5 萬元）", basis: "推估" },
+            { when: { transfer: "class_dock", sourcing: "own_board", battery: "two_aaa" }, low: 168000, high: 214000, unit: "元（1,000 本的電子零件，含 40 臺傳輸座；班級傳輸座、自己設計電路板、兩顆四號電池；《班級傳輸座方案評估》比較高的估法是 21.1 萬到 30.6 萬元；不含只花一次的打樣和試產）", basis: "推估" },
+            { when: { transfer: "class_dock", sourcing: "buy_module" }, low: 126000, high: 158000, unit: "元（1,000 本的電子零件；班級傳輸座、買現成模組；運費和稅另計）", basis: "推估" }
+          ],
           costLow: 126000, costHigh: 306000, costUnit: "元（1,000 本的電子零件；三種做法最低到最高，上限用的是《班級傳輸座方案評估》比較高的估法，配配看的三套最高是 21.4 萬元；不含只花一次的打樣、試產和樣品）", basis: "推估",
           time: "書自己開 Wi-Fi：每本書各有一臺平板時約 5 到 8 分鐘，一組共用一臺平板時約 19 到 23 分鐘（推估，出自模擬器的方案資料）；25 本同時開 Wi-Fi 會不會連錯或斷線，還沒測過。班級傳輸座：模擬器的方案資料估約 25 到 28 分鐘，最後一本要多等約 20 分鐘；《班級傳輸座方案評估》估光是寫入就要 8 到 31 分鐘，可能要配 2 臺（都是推估，後者沒算插拔和換手）。",
           pros: ["學生帶回家的是會發聲的書。", "份數對得上會議筆記裡的「估量（1000份左右）」。", "各份估價用的就是 1,000 片的單價。"],
@@ -1501,8 +1680,14 @@ window.BOOK_PLANS = {
         },
         {
           key: "per_group_reuse", name: "每組一本，重複使用",
-          oneLine: "一組共用一本，書留在學校或巡迴重複使用，學生帶回自己畫的內頁。1,000 位學生照一組 5 人算，約 200 本、40 班。",
-          costText: "只算電子零件，約 200 本（推估；200 本沿用 1,000 片的單價，還沒重估）。書自己開 Wi-Fi、自己設計電路板：約 2.7 萬到 3.4 萬元，加只花一次的打樣和試產 3 到 5 萬元是 5.7 萬到 8.4 萬元。班級傳輸座、自己設計電路板：約 5.8 萬到 9.2 萬元（含 40 臺傳輸座），加打樣和試產是 8.8 萬到 14.2 萬元；《班級傳輸座方案評估》估的是 6.6 萬到 11.1 萬元，每位學生 66 到 111 元。班級傳輸座、買現成模組：約 5.2 萬到 8.4 萬元，另加樣品約 1,000 到 5,000 元，運費和稅另計。套組巡迴、同時只有 10 班在用時，傳輸座 10 臺就夠。",
+          oneLine: "一組共用一本，書留在學校或巡迴重複使用，學生帶回自己畫的內頁。1,000 位學生照一組 5 人算，約 200 本、40 班。這裡的本數照一班 5 組算；第 1 題「同一個前提下比」的表和上課時間照一班 6 組算。",
+          costText: "只算電子零件，約 200 本（推估；200 本沿用 1,000 片的單價，還沒重估）。書自己開 Wi-Fi、自己設計電路板：配三顆四號電池放書背約 2.7 萬到 3.4 萬元，加只花一次的打樣和試產 3 到 5 萬元是 5.7 萬到 8.4 萬元（這一頁照文件的單價加起來的）；配兩顆四號電池，《需求與方案總整理》寫的是約 3 萬到 3.3 萬元，加打樣和試產是 6 萬到 8.3 萬元。班級傳輸座、自己設計電路板：配兩顆四號電池約 5.8 萬到 9.2 萬元（含 40 臺傳輸座），加打樣和試產是 8.8 萬到 14.2 萬元；《班級傳輸座方案評估》估的是 6.6 萬到 11.1 萬元，每位學生 66 到 111 元。班級傳輸座、買現成模組：約 5.2 萬到 8.4 萬元，另加樣品約 1,000 到 5,000 元，運費和稅另計。套組巡迴、同時只有 10 班在用時，傳輸座 10 臺就夠。",
+          costBy: [
+            { when: { transfer: "book_wifi", sourcing: "own_board", battery: "three_aaa_spine" }, low: 27000, high: 34000, unit: "元（約 200 本的電子零件；書自己開 Wi-Fi、自己設計電路板、三顆四號電池放書背；這是這一頁照文件的單價加起來的，書背的硬管和電池蓋不在裡面；不含只花一次的打樣和試產）", basis: "推估" },
+            { when: { transfer: "book_wifi", sourcing: "own_board", battery: "two_aaa" }, low: 30000, high: 33000, unit: "元（約 200 本的電子零件；書自己開 Wi-Fi、自己設計電路板、兩顆四號電池；這是《需求與方案總整理》寫的數字；不含只花一次的打樣和試產，那一份寫加上去是 6 萬到 8.3 萬元）", basis: "推估" },
+            { when: { transfer: "class_dock", sourcing: "own_board", battery: "two_aaa" }, low: 58000, high: 92000, unit: "元（約 200 本的電子零件，含 40 臺傳輸座；班級傳輸座、自己設計電路板、兩顆四號電池；《班級傳輸座方案評估》估的是 6.6 萬到 11.1 萬元；不含只花一次的打樣和試產）", basis: "推估" },
+            { when: { transfer: "class_dock", sourcing: "buy_module" }, low: 52000, high: 84000, unit: "元（約 200 本的電子零件；班級傳輸座、買現成模組；另加樣品約 1,000 到 5,000 元，運費和稅另計）", basis: "推估" }
+          ],
           costLow: 27000, costHigh: 111000, costUnit: "元（約 200 本的電子零件；三種做法最低到最高，上限用的是《班級傳輸座方案評估》的估法，配配看的三套最高是 9.2 萬元；不含只花一次的打樣、試產和樣品）", basis: "推估",
           time: "一班 6 本。書自己開 Wi-Fi：全班約 5 到 8 分鐘。班級傳輸座：全班約 9 到 12 分鐘，其中寫入約 2 到 8 分鐘（都是推估，未實測）。",
           pros: [
@@ -1525,7 +1710,11 @@ window.BOOK_PLANS = {
         {
           key: "thousand_books_groups", name: "1,000 本發到班級，每組一本",
           oneLine: "做 1,000 本，每組一本。照一班 6 本算，可以發到約 167 班。",
-          costText: "只算電子零件，1,000 本、約 167 班（推估）。書自己開 Wi-Fi、自己設計電路板：不用傳輸座，約 13.5 萬到 16.8 萬元。班級傳輸座、自己設計電路板：《班級傳輸座方案評估》估的是電路板 11.1 萬到 12.4 萬元、電池加喇叭 7 萬到 12 萬元、傳輸座 167 臺 12.5 萬到 25.9 萬元，合計 30.6 萬到 50.3 萬元。班級傳輸座、買現成模組：模組約 9.6 萬元，加 167 臺傳輸座約 22.1 萬到 35.5 萬元。",
+          costText: "只算電子零件，1,000 本、約 167 班（推估）。書自己開 Wi-Fi、自己設計電路板：不用傳輸座，配三顆四號電池放書背約 13.5 萬到 16.8 萬元（這一頁照文件的單價加起來的）。班級傳輸座、自己設計電路板：《班級傳輸座方案評估》估的是電路板 11.1 萬到 12.4 萬元、電池加喇叭 7 萬到 12 萬元（每本 70 到 120 元，沒有寫是哪一種電池）、傳輸座 167 臺 12.5 萬到 25.9 萬元，合計 30.6 萬到 50.3 萬元。班級傳輸座、買現成模組：模組約 9.6 萬元，加 167 臺傳輸座約 22.1 萬到 35.5 萬元。",
+          costBy: [
+            { when: { transfer: "book_wifi", sourcing: "own_board", battery: "three_aaa_spine" }, low: 135000, high: 168000, unit: "元（1,000 本的電子零件；書自己開 Wi-Fi、自己設計電路板、三顆四號電池放書背，不用傳輸座；這是這一頁照文件的單價加起來的，書背的硬管和電池蓋不在裡面；不含只花一次的打樣和試產）", basis: "推估" },
+            { when: { transfer: "class_dock", sourcing: "own_board" }, low: 306000, high: 503000, unit: "元（1,000 本的電子零件，含 167 臺傳輸座；班級傳輸座、自己設計電路板；這是《班級傳輸座方案評估》的估法，電池加喇叭一起估成每本 70 到 120 元，那一份沒有寫是哪一種電池；配配看的三套沒有算這個數量）", basis: "推估" }
+          ],
           costLow: 135000, costHigh: 503000, costUnit: "元（1,000 本的電子零件；三種做法最低到最高，上限用的是《班級傳輸座方案評估》的估法，配配看的三套沒有算這個數量；不含只花一次的打樣、試產和樣品）", basis: "推估",
           time: "一班 6 本。書自己開 Wi-Fi：全班約 5 到 8 分鐘。班級傳輸座：全班約 9 到 12 分鐘，其中寫入約 2 到 8 分鐘（都是推估，未實測）。",
           pros: ["涵蓋的班級最多，約 167 班。", "份數對得上會議筆記裡的「估量（1000份左右）」。"],
@@ -1550,6 +1739,7 @@ window.BOOK_PLANS = {
       },
       suggestion: {
         option: "ask_first",
+        because: ["7 月是不是確定的期限，答案會直接決定這一題"],
         why: "這一題現在不建議任何一種時程，先問基金會。基金會的表上，教師研習和教具包寫的是 7 月剛放暑假，但那是這類專案平常的時間，不是對這個案子說定的期限；Fifi 明講希望放到下半年；合作本身還沒定案，12/21 當天筆記寫的下一步，就是問基金會能不能往後談。7 月是不是確定的期限，答案會直接決定這一題。",
         against: "先前的規劃和《班級傳輸座方案評估》排的是 7 月先用 50 份試產版，1,000 份留到下半年，好處是老師先用過再量產；50 份是先前規劃的推估，研習辦幾場、幾位老師都還不知道。等基金會回覆也有代價：要趕 7 月的話，自己設計電路板最晚 4 月就要開始（推估），問得越晚，能選的路越少。買現成模組只要 1 到 2 個月，時間壓力小很多（推估）。"
       },
@@ -1633,7 +1823,7 @@ window.BOOK_PLANS = {
     },
     {
       ifDecision: "sourcing", ifOption: "own_board", thenDecision: "battery",
-      allowed: ["three_aaa_spine", "flat_rechargeable", "two_aaa"], why: "不能充電的鈕扣電池照規格書算推不動自己做的新板子（沒有實測）。"
+      allowed: ["three_aaa_spine", "flat_rechargeable", "two_aaa"], why: "不能充電的鈕扣電池照規格書算推不動自己做的新板子（沒有實測）。「現成模組附的充電電池」是買現成模組才有的：那一項就是模組出廠附的電池，自己設計電路板時沒有這一項。"
     },
     {
       ifDecision: "battery", ifOption: "three_aaa_spine", thenDecision: "sourcing",
@@ -1670,8 +1860,13 @@ window.BOOK_PLANS = {
     {
       key: "lean", name: "照紀柏豪目前的傾向：書自己開 Wi-Fi、自己設計電路板",
       picks: { transfer: "book_wifi", sourcing: "own_board", battery: "three_aaa_spine", quantity: "per_student" },
-      picksNote: "電池放的是他 2026-12-23 傍晚暫定的三顆四號電池放書背，要等 Fifi 量完尺寸、看過紙樣才算成立。數量不是這一套選的：三套都先放 1,000 本，好用同一個數量比；每組一本、約 200 本的合計也列在下面。",
+      picksNote: "電池放的是他 2026-12-23 傍晚暫定的三顆四號電池放書背，要等 Fifi 量完尺寸、看過紙樣才算成立。數量不是這一套選的：三套都先放 1,000 本，好用同一個數量比；每組一本、約 200 本的合計也列在下面。2026-12-23 傍晚他對兩項省電（Wi-Fi 傳完自動關、降低睡著時的漏電）說「都做」（對 AI 助理說的第 30 句）；這兩項只在書裡有 Wi-Fi、自己做板子時才成立。助理問過兩次要不要維持這個方向，他沒有直接回答。",
+      moneyPoints: [
+        "電路板每片約 121 到 137 元，加省電改版最多約 10 元，《省電改版設計》寫仍在紀柏豪說的「單價可以壓到100-200就好」以內（推估）。加上喇叭和電池接點的每本合計，文件沒有拿去對過這句話；書背的硬管和電池蓋還沒有價錢、留插線的備案每片多約 33 元，都還沒算（未確認）。",
+        "同樣自己設計電路板時，比班級傳輸座便宜：1,000 本約 13.5 萬到 16.8 萬元，對約 16.8 萬到 21.4 萬元（推估，只算電子零件；書背的硬管和電池蓋還沒有價錢）。"
+      ],
       forWhom: "確定要每本書都無線、不想多一個傳輸座，也有人能把電路板做出來的時候。前提是學校的平板連得上書的 Wi-Fi。",
+      totalNote: "這幾個合計是這一頁照文件的單價加起來的，別的文件沒有。《需求與方案總整理》同一套寫的是 1,000 本約 14.8 萬到 16.5 萬元、約 200 本約 3 萬到 3.3 萬元：那一份照兩顆四號電池算，這一頁照紀柏豪後來暫定的三顆四號電池放書背算。用哪一組，還沒有人決定。",
       totalText: "每本約 135 到 168 元（電路板 121 到 137 元、喇叭 10.4 到 11 元、三顆四號電池的接點或電池座 4 到 20 元）。1,000 本約 13.5 萬到 16.8 萬元；約 200 本約 2.7 萬到 3.4 萬元。兩種數量都另加只花一次的打樣和試產 3 到 5 萬元：1,000 本合起來約 16.5 萬到 21.8 萬元，約 200 本合起來約 5.7 萬到 8.4 萬元。都是推估。書背的硬管和電池蓋沒有現成品、沒有報價，還不在這些數字裡（未確認）；約 200 本沿用 1,000 片的單價，還沒重估。無線審驗的費用未確認。",
       totals: [
         {
@@ -1695,6 +1890,7 @@ window.BOOK_PLANS = {
         "書背的硬管和電池蓋：沒有現成品，也沒有報價（未確認）",
         "四號電池：算老師自己買，一組三顆約 23 元；基金會或老師不接受的話隨包附上，1,000 本加約 2.3 萬元（1,000 × 23）",
         "留一條插線的備案：每片多約 33 元，1,000 本約 3.3 萬元（推估）",
+        "省電改版多出來的零件：四號電池版每片比初版多約 1 到 6 元，薄的充電電池版多約 5 到 10 元（推估，沒有詢價）；文件寫加上去仍在每片 100 到 200 元以內",
         "無線審驗的手續費（未確認）",
         "電池蓋的螺絲、接點的人工焊接",
         "電路、書裡的程式、網頁的工作費",
@@ -1708,7 +1904,8 @@ window.BOOK_PLANS = {
         "幾本書同時開 Wi-Fi 會不會連錯或斷線，還沒實測。每組一本是一班 6 本；每位學生一本是一班 25 本，模擬器的方案資料寫「25 本同時開更沒有把握」。",
         "無線審驗要由無線零件的原廠去報給驗證機構，誰去辦、費用和時間都未確認；審驗的標能不能直接印在書上，也未確認。",
         "書背的硬管目前只在紙上：約 1.3 到 1.4 公分粗（推估），沒有現成品、沒有報價，舊書也沒有量過。要等 Fifi 量完尺寸、看過紙樣才算成立；不成立就改用薄的充電電池。",
-        "電池能用多久是推估：一組新電池約可上 2 個一般課程；電池剩三到四成時開 Wi-Fi 可能重開機（《電池怎麼解決》，沒有實測）。",
+        "電池能用多久是推估，全部沒有實測。省電前：一組新電池約可上 2 個一般課程（1.7 到 2.5 個，《電池怎麼解決》）。照省電改版的設計：2.4 到 4.0 個（《省電改版設計》）；那份文件自己寫了保留，省電前的起點可能高估，實際省下的可能比紙上少。",
+        "電池用掉一半以後開 Wi-Fi，尤其一邊播聲音時，可能電壓不夠而重開機（推估）。《省電改版設計》寫明這次改版沒有解決這件事，要等打樣量。",
         "還沒有實體的板子；量產用的電路板要重畫，約 3 到 4.5 個月，趕 7 月最晚 4 月開始（推估）。",
         "數量他沒有說定，電池是暫定。改成薄的充電電池的話，《電池與充電評估》估電池每本 30 到 50 元（1,000 本是 3 萬到 5 萬元）、充電器每班約 900 到 1,800 元（照一班 6 到 8 本估的）；《電池怎麼解決》查到的零售標價是每顆 113 到 210 元，1,000 顆是 11 萬到 21 萬元，充電器和線 28 本約 4,900 元。都沒有報價。"
       ],
@@ -1812,7 +2009,7 @@ window.BOOK_PLANS = {
     {
       text: "電路、書裡的程式、傳輸座的程式、網頁，由誰來做？融聲自己做的話是誰，還是外包？工作費怎麼算？",
       askWho: "紀柏豪和 Fifi",
-      changes: "這一題沒有答案，基金會要的開發成本就答不出來。三套搭配要開發的東西不一樣多，寫在每一套的說明裡。先前的教具包規劃寫由融聲自己做，外包行情推估 20 萬到 45 萬元，沒有寫怎麼估的（未確認）。"
+      changes: "這一題沒有答案，基金會要的開發成本就答不出來。三套搭配要開發的東西不一樣多，寫在每一套的說明裡。先前的教具包規劃（《規劃_教具包需求與教案優化》第三版第 111 行，放在申請案的資料夾，不在這次查證的文件裡）寫由融聲自己做，外包行情推估 20 萬到 45 萬元，沒有寫怎麼估的（未確認）。"
     },
     {
       text: "1,000 是學生人數、組數，還是教具包份數？書是學生帶回家，還是留在學校或巡迴重複使用？",
@@ -1873,6 +2070,26 @@ window.BOOK_PLANS = {
     {
       text: "給幾年級用？開源、容易取得管不管到教具包的電路和設計？", askWho: "新北市文化基金會",
       changes: "年級會影響操作的難度和玩具檢驗；要公開設計的話，買現成模組就不一定合適。"
+    },
+    {
+      text: "省電改版之後還不知道的三件事，要等打樣量：睡著時的漏電有沒有真的降下來；電池用掉一半以後開 Wi-Fi（尤其一邊播聲音時）會不會電壓不夠而重開機；喇叭的放大零件改接 3.3 伏特的電源之後，音量夠不夠。",
+      askWho: "紀柏豪",
+      changes: "決定「一組新電池約可上 2.4 到 4.0 個一般課程」這個推估站不站得住。重開機那一件，《省電改版設計》寫明這次改版沒有解決。全部沒有實測。"
+    },
+    {
+      text: "聲音放不下 120 秒，要走哪一條路？現在 4 MB 的無線零件不壓縮只放得下約 55 秒（推估）。三條路：維持 4 MB、聲音改成四比一的壓縮，約 200 秒（推估），音質會變差一些；換同系列 8 MB 的，約 138 秒（推估），2026-12-23 庫存是 0；接受一本約 50 秒。",
+      askWho: "紀柏豪和 Fifi",
+      changes: "《省電改版設計》建議第一條，前提是紀柏豪和 Fifi 聽過壓縮後的聲音覺得可以。不擋這一輪，下單前要定。"
+    },
+    {
+      text: "省電改版會改到三個操作：按住 2.5 秒只會開 Wi-Fi、不會關；上傳的網頁多一顆「排好了」；關 Wi-Fi 和剛裝電池各有一聲短音。按鈕上的字和這兩個聲音要怎麼定？",
+      askWho: "Fifi",
+      changes: "《省電改版設計》先照教室走查的建議定了，寫明不同意的話改起來不難；按鈕的字和聲音請 Fifi 在打樣時定。"
+    },
+    {
+      text: "四號電池的量產版要不要焊 Type-C 孔？不焊每片少約 5 元，但出廠後就不能用線更新程式。",
+      askWho: "紀柏豪",
+      changes: "不急，打樣量完再定。"
     }
   ],
 
@@ -1890,7 +2107,7 @@ window.BOOK_PLANS = {
   ],
 
   notIncluded: [
-    "電路、書裡的程式、網頁、傳輸座程式的工作費：這次查證的文件都沒有估，由誰做也還沒定。先前的教具包規劃寫由融聲自己做，外包行情推估 20 萬到 45 萬元，沒有寫怎麼估的（未確認）。基金會要的開發成本主要是這一塊，所以這一頁還答不出來。",
+    "電路、書裡的程式、網頁、傳輸座程式的工作費：這次查證的文件都沒有估，由誰做也還沒定。先前的教具包規劃（《規劃_教具包需求與教案優化》第三版第 111 行，放在申請案的資料夾，不在這次查證的文件裡）寫由融聲自己做，外包行情推估 20 萬到 45 萬元，沒有寫怎麼估的（未確認）。基金會要的開發成本主要是這一塊，所以這一頁還答不出來。",
     "書本的結構設計、印刷打樣、繪本印刷與刀模。",
     "組裝、包裝、外盒。",
     "運費、關稅、5% 營業稅、報關費。",
@@ -1910,6 +2127,7 @@ window.BOOK_PLANS = {
   ],
 
   inconsistencies: [
+    "照紀柏豪目前的傾向配的那一套，合計有兩組數字：《需求與方案總整理》照兩顆四號電池算，1,000 本約 14.8 萬到 16.5 萬元，加打樣和試產是 17.8 萬到 21.5 萬元；約 200 本約 3 萬到 3.3 萬元，加打樣和試產是 6 萬到 8.3 萬元。這一頁照他後來暫定的三顆四號電池放書背算，1,000 本約 13.5 萬到 16.8 萬元，加打樣和試產是 16.5 萬到 21.8 萬元；約 200 本約 2.7 萬到 3.4 萬元，加打樣和試產是 5.7 萬到 8.4 萬元。兩組都是整理的人照文件的單價加起來的推估，沒有報價；後一組還不含書背的硬管和電池蓋（未確認）。「先看這裡」和配配看的第一套用的是後一組；用哪一組，還沒有人決定。",
     "「書自己開 Wi-Fi」定案了沒有：《班級傳輸座方案評估》開頭寫這個做法「12/23 已決定不採用」、班級傳輸座是主要做法；模擬器的方案資料和模擬器規格寫兩種做法還在比較、還沒有定案；需求原話第 23 句，紀柏豪偏向書自己開 Wi-Fi。這一頁照還沒定處理。",
     "各份文件的結論方向不同：三方檢查裡三個角色都選班級傳輸座，並寫 Wi-Fi 裝在書裡是一種解法、不是需求；《三條路比較與建議》建議先不要自己做電路板，先買樣品測現成模組；紀柏豪目前傾向每本書自己開 Wi-Fi、自己做電路板。",
     "約 96 元那一款是不是和舊模組同款：《三條路比較與建議》的表格寫「和舊模組同款的約 96 元」；《舊聲音模組調查》寫那一款只是介紹頁的標題寫著同一顆主晶片的型號，「是不是同一塊板」要問賣家。這一頁照後者，寫成未確認。",
@@ -2149,7 +2367,7 @@ window.BOOK_OPTIONS = {
   // 沒有哪一題在處理的需求，和「沒算進去的費用」裡哪幾項有關（照字面對）
   var ASKED_COSTS = [{ need: /開發成本/, cost: /工作費|打樣和試產/ }, { need: /研習的長度/, cost: /講師費|教師手冊/ }];
   var NAV = [["needs", "大家要什麼", "需求"], ["decisions", "要決定的幾件事", "決定"], ["mix", "配配看", "配配看"],
-    ["open", "還沒確認的事", "待確認"], ["steps", "下一步", "下一步"], ["appendix", "附錄", "附錄"]];
+    ["open", "要問人的事", "要問的"], ["steps", "下一步", "下一步"], ["appendix", "附錄", "附錄"]];
 
   // 用詞說明。只解釋詞的意思，不放數字；數字一律留在資料檔。match 是這個詞在資料裡的寫法。
   var GLOSSARY = [
@@ -2440,6 +2658,7 @@ window.BOOK_OPTIONS = {
       });
       return ok && n > 0;
     }
+    var askFilter = null;                // 「要問人的事」只列要問某一方的（renderOpen 裡設定）
     var leanPkg = null;
     packages.forEach(function (p) { if (!leanPkg && followsLean(p)) leanPkg = p; });
 
@@ -2722,12 +2941,13 @@ window.BOOK_OPTIONS = {
           el("th", "pl-bt-q", decButton(d, "pl-bt-go", [el("span", "pl-bt-no", ["第 ", num(i + 1), " 題"]), el("span", "pl-bt-t", d.title)]), { scope: "row" }),
           el("td", "pl-bt-lean", leanCell, { "data-col": "目前的想法" }),
           el("td", "pl-bt-sug", sug ? el("p", "pl-bt-pick", [el("b", null, sugName), shortGloss(sugName),
-            sug.newer ? el("span", "pl-tag pl-tag-ask", [icon("note"), "後來的文件改了建議"], { "data-sug-newer": "" }) : null], { "data-sug": sug.option }) : el("p", "pl-bt-none", "沒有建議"), { "data-col": "文件的建議（不是決定）" })
+            sug.newer ? el("span", "pl-tag pl-tag-ask", [icon("note"), "後來的文件改了建議"], { "data-sug-newer": "" }) : null,
+            list(sug.because).length ? el("span", "pl-bt-why", ["理由：", sug.because.join("；"), "。"], { "data-sug-why": sug.because.length }) : null], { "data-sug": sug.option }) : el("p", "pl-bt-none", "沒有建議"), { "data-col": "文件的建議（不是決定）" })
         ], { "data-brief-dec": d.id }));
       });
       table.appendChild(tb);
       box.appendChild(table);
-      box.appendChild(el("p", "pl-brief-note", "「文件的建議」出自這次由 AI 助理查資料寫成的幾份評估，不是任何人的決定。每一題的金額算法不同，不放在這張表裡並排，寫在各題自己的區塊；整套多少錢看下面。"));
+      var briefNote = el("p", "pl-brief-note", "「文件的建議」出自這次由 AI 助理查資料寫成的幾份評估，不是任何人的決定。每一題的金額算法不同，不放在上面那張表裡並排，寫在各題自己的區塊；整套多少錢看這裡。");
 
       var grid = el("div", "pl-brief-grid");
 
@@ -2744,8 +2964,9 @@ window.BOOK_OPTIONS = {
         var unpicked = decisions.filter(function (d) { return kinds[d.id].kind === "none"; });
         var tent = decisions.filter(function (d) { return kinds[d.id].kind === "lean" && kinds[d.id].tentative; });
         money.appendChild(el("p", "pl-brief-pkg", ["就是「配配看」裡的這一套：", el("b", null, nm.title), "。"]));
+        var proxyNote = null;
         if (proxies.length || unpicked.length || tent.length) {
-          money.appendChild(el("p", "pl-brief-proxy", [icon("hand"), el("span", null, [
+          proxyNote = (el("p", "pl-brief-proxy", [icon("hand"), el("span", null, [
             tent.length ? [tent.map(function (d) { return quote(d.title); }).join("、"), "放的是暫定的方向，還沒成立。"] : null,
             proxies.length ? [proxies.map(function (d) { return quote(d.title); }).join("、"), "是這一頁先放的，沒有人選過。"] : null,
             unpicked.length ? [unpicked.map(function (d) { return quote(d.title); }).join("、"), "這一套沒有選。"] : null])],
@@ -2769,9 +2990,18 @@ window.BOOK_OPTIONS = {
         });
         if (tot.childNodes.length) money.appendChild(tot);
         if (sameOne) money.appendChild(el("p", "pl-brief-one", ["每一種數量都另加只花一次的 ", rangeText(sums[0].s.oneLow, sums[0].s.oneHigh, "元"), "。"], { "data-brief-one": "" }));
+        // 這幾個數字和別的文件不一樣的話，緊接著寫出來
+        if (tot.childNodes.length) add(money, totalNote(leanPkg, "brief"));
+        // 合計數字先出現，哪幾題是暫定的、這一頁先放的寫在數字下面
+        if (proxyNote) money.appendChild(proxyNote);
         var fee = feeEntry(), ex = list(leanPkg.excludes);
         money.appendChild(el("p", "pl-brief-only", [el("b", null, "只算電子零件。"), fee ? ["還沒算進去的：", feeShort(fee)] : null,
-          ex.length ? el("span", "pl-brief-ex", ["這一套另外還有 ", num(ex.length), " 項沒算進去。"], { "data-brief-ex": ex.length }) : null], { "data-brief-only": "" }));
+          el("span", "pl-brief-ex", [list(data.notIncluded).length ? ["每一套都沒算進去的費用共 ", num(list(data.notIncluded).length), " 項"] : null,
+            ex.length ? [list(data.notIncluded).length ? "；" : null, "這一套自己另外列了 ", num(ex.length), " 項"] : null, "。"], { "data-brief-ex": ex.length, "data-brief-notin": list(data.notIncluded).length })], { "data-brief-only": "" }));
+        // 這一套和大家說過的話對得上的地方（資料的 moneyPoints）
+        if (list(leanPkg.moneyPoints).length) {
+          money.appendChild(el("ul", "pl-brief-points", leanPkg.moneyPoints.map(function (t) { return el("li", null, [icon("check"), el("span", null, t)]); }), { "data-brief-points": leanPkg.moneyPoints.length }));
+        }
         var goPkg = el("button", "pl-linkbtn", "看這一套怎麼算、還有什麼沒算", { "data-goto-pkg": leanPkg.key });
         goPkg.addEventListener("click", function () { gotoBlock(pkgEls[leanPkg.key], goPkg, "h3"); });
         money.appendChild(el("p", "pl-brief-more", goPkg));
@@ -2828,6 +3058,7 @@ window.BOOK_OPTIONS = {
       }
       grid.appendChild(next);
       box.appendChild(grid);
+      box.appendChild(briefNote);
       var gl = glossFor(box, "這幾個詞是什麼意思");
       if (gl) box.firstChild.appendChild(gl);
       return box;
@@ -3006,8 +3237,8 @@ window.BOOK_OPTIONS = {
         if (askQs.length || mailNo) {
           var wait = [el("b", null, "在等什麼")];
           if (askQs.length) {
-            var goQ = el("button", "pl-linkbtn", ["要問", who, "的 ", num(askQs.length), " 件事"], { "data-goto-block": "questions" });
-            goQ.addEventListener("click", function () { gotoBlock(blocks.questions, goQ, "h2"); });
+            var goQ = el("button", "pl-linkbtn", ["要問", who, "的 ", num(askQs.length), " 件事"], { "data-goto-block": "questions", "data-ask-only": who });
+            goQ.addEventListener("click", function () { if (askFilter) askFilter(who, true); gotoBlock(blocks.questions, goQ, "h2"); });
             wait.push(goQ);
           }
           if (mailNo) {
@@ -3141,23 +3372,63 @@ window.BOOK_OPTIONS = {
 
     // ------------------------------------------------------------ 2. 要決定的幾件事
 
-    function costHead(o) {
-      var u = parseUnit(o.costUnit);
-      if (!hasNum(o.costLow) || !hasNum(o.costHigh)) {
-        return el("p", "pl-cost pl-cost-unk", basisTag(o.basis || "未確認"), { "data-cost": "none" });
-      }
-      return el("p", "pl-cost", [el("span", "pl-cost-n", rangeNodes(o.costLow, o.costHigh, u.unit, o.basis === "推估")), basisTag(o.basis)],
-        { "data-cost": rangeText(o.costLow, o.costHigh, u.unit) });
+    // 同一個選項在不同做法底下的金額（資料的 costBy）：挑和 p 對得上的那一個。when 寫到的題目在 p 裡沒選，就算對不上
+    function costVariant(o, p) {
+      var hit = null;
+      list(o && o.costBy).forEach(function (v) {
+        if (hit || !v || !v.when || !hasNum(v.low) || !hasNum(v.high)) return;
+        var keys = Object.keys(v.when);
+        if (keys.length && keys.every(function (k) { return p && p[k] === v.when[k]; })) hit = v;
+      });
+      return hit;
+    }
+    function whenText(v) { return Object.keys(v.when).map(function (k) { return optName(k, v.when[k]); }).join("、"); }
+    function whenKey(v) { return v ? Object.keys(v.when).map(function (k) { return k + "=" + v.when[k]; }).join(";") : ""; }
+    // 選項卡片上的金額照哪一組選擇挑：配配看有選就照選的，都沒選就照目前傾向配的那一套
+    function costContext() {
+      var any = decisions.some(function (d) { return !!picks[d.id]; });
+      if (any) return { by: "user", picks: picks, pkg: matchPackage(picks) };
+      return leanPkg ? { by: "lean", picks: leanPkg.picks || {}, pkg: leanPkg } : { by: "", picks: {}, pkg: null };
+    }
+    function costOf(o, v) {
+      return { low: v ? v.low : o.costLow, high: v ? v.high : o.costHigh, basis: v ? v.basis || o.basis : o.basis, u: parseUnit(v ? v.unit : o.costUnit) };
     }
 
-    function fitCounts(o) {
-      var c = {};
-      Object.keys(o.fits || {}).forEach(function (id) { var m = o.fits[id].mark; c[m] = (c[m] || 0) + 1; });
-      var order = MARKS.concat(Object.keys(c).filter(function (m) { return MARKS.indexOf(m) < 0; }));
-      return el("ul", "pl-fitcount", order.filter(function (m) { return c[m]; }).map(function (m) {
-        return el("li", null, [markTag(m), " ", el("span", "pl-num", c[m])], { "data-mark": m, "data-count": c[m] });
-      }));
+    function costHead(o, v) {
+      var c = costOf(o, v);
+      if (!hasNum(c.low) || !hasNum(c.high)) {
+        return el("p", "pl-cost pl-cost-unk", basisTag(c.basis || "未確認"), { "data-cost": "none" });
+      }
+      return el("p", "pl-cost", [el("span", "pl-cost-n", rangeNodes(c.low, c.high, c.u.unit, c.basis === "推估")), basisTag(c.basis)],
+        { "data-cost": rangeText(c.low, c.high, c.u.unit) });
     }
+
+    // 卡片上「多少錢」那一格：金額、照哪個做法算的、整套是多少。配配看每改一次就重畫
+    var costCells = [];
+    function drawCost(cell) {
+      var d = cell.d, o = cell.o, box = cell.box, ctx = costContext(), v = costVariant(o, ctx.picks), c = costOf(o, v);
+      box.textContent = "";
+      box.setAttribute("data-cost-by", v ? ctx.by : "");
+      box.setAttribute("data-cost-when", whenKey(v));
+      box.appendChild(costHead(o, v));
+      if (v) {
+        box.appendChild(el("p", "pl-cost-ctx", [icon(ctx.by === "user" ? "check" : "lean"), el("span", null, [ctx.by === "user" ? "照你在配配看選的做法算：" : "照目前的傾向算：", whenText(v), "。"])], { "data-cost-ctx": ctx.by }));
+      } else if (list(o.costBy).length) {
+        box.appendChild(el("p", "pl-cost-ctx pl-cost-ctx-all", [icon("note"), el("span", null, "這是幾種做法合起來的範圍；目前選的做法沒有單獨的數字。")], { "data-cost-ctx": "all" }));
+      }
+      if (c.u.note) box.appendChild(el("p", "pl-cost-u", c.u.note));
+      // 金額很大、又只算這一題的東西時，旁邊寫出整套是多少，免得和「先看這裡」的數字對不起來
+      var pkg = ctx.pkg, t = null;
+      if (!v && pkg && (pkg.picks || {})[d.id] === o.key && hasNum(c.low) && hasNum(c.high) && isBig(c.low, c.high, c.u.unit)) {
+        t = d.id === QUANTITY ? totalOf(pkg, o.key) : totalOf(pkg, ctx.picks[QUANTITY]) || totalOf(pkg, (pkg.picks || {})[QUANTITY]);
+        var sm = sumOf(t);
+        if (sm) {
+          box.appendChild(el("p", "pl-cost-pkg", [icon("note"), el("span", null, ["這個數字只算這一題的東西，不是整套。照", quote(pkgName(pkg).title), "整套配，", optName(QUANTITY, t.quantity),
+            "的電子零件合計是 ", rangeText(sm.low, sm.high, "元"), sm.basis ? "（" + sm.basis + "）" : null, "。", pkg.totalNote ? "別的文件寫的不一樣，說明在「先看這裡」的合計旁邊。" : null])], { "data-cost-pkg": pkg.key, "data-cost-pkg-q": t.quantity }));
+        }
+      }
+    }
+    function refreshCosts() { costCells.forEach(drawCost); }
 
     function fitRow(id, f) {
       var n = needById[id];
@@ -3224,6 +3495,74 @@ window.BOOK_OPTIONS = {
         table, sim], { "data-side": d.id });
     }
 
+    // 建議的理由如果寫成「一，…。二，…。三，…。」，拆成清單直接列出來，不收起來。字一個都不改：開頭、每一點、後面的說明接起來就是原文
+    function splitReasons(text) {
+      text = String(text == null ? "" : text);
+      var marks = ["一", "二", "三", "四", "五", "六"], at = [], from = 0;
+      for (var i = 0; i < marks.length; i++) {
+        var k = text.indexOf("。" + marks[i] + "，", from);
+        if (k < 0) break;
+        at.push(k + 1);
+        from = k + 1;
+      }
+      if (at.length < 2) return null;
+      var items = [];
+      for (var j = 0; j < at.length; j++) {
+        var end = j + 1 < at.length ? at[j + 1] : text.indexOf("。", at[j]) + 1;
+        if (end <= at[j]) end = text.length;
+        items.push(text.slice(at[j], end));
+        if (j === at.length - 1) return { lead: text.slice(0, at[0]), items: items, rest: text.slice(end) };
+      }
+      return null;
+    }
+    function reasonNodes(text, moreLabel) {
+      var r = splitReasons(text);
+      if (!r) return leadMore(text, 34, moreLabel);
+      return el("div", "pl-lm", [para(r.lead), el("ol", "pl-reasons", r.items.map(function (t) { return el("li", null, t); }), { "data-reasons": r.items.length }),
+        r.rest ? disclose("看其他的說明", para(r.rest), "pl-d-inline") : null]);
+    }
+
+    // 書背放電池的示意圖。線條畫在這裡，圖上的說明（含每一個尺寸）都是資料裡的字，照編號列在圖旁邊
+    function figMark(x, y, n) {
+      return '<circle class="pl-fig-dot" cx="' + x + '" cy="' + y + '" r="11"/><text class="pl-fig-n" x="' + x + '" y="' + (y + 4.5) + '" text-anchor="middle">' + n + "</text>";
+    }
+    var FIG = {
+      front: { box: "8 8 380 470", marks: [[[28, 190]], [[28, 300]], [[28, 436]], [[150, 170]], [[278, 184], [296, 290]], [[298, 68]], [[198, 462], [364, 230]]],
+        art: '<rect class="pl-fig-paper" x="50" y="20" width="296" height="420" rx="3"/>' +
+          '<path class="pl-fig-fold" d="M77 20V148"/>' +
+          '<rect class="pl-fig-tube" x="50" y="148" width="27" height="292" rx="5"/>' +
+          '<path class="pl-fig-line" d="M57 152h13M57 156h13M57 160h13"/>' +
+          '<rect class="pl-fig-cell" x="53" y="165" width="21" height="89" rx="3"/><rect class="pl-fig-cell" x="53" y="254" width="21" height="89" rx="3"/><rect class="pl-fig-cell" x="53" y="343" width="21" height="89" rx="3"/>' +
+          '<rect class="pl-fig-cap" x="50" y="432" width="27" height="8" rx="2"/><circle class="pl-fig-screw" cx="63.5" cy="436" r="2.2"/>' +
+          '<circle class="pl-fig-dash" cx="298" cy="68" r="25"/><rect class="pl-fig-dash" x="236" y="150" width="84" height="68" rx="3"/><circle class="pl-fig-dash" cx="296" cy="290" r="36"/>' +
+          '<path class="pl-fig-wire" d="M77 200C130 200 170 184 236 184"/>' +
+          '<path class="pl-fig-dim" d="M50 462H346M50 456V468M346 456V468M364 20V440M358 20H370M358 440H370"/>' +
+          '<path class="pl-fig-lead" d="M39 190H50M39 300H53M39 436H50"/>' },
+      side: { box: "4 96 372 138", marks: [[[24, 165]], [[96, 165]], [[356, 165]], [[168, 110]]],
+        art: '<rect class="pl-fig-paper" x="150" y="129" width="190" height="72"/>' +
+          '<path class="pl-fig-line" d="M150 139H236M150 145H236M150 151H236M150 157H236"/><path class="pl-fig-ink" d="M150 163H340"/>' +
+          '<circle class="pl-fig-tube" cx="96" cy="165" r="54"/><circle class="pl-fig-cell" cx="96" cy="165" r="42"/>' +
+          '<path class="pl-fig-dim" d="M24 111V219M18 111H30M18 219H30M356 129V201M350 129H362M350 201H362M150 111H186M186 111V129"/>' }
+    };
+    function figPanel(kind, part) {
+      var g = FIG[kind], labels = list(part && part.labels);
+      if (!g || !labels.length) return null;
+      var marks = "";
+      labels.forEach(function (t, i) { list(g.marks[i]).forEach(function (pt) { marks += figMark(pt[0], pt[1], i + 1); }); });
+      var holder = el("div", "pl-fig-art pl-fig-art-" + kind, null, { "aria-hidden": "true" });
+      holder.innerHTML = '<svg class="pl-fig-svg" viewBox="' + g.box + '" focusable="false">' + g.art + marks + "</svg>";
+      return el("div", "pl-fig-p", [part.title ? el("h5", null, part.title) : null, holder,
+        el("ol", "pl-fig-l", labels.map(function (t, i) { return el("li", null, [el("span", "pl-fig-k", String(i + 1)), el("span", null, t)]); }))], { "data-fig": kind });
+    }
+    function renderSketch(d, o) {
+      var sk = o.sketch;
+      if (!sk) return null;
+      var panels = [figPanel("front", sk.front), figPanel("side", sk.side)].filter(function (x) { return !!x; });
+      if (!panels.length) return null;
+      return el("div", "pl-fig", [el("h4", null, [icon("doc"), sk.title || o.name, el("span", "pl-fig-of", ["選項", quote(o.name)])]),
+        el("div", "pl-fig-ps", panels), sk.note ? el("p", "pl-fig-note", sk.note) : null], { "data-sketch": o.key });
+    }
+
     function renderOption(d, o, leans, sug) {
       var badges = [];
       leans.forEach(function (l) {
@@ -3233,23 +3572,55 @@ window.BOOK_OPTIONS = {
       });
       if (sug && sug.option === o.key) badges.push(el("span", "pl-badge pl-badge-sug", [icon("doc"), "文件的建議"], { "data-badge": "sug" }));
       if (sug && sug.older && sug.older.option === o.key) badges.push(el("span", "pl-badge pl-badge-old", [icon("doc"), "文件原本的建議"], { "data-badge": "oldsug" }));
-      var u = parseUnit(o.costUnit), ids = Object.keys(o.fits || {});
+      var ids = Object.keys(o.fits || {});
       var mustIds = ids.filter(function (id) { return needById[id] && needById[id].level === MUST; });
       var card = el("article", "pl-opt", null, { "data-option": o.key });
-      card.appendChild(el("header", "pl-opt-h", [el("h4", null, o.name), badges.length ? el("p", "pl-badges", badges) : null]));
+      // 擋路的問題放最上面：照目前的傾向配的時候這一項不能選；標成「一定要」的需求不符合
+      var blocked = [], whys = [], mustNo = [], rest = {};
+      Object.keys((leanPkg && leanPkg.picks) || {}).forEach(function (k) { if (k !== d.id) rest[k] = leanPkg.picks[k]; });
+      blockers(d.id, o.key, rest).forEach(function (b) {
+        blocked.push(el("li", null, quote(decById[b.decision].title) + "放的是" + quote(optName(b.decision, b.option)) + "。", { "data-stop": "blocked", "data-stop-by": b.decision }));
+        if (b.why) whys.push(el("li", null, b.why));
+      });
+      mustIds.forEach(function (id) {
+        if (o.fits[id].mark === "不符合") mustNo.push(el("li", null, ["標成「一定要」的這一條不符合：", needButton(id)], { "data-stop": "must", "data-need": id }));
+      });
+      var stop = null;
+      if (blocked.length || mustNo.length) {
+        stop = el("div", "pl-opt-stop", [el("p", "pl-opt-stop-h", [icon("stop"), blocked.length ? "照目前的傾向配，這一項不能選" : "有「一定要」的需求不符合"]),
+          el("ul", "pl-list", blocked.concat(mustNo)),
+          whys.length ? disclose("為什麼不能選", el("ul", "pl-list pl-dots", whys), "pl-d-inline pl-d-stop") : null], { "data-stops": blocked.length + mustNo.length });
+      }
+      card.appendChild(el("header", "pl-opt-h", [el("h4", null, o.name), badges.length ? el("p", "pl-badges", badges) : null, stop]));
       if (o.oneLine) card.appendChild(el("p", "pl-opt-one", o.oneLine));
-      card.appendChild(el("div", "pl-opt-cost", [el("h5", null, "多少錢"), costHead(o), u.note ? el("p", "pl-cost-u", u.note) : null,
+      var costBox = el("div", "pl-cost-box");
+      costCells.push({ d: d, o: o, box: costBox });
+      card.appendChild(el("div", "pl-opt-cost", [el("h5", null, "多少錢"), costBox,
         o.costText ? disclose("金額怎麼來的", para(o.costText), "pl-d-inline") : null]));
-      if (o.time) card.appendChild(el("div", "pl-opt-time", [el("h5", null, "要多久"), el("p", null, o.time)]));
+      if (o.time) {
+        card.appendChild(el("div", "pl-opt-time", [el("h5", null, "要多久"), el("p", "pl-opt-time-t", o.time),
+          list(o.timeMore).length ? disclose("另一份數字和保留", el("ul", "pl-list pl-dots", o.timeMore.map(function (t) { return el("li", null, t); })), "pl-d-inline pl-d-time", [el("span", "pl-num", o.timeMore.length), " 項"]) : null]));
+      }
+      if (o.thickness && o.thickness.text) {
+        card.appendChild(el("div", "pl-opt-thick", [el("h5", null, "書會多厚"), el("p", "pl-opt-thick-t", [el("span", null, o.thickness.text), o.thickness.basis ? basisTag(o.thickness.basis) : null]),
+          o.sketch ? el("p", "pl-opt-thick-fig", "示意圖在這一題的選項卡片下面。") : null], { "data-thick": o.thickness.basis || "" }));
+      }
       if (list(o.pros).length) card.appendChild(el("div", "pl-pc pl-pros", [el("h5", null, "好處"), moreList(o.pros, 2, "pl-dots pl-plus")]));
       if (list(o.cons).length) card.appendChild(el("div", "pl-pc pl-cons", [el("h5", null, "壞處"), moreList(o.cons, 2, "pl-dots pl-minus")]));
       if (ids.length) {
-        var fit = el("div", "pl-opt-fit", [el("h5", null, "對需求符不符合"), fitCounts(o)]);
+        // 不數條數（條數不分輕重，會誤導）：只列「一定要」那幾條的結果、其他標成不符合的是哪幾條，其餘逐條看
+        var fit = el("div", "pl-opt-fit", [el("h5", null, "對需求符不符合")]);
+        var noIds = ids.filter(function (id) { return o.fits[id].mark === "不符合" && mustIds.indexOf(id) < 0; });
         if (mustIds.length) {
           fit.appendChild(el("ul", "pl-fitmust", mustIds.map(function (id) {
             return el("li", null, [markTag(o.fits[id].mark), el("span", null, ["「一定要」：", needById[id].text])], { "data-need": id });
           })));
-        }
+        } else fit.appendChild(el("p", "pl-fit-none", "這一題沒有比到標成「一定要」的需求。", { "data-fit-nomust": "" }));
+        if (noIds.length) {
+          fit.appendChild(el("ul", "pl-fitno", noIds.map(function (id) {
+            return el("li", null, [markTag("不符合"), needButton(id)], { "data-need": id });
+          })));
+        } else fit.appendChild(el("p", "pl-fit-none", mustIds.length ? "其他比到的需求，沒有標成不符合的。" : "比到的需求，沒有標成不符合的。", { "data-fit-nono": "" }));
         fit.appendChild(disclose("逐條看", el("ul", "pl-fits", ids.map(function (id) { return fitRow(id, o.fits[id]); })), "pl-d-inline pl-d-fits", [el("span", "pl-num", ids.length), " 條"]));
         card.appendChild(fit);
       }
@@ -3338,14 +3709,16 @@ window.BOOK_OPTIONS = {
         sv.appendChild(el("p", "pl-view-pick", ["建議", el("b", null, optName(d.id, sug.option))]));
         if (sug.newer) sv.appendChild(el("p", "pl-view-note", sug.newer, { "data-sug-newer": "" }));
         if (sug.older && sug.older.text) sv.appendChild(el("p", "pl-view-note", [el("b", null, "文件原本的建議"), "：", sug.older.text], { "data-sug-older": sug.older.option || "" }));
-        if (sug.why) sv.appendChild(el("div", "pl-reason", [el("h5", null, "建議的理由"), leadMore(sug.why, 34, "看完整的理由")]));
+        if (sug.why) sv.appendChild(el("div", "pl-reason", [el("h5", null, "建議的理由"), reasonNodes(sug.why, "看完整的理由")]));
         if (sug.against) sv.appendChild(el("div", "pl-reason pl-reason-no", [el("h5", null, "這個建議的弱點"), leadMore(sug.against, 34, "看完整的弱點")]));
         views.appendChild(sv);
       }
       art.appendChild(views);
       var side = renderSide(d);
       if (side) art.appendChild(side);
-      art.appendChild(el("div", "pl-opts pl-opts-" + Math.min(list(d.options).length, 4), list(d.options).map(function (o) { return renderOption(d, o, leans, sug); })));
+      if (d.thicknessRef) art.appendChild(el("p", "pl-dec-ref", [icon("note"), el("span", null, [el("b", null, "書會多厚"), "每張卡片各有一格。", d.thicknessRef])], { "data-thick-ref": "" }));
+      art.appendChild(el("div", "pl-opts pl-opts-" + Math.min(list(d.options).length, 4) + (list(d.options).some(function (o) { return o.thickness && o.thickness.text; }) ? "" : " pl-opts-flat"), list(d.options).map(function (o) { return renderOption(d, o, leans, sug); })));
+      list(d.options).forEach(function (o) { var fig = renderSketch(d, o); if (fig) art.appendChild(fig); });
       var mx = renderMatrix(d);
       if (mx) art.appendChild(mx);
       return art;
@@ -3503,17 +3876,21 @@ window.BOOK_OPTIONS = {
       var p = splitLabel(pk.name, 24);
       return { kicker: p[0], title: p[1] };
     }
+    // 這一套的合計和別的文件寫的不一樣時（資料的 totalNote），那句話放在合計數字旁邊：第一屏、配法卡片、配配看的金額都放
+    function totalNote(pk, where) {
+      return pk && pk.totalNote ? el("p", "pl-tnote", [icon("note"), el("span", null, pk.totalNote)], { "data-total-note": pk.key, "data-total-note-at": where }) : null;
+    }
 
     // 金額旁邊固定的一塊：這只是電子零件，工作費還沒算
     function notCounted() {
       var not = list(data.notIncluded);
       if (!not.length) return null;
-      var fee = feeEntry(), rest = not.length - (fee ? 1 : 0);
-      var go = el("button", "pl-linkbtn", ["看沒算進去的 ", num(not.length), " 項"], { "data-goto-block": "not-included" });
+      var fee = feeEntry();
+      var go = el("button", "pl-linkbtn", ["看這 ", num(not.length), " 項"], { "data-goto-block": "not-included" });
       go.addEventListener("click", function () { gotoBlock(blocks["not-included"], go); });
       return el("div", "pl-notin", [el("h4", null, [icon("note"), "這個金額只算電子零件"]),
         fee ? el("p", "pl-notin-fee", labeled(fee, 30)) : null,
-        el("p", "pl-notin-more", [fee && rest > 0 ? ["另外還有 ", num(rest), " 項也沒算進去。"] : null, go])], { "data-notin": "" });
+        el("p", "pl-notin-more", [el("span", null, ["每一套都沒算進去的費用共 ", num(not.length), " 項", fee ? "，上面這一項是其中之一" : null, "。"]), go])], { "data-notin": not.length });
     }
 
     function renderMix() {
@@ -3563,6 +3940,7 @@ window.BOOK_OPTIONS = {
             el("div", "pl-pkg-what", [el("h4", null, "每一題放了什麼"), rowsUl,
               anyProxy ? el("p", "pl-pkg-proxy", [icon("hand"), el("span", null, "標「" + PROXY_TEXT + "」的那幾題，套用之後請自己改。")]) : null]),
             tot.childNodes.length ? tot : null,
+            tot.childNodes.length ? totalNote(pk, "card") : null,
             keep, btn, result
           ], { "data-package": pk.key });
           pkgEls[pk.key] = card;
@@ -3579,12 +3957,12 @@ window.BOOK_OPTIONS = {
 
       // 一題一題選
       var board = el("div", "pl-mix pl-paper");
-      var headRow = el("div", "pl-mix-h", [el("h3", null, ["自己配", packages.length ? el("span", "pl-mix-only", ["只有 ", num(packages.length), " 套有合計"], { "data-mix-only": packages.length }) : null]), el("p", "pl-mix-now", null, { "data-now": "" })]);
+      var headRow = el("div", "pl-mix-h", [el("h3", null, ["一題一題換著看", packages.length ? el("span", "pl-mix-only", ["只有 ", num(packages.length), " 套有合計"], { "data-mix-only": packages.length }) : null]), el("p", "pl-mix-now", null, { "data-now": "" })]);
       var resetBtn = el("button", "pl-btn pl-btn-plain", "全部清掉", { "data-reset": "" });
       headRow.appendChild(resetBtn);
       board.appendChild(headRow);
       if (packages.length) {
-        board.appendChild(el("p", "pl-mix-how", ["只有和上面 ", num(packages.length), " 套一模一樣的組合算得出合計。換掉任何一題，合計就寫未確認：金額那一格會直接列出每一題各自的金額（算法不同，不能相加），和最接近的那一套的合計；哪些需求符合、要先確認什麼，照樣會列。"], { "data-mix-how": "" }));
+        board.appendChild(el("p", "pl-mix-how", ["這一區主要用來看需求符不符合、要先確認什麼。合計只有上面 ", num(packages.length), " 套算過：和其中一套一模一樣的組合才有合計，換掉任何一題，合計就寫未確認，這一頁不替你們加。這時金額那一格會列出每一題各自的金額（資料裡有照做法分開寫的，只列和你其他題對得上的那一個；每一題算法不同，不能相加），和最接近的那一套的合計。"], { "data-mix-how": "" }));
       }
       var rows = {};
       decisions.forEach(function (d) {
@@ -3721,7 +4099,7 @@ window.BOOK_OPTIONS = {
         }
         var pkg = pkgByKey(m.pkg);
         if (m.state === "no-combo-total") {
-          money.appendChild(el("p", "pl-unk", [basisTag("未確認"), el("span", null, ["這個組合沒有算過合計。算過的只有上面 ", num(packages.length), " 套；下面先列每一題各自的金額，再列最接近的那一套。"])], { "data-no-total": "" }));
+          money.appendChild(el("p", "pl-unk", [basisTag("未確認"), el("span", null, ["這個組合，這一頁沒有算過合計。這一頁算過的只有上面 ", num(packages.length), " 套；下面先列每一題各自的金額（有別的文件算過的，會寫出是哪一份），再列最接近的那一套。"])], { "data-no-total": "" }));
           money.appendChild(ownCosts(true));
           var best = 0, near = [];
           packages.forEach(function (pk) {
@@ -3735,12 +4113,12 @@ window.BOOK_OPTIONS = {
             box.appendChild(el("p", "pl-near-t", [el("b", null, "最接近的現成配法"), pk.name]));
             // 差在哪幾題：兩邊的選項各自多少錢並排寫出來，不替你們加減
             box.appendChild(el("ul", "pl-list pl-dots", diff.map(function (k) {
-              return el("li", null, ["差在「" + decById[k].title + "」：那一套是「" + optName(k, pk.picks[k]) + "」", costBit(k, pk.picks[k]),
-                "，你選的是「" + optName(k, picks[k]) + "」", costBit(k, picks[k]), "。"], { "data-diff": k });
+              return el("li", null, ["差在「" + decById[k].title + "」：那一套是「" + optName(k, pk.picks[k]) + "」", costBit(k, pk.picks[k], pk.picks),
+                "，你選的是「" + optName(k, picks[k]) + "」", costBit(k, picks[k], picks), "。"], { "data-diff": k });
             })));
             if (diff.length) box.appendChild(el("p", "pl-near-note", "兩邊的金額照各自寫的數量和範圍算，可能不是同一種算法，不能直接相減。"));
             var t = totalOf(pk, picks[QUANTITY]) || list(pk.totals)[0];
-            if (t) { box.appendChild(el("p", "pl-near-sum", "那一套的合計：")); box.appendChild(sumBlock(t, quantityName(t.quantity), false)); }
+            if (t) { box.appendChild(el("p", "pl-near-sum", "那一套的合計：")); box.appendChild(sumBlock(t, quantityName(t.quantity), false)); add(box, totalNote(pk, "near")); }
             money.appendChild(box);
           });
           return done();
@@ -3756,6 +4134,7 @@ window.BOOK_OPTIONS = {
             optionOf(QUANTITY, picks[QUANTITY]) && optionOf(QUANTITY, picks[QUANTITY]).costText ? disclose("這個數量在資料裡的說法", para(optionOf(QUANTITY, picks[QUANTITY]).costText), "pl-d-inline") : null
           ], { "data-quantity": picks[QUANTITY] }));
         } else money.appendChild(el("p", "pl-hint", ["「" + (qd ? qd.title : "數量") + "」還沒選，先把算過的數量都列出來。"]));
+        add(money, totalNote(pkg, "money"));
         var others = list(pkg.totals).filter(function (t) { return t.quantity !== picks[QUANTITY]; });
         if (others.length) {
           var blocks2 = others.map(function (t) { return sumBlock(t, quantityName(t.quantity), false); });
@@ -3771,13 +4150,13 @@ window.BOOK_OPTIONS = {
         done();
       }
 
-      // 某個選項自己的金額，寫成括號裡的一小段（最接近的配法那裡用）
-      function costBit(decId, key) {
+      // 某個選項自己的金額，寫成括號裡的一小段（最接近的配法那裡用）。p 是這個選項屬於哪一組選擇：那一套的照那一套算，你選的照你選的算
+      function costBit(decId, key, p) {
         var o = optionOf(decId, key);
         if (!o) return null;
-        var u = parseUnit(o.costUnit);
-        return hasNum(o.costLow) && hasNum(o.costHigh) ? el("span", "pl-near-c", ["（", rangeText(o.costLow, o.costHigh, u.unit), o.basis ? "，" + o.basis : null, "）"])
-          : el("span", "pl-near-c", "（金額" + (o.basis || "未確認") + "）");
+        var c = costOf(o, costVariant(o, p));
+        return hasNum(c.low) && hasNum(c.high) ? el("span", "pl-near-c", ["（", rangeText(c.low, c.high, c.u.unit), c.basis ? "，" + c.basis : null, "）"])
+          : el("span", "pl-near-c", "（金額" + (c.basis || "未確認") + "）");
       }
 
       // open：算不出合計的時候，這一塊直接攤開，不收起來
@@ -3786,16 +4165,17 @@ window.BOOK_OPTIONS = {
         decisions.forEach(function (d) {
           var o = optionOf(d.id, picks[d.id]);
           if (!o) return;
-          var u = parseUnit(o.costUnit);
+          var v = costVariant(o, picks), c = costOf(o, v), u = c.u;
           rowsOut.push(el("li", null, [el("span", "pl-own-t", [d.title, "：", o.name]),
-            hasNum(o.costLow) && hasNum(o.costHigh) ? el("span", "pl-own-v", [rangeNodes(o.costLow, o.costHigh, u.unit, o.basis === "推估"), basisTag(o.basis)]) : el("span", "pl-own-v", basisTag(o.basis || "未確認")),
-            u.note ? el("span", "pl-own-u", u.note) : null]));
+            hasNum(c.low) && hasNum(c.high) ? el("span", "pl-own-v", [rangeNodes(c.low, c.high, u.unit, c.basis === "推估"), basisTag(c.basis)]) : el("span", "pl-own-v", basisTag(c.basis || "未確認")),
+            v ? el("span", "pl-own-u pl-own-by", ["照你其他題選的做法算：", whenText(v), "。"]) : list(o.costBy).length ? el("span", "pl-own-u pl-own-by", "這是幾種做法合起來的範圍；你選的做法沒有單獨的數字。") : null,
+            u.note ? el("span", "pl-own-u", u.note) : null], { "data-own": d.id, "data-own-when": whenKey(v), "data-own-cost": hasNum(c.low) && hasNum(c.high) ? rangeText(c.low, c.high, u.unit) : "none" }));
         });
         if (!rowsOut.length) return null;
         var warn = null;
         list(data.inconsistencies).forEach(function (t) { if (!warn && /不能直接相加/.test(t)) warn = t; });
         var box = disclose("每一題各自的金額（不能直接相加）", [
-          el("p", "pl-own-scope", "每一題的金額是照它自己寫的數量和範圍算的（寫在金額下面），不會跟著你在「" + (qd ? qd.title : "數量") + "」選的數量變。", { "data-own-scope": "" }),
+          el("p", "pl-own-scope", "資料裡有照做法分開寫金額的題目，這裡只列和你其他題的選擇對得上的那一個；沒有分開寫的，照它自己寫的數量和範圍（寫在金額下面）。每一題的算法不同，所以不能相加。", { "data-own-scope": "" }),
           el("ul", "pl-own", rowsOut), warn ? el("p", "pl-own-warn", labeled(warn, 24)) : null], "pl-d-inline pl-d-own");
         if (open) box.open = true;
         return box;
@@ -3896,9 +4276,9 @@ window.BOOK_OPTIONS = {
       function drawFirst(m) {
         first.textContent = "";
         first.setAttribute("data-count", m.firstCount);
-        first.appendChild(el("h3", null, "還要先確認什麼"));
-        if (!m.first.length) { first.appendChild(el("p", "pl-hint", "選了之後，這裡會列出這樣配要先確認的事。")); return; }
-        first.appendChild(el("p", "pl-first-n", ["共 ", el("span", "pl-num", m.firstCount), " 件。"]));
+        first.appendChild(el("h3", null, "選項上寫的要先確認的事"));
+        if (!m.first.length) { first.appendChild(el("p", "pl-hint", "選了之後，這裡會列出你選的那幾個選項各自寫的要先確認的事。")); return; }
+        first.appendChild(el("p", "pl-first-n", ["共 ", el("span", "pl-num", m.firstCount), " 件，是你選的這幾個選項各自寫的。要問人的事是另一份清單，在「要問人的事」。"]));
         m.first.forEach(function (g) {
           first.appendChild(el("div", "pl-first-g", [
             el("h4", null, [el("span", "pl-first-d", decById[g.decision].title), optName(g.decision, g.option)]),
@@ -3939,7 +4319,7 @@ window.BOOK_OPTIONS = {
         else {
           if (m.state === "total") {
             parts.push(el("span", "pl-bar-i", ["電子零件合計", rangeNodes(m.sum.low, m.sum.high, "元", m.sum.basis === "推估"),
-              m.sum.oneLow != null ? ["，加上只花一次的費用是 ", rangeText(m.sum.sumLow, m.sum.sumHigh, "元")] : null, m.sum.basis ? "（" + m.sum.basis + "）" : null, "；工作費還沒算。"], { "data-bar": "money" }));
+              m.sum.oneLow != null ? ["，再加只花一次的費用 ", rangeText(m.sum.oneLow, m.sum.oneHigh, "元"), "，合起來是 ", rangeText(m.sum.sumLow, m.sum.sumHigh, "元")] : null, m.sum.basis ? "（" + m.sum.basis + "）" : null, "；工作費還沒算。"], { "data-bar": "money" }));
           } else if (m.state === "incomplete") parts.push(el("span", "pl-bar-i", "還沒選完，算不出合計。"));
           else if (m.state === "no-quantity") parts.push(el("span", "pl-bar-i", "數量還沒選，合計看下面。"));
           else parts.push(el("span", "pl-bar-i", "合計未確認。"));
@@ -4008,6 +4388,7 @@ window.BOOK_OPTIONS = {
         drawAbout(m);
         drawBar(m);
         drawCards(m);
+        refreshCosts();
         out.setAttribute("data-package", m.pkg || "");
         out.setAttribute("data-state", m.state);
         pkgBtns.forEach(function (b) {
@@ -4017,7 +4398,7 @@ window.BOOK_OPTIONS = {
           b.btn.parentNode.classList.toggle("pl-is-on", on);
         });
         var now = headRow.querySelector("[data-now]"), pkg = pkgByKey(m.pkg);
-        now.textContent = pkg ? "現在是：" + pkg.name : m.state === "empty" ? "每一題都還沒選。" : "現在是自己配的組合。";
+        now.textContent = pkg ? "現在是：" + pkg.name : m.state === "empty" ? "每一題都還沒選。" : "現在是自己換過的組合，沒有合計。";
         resetBtn.hidden = m.state === "empty";
         root.setAttribute("data-picks", decisions.map(function (d) { return d.id + "=" + (picks[d.id] || ""); }).join(";"));
         root.setAttribute("data-origin", decisions.map(function (d) { return d.id + "=" + (picks[d.id] && origin[d.id] ? origin[d.id].by + (origin[d.id].proxy ? "-proxy" : "") : ""); }).join(";"));
@@ -4099,13 +4480,47 @@ window.BOOK_OPTIONS = {
       var qs = list(data.openQuestions);
       if (qs.length) {
         put("questions", el("section", "pl-card pl-paper pl-open-q", [
-          el("div", "pl-card-h", [el("h2", null, "還沒確認的事"), el("p", null, ["共 ", el("span", "pl-num", qs.length), " 件，依重要性排，越上面越先問。"])]),
+          el("div", "pl-card-h", [el("h2", null, "要問人的事"), el("p", null, ["還沒確認、要去問的，共 ", el("span", "pl-num", qs.length), " 件，依重要性排，越上面越先問。"])]),
+          el("div", "pl-q-filter", null, { "data-q-filter": "" }),
           moreList(qs.map(function (q) {
             return [el("p", "pl-q-t", q.text),
               q.askWho ? el("p", "pl-q-m", [el("b", null, "問誰"), q.askWho]) : null,
               q.changes ? el("p", "pl-q-m", [el("b", null, "問到會改變什麼"), q.changes]) : null];
           }), 5, "pl-steps pl-qs", "件", true)
         ], { "data-block": "questions" }));
+        // 只看要問某一方的：其他的先藏起來，編號不變；按「看全部」再全部列出來
+        var qCard = blocks.questions, qBar = qCard.querySelector("[data-q-filter]"), qItems = qCard.querySelectorAll(".pl-qs > li"), qMore = qCard.querySelector(".pl-morebtn");
+        // 只有一件的對象不另外放按鈕（十幾顆按鈕反而難找）；那幾件按「全部」看得到
+        var askers = uniq(qs.map(function (q) { return String(q.askWho || ""); }).filter(function (w) { return !!w; }))
+          .filter(function (w) { return qs.filter(function (q) { return String(q.askWho || "") === w; }).length > 1; });
+        // loose：從別的區塊跳過來時，問的對象裡有提到那一方的都算（例如要一起問學校的那一件）
+        var setAsk = function (who, loose) {
+          var n = 0, shared = 0;
+          Array.prototype.forEach.call(qItems, function (li, i) {
+            var w = String(qs[i].askWho || ""), hit = !who || w === who || (!!loose && w.indexOf(who) >= 0);
+            if (hit && who && w !== who) shared++;
+            li.hidden = !hit;
+            if (hit) n++;
+          });
+          if (qMore) { qMore.hidden = !!who; if (!who) { qMore.setAttribute("aria-expanded", "true"); qMore.textContent = "收起來"; } }
+          qBar.setAttribute("data-q-filter", who || "");
+          Array.prototype.forEach.call(qBar.querySelectorAll("button"), function (b) { b.setAttribute("aria-pressed", String(!shared && (b.getAttribute("data-q-who") || "") === (who || ""))); });
+          var note = qBar.querySelector("[data-q-note]");
+          note.textContent = who ? "現在只列要問" + mid(who) + "的 " + n + " 件" + (shared ? "（其中 " + shared + " 件還要一起問別人）" : "") + "，編號照原來的。" : "";
+          note.hidden = !who;
+        };
+        if (askers.length > 0) {
+          qBar.appendChild(el("span", "pl-q-filter-l", "只看要問誰的"));
+          [""].concat(askers).forEach(function (who) {
+            var n = who ? qs.filter(function (q) { return String(q.askWho || "") === who; }).length : qs.length;
+            var b = el("button", "pl-fbtn", [who || "全部", el("span", "pl-chipbtn-n", [num(n), " 件"])], { "data-q-who": who, "aria-pressed": String(!who) });
+            b.addEventListener("click", function () { setAsk(who); });
+            qBar.appendChild(b);
+          });
+          qBar.appendChild(el("p", "pl-q-filter-note", null, { "data-q-note": "", "aria-live": "polite" }));
+          qBar.querySelector("[data-q-note]").hidden = true;
+          askFilter = setAsk;
+        }
       }
       var steps = list(data.nextSteps);
       if (steps.length) {
@@ -4117,7 +4532,7 @@ window.BOOK_OPTIONS = {
       // 某個人要做的事：從下一步、還沒確認的事、選項上寫的集中到一張卡片，不另外寫內容
       todoWhos.forEach(function (who) {
         var t = todosOf(who), kids = [];
-        kids.push(el("div", "pl-card-h", [el("h2", null, lead(who) + "要做的事"), el("p", null, "從下一步、還沒確認的事和選項上寫的集中到這裡，句子都是原來的。")]));
+        kids.push(el("div", "pl-card-h", [el("h2", null, lead(who) + "要做的事"), el("p", null, "從下一步、要問人的事和選項上寫的集中到這裡，句子都是原來的。")]));
         t.measures.forEach(function (ms) {
           kids.push(el("div", "pl-todo-g", [el("h3", null, ["先量 ", num(ms.measure.items.length), " 項", el("span", "pl-todo-of", ["「", ms.decision.title, "」選", quote(ms.option.name), "要用"])]),
             measureBody(ms.measure)], { "data-todo": "measure" }));
@@ -4241,7 +4656,7 @@ window.BOOK_OPTIONS = {
   // 其他檔名（例如內嵌版）不放連結，只寫一句話。
   var file = "";
   try { file = decodeURIComponent(String(location.pathname).split("/").pop() || ""); } catch (e) { file = ""; }
-  var beside = { "需求與方案.html": "有聲繪本模擬器.html", "plans.html": "index.html", "plans": "index.html" };
+  var beside = { "需求與方案.html": "有聲繪本模擬器.html", "plans.html": "sim.html", "plans": "sim.html" };
   var sim = box.getAttribute("data-plans-mode") === "page" && Object.prototype.hasOwnProperty.call(beside, file) ? beside[file] : "";
   window.PLANS_PAGE = Plans.mount(box, { page: box.getAttribute("data-plans-mode") === "page", simulator: sim });
 })();
