@@ -36,6 +36,11 @@
 .apb :focus-visible{outline:3px solid var(--sky);outline-offset:3px}
 .apb .num{font-family:var(--round);font-weight:400}
 .apb .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+/* 「Wi-Fi」不從連字號切成兩行 */
+.apb .nw{white-space:nowrap}
+/* 只在內嵌版出現的說明 */
+.apb .only-embed{display:none}
+.apb.apb-embed .only-embed{display:block}
 
 /* 按鈕 */
 .apb .btn{border:2px solid var(--ink);background:var(--paper);border-radius:9px;padding:7px 14px;font-weight:700;line-height:1.35;min-height:42px}
@@ -45,6 +50,8 @@
 .apb .btn-go:not(:disabled):active{transform:translateY(2px);box-shadow:0 1px 0 var(--leaf-dark)}
 .apb .btn-go:disabled{box-shadow:none}
 .apb .btn-plain{border-color:transparent;background:none;text-decoration:underline;text-underline-offset:4px;padding:7px 8px}
+/* 寫在句子裡的按鈕，看起來像連結 */
+.apb .linkbtn{display:inline;border:0;background:none;padding:2px 0;margin-left:4px;font-weight:700;text-decoration:underline;text-underline-offset:4px;text-align:left}
 .apb .tag{display:inline-block;font-size:12.5px;font-weight:700;line-height:1;padding:4px 7px;border-radius:99px;border:1.5px solid var(--soft);color:var(--soft);white-space:nowrap;vertical-align:.1em}
 .apb .tag.sure{border-color:var(--leaf);color:var(--leaf)}
 
@@ -58,21 +65,23 @@
 .apb .top-book{display:flex;align-items:center;gap:12px;margin-left:auto}
 .apb .bookno{font-weight:700}
 .apb .bookno b{font:400 22px/1 var(--round);padding:0 2px}
-.apb .mute{margin:0 0 14px;padding:10px 14px;font-weight:700;border-left:6px solid var(--berry)}
-.apb .mute small{display:block;font-weight:500;font-size:14px;color:var(--soft)}
+.apb .lite-note{flex:1 1 100%;font-size:13.5px;text-align:right}
+.apb .noscript{margin:0 0 14px;padding:12px 16px;font-weight:700;border-left:6px solid var(--berry)}
 
 /* 舞臺：書和平板 */
 .apb .stage{display:grid;grid-template-columns:minmax(0,1.95fr) minmax(330px,1fr);gap:20px 34px;align-items:start}
 .apb .bookcol{min-width:0}
-.apb .bookwrap{position:relative;padding:44px 18px 22px 14px}
+.apb .bookwrap{position:relative;padding:44px 18px 22px 14px;margin:0 auto}
 
 /* 書 */
-.apb .book{position:relative;aspect-ratio:1000/700;width:100%;transform:rotate(-.5deg);filter:drop-shadow(0 14px 14px rgba(84,50,0,.36))}
+.apb .book{position:relative;aspect-ratio:1000/700;width:100%;transform:rotate(-.5deg);filter:drop-shadow(0 14px 14px rgba(84,50,0,.36));-webkit-user-select:none;user-select:none}
+.apb .book .spread,.apb .book .stack{transition:filter .25s}
+.apb .book.asleep .spread,.apb .book.asleep .stack{filter:brightness(.5) saturate(.5)}
 .apb .stack{position:absolute;top:0;bottom:0;width:50%;background:#efe9dc}
 .apb .stack-l{left:0}
 .apb .stack-r{right:0}
 .apb .port{position:absolute;width:5px;height:4.6%;top:36%;background:#3a3d52;border-radius:0 3px 3px 0;z-index:0}
-.apb .spread{position:absolute;inset:0;perspective:1700px}
+.apb .spread{position:absolute;inset:0;perspective:1700px;touch-action:pan-y}
 .apb .well{position:absolute;border-radius:50%;overflow:hidden;z-index:1;aspect-ratio:1}
 .apb .well>*{position:absolute;inset:0;border-radius:50%}
 .apb .well svg{width:100%;height:100%;display:block}
@@ -95,7 +104,13 @@
 .apb .face.c svg,.apb .coverpage svg{left:0;width:100%;height:100%}
 .apb .gutter{position:absolute;top:0;bottom:0;left:calc(50% - 26px);width:52px;z-index:3;pointer-events:none;
   background:linear-gradient(90deg,transparent,rgba(35,40,74,.07) 38%,rgba(35,40,74,.2) 50%,rgba(35,40,74,.07) 62%,transparent)}
-.apb .coverpage{position:absolute;top:0;left:50%;width:50%;height:100%;z-index:4;background:#fff;box-shadow:inset 7px 0 8px -5px rgba(35,40,74,.3)}
+.apb .coverpage{position:absolute;top:0;left:50%;width:50%;height:100%;z-index:4;background:#fff;box-shadow:inset 7px 0 8px -5px rgba(35,40,74,.3);cursor:pointer}
+/* 書頁的左右邊緣：點一下翻頁（洞的下面才開始，免得按洞按偏了變成翻頁） */
+.apb .edge{position:absolute;top:27%;bottom:0;width:9%;z-index:6;cursor:pointer}
+.apb .edge-l{left:0}
+.apb .edge-r{right:0}
+.apb .edge-l:hover{background:linear-gradient(90deg,rgba(35,40,74,.13),transparent)}
+.apb .edge-r:hover{background:linear-gradient(270deg,rgba(35,40,74,.13),transparent)}
 .apb .coverpage svg{position:absolute;top:0}
 .apb .covernote{position:absolute;left:6%;top:36%;max-width:38%;z-index:4;font-weight:700;font-size:17px;line-height:1.7;background:#fff;border-radius:9px;padding:10px 16px}
 .apb .flap{position:absolute;top:0;height:100%;width:50%;z-index:6;transform-style:preserve-3d;pointer-events:none}
@@ -109,7 +124,7 @@
 
 /* 洞：看不見的按鈕蓋在洞上面，鍵盤也按得到 */
 .apb .holebtn{position:absolute;z-index:7;border:0;padding:0;background:none;border-radius:50%;aspect-ratio:1;transform:translate(-50%,-50%);min-width:44px}
-.apb .holebtn:focus-visible{outline-offset:5px;outline-width:4px}
+.apb .holebtn:focus-visible{outline:4px solid var(--ink);outline-offset:8px;box-shadow:0 0 0 8px #fff}
 .apb .ring{position:absolute;z-index:5;border-radius:50%;aspect-ratio:1;transform:translate(-50%,-50%);pointer-events:none;border:4px dashed var(--berry);opacity:0}
 .apb .spread.is-playing .ring{opacity:1;animation:apb-spin 3.2s linear infinite}
 .apb .ripple{position:absolute;z-index:5;border-radius:50%;aspect-ratio:1;pointer-events:none;border:3px solid var(--berry);opacity:0;transform:translate(-50%,-50%)}
@@ -120,7 +135,10 @@
 
 /* 書旁邊的提示 */
 .apb .tip{position:absolute;left:0;right:0;bottom:100%;z-index:8;display:flex;justify-content:flex-end;align-items:flex-end;gap:4px;font-weight:800;font-size:17px;line-height:1.2;pointer-events:none}
-.apb .tip span{background:var(--ink);color:#fff;border-radius:9px;padding:7px 12px;margin-bottom:10px}
+.apb .tip span{background:var(--ink);color:#fff;border-radius:9px;padding:7px 12px;margin-bottom:10px;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+/* 按了左邊的洞：說明寫在洞的下面 */
+.apb .holenote{position:absolute;left:2.4%;top:26%;max-width:38%;z-index:8;background:var(--ink);color:#fff;border-radius:9px;padding:7px 11px;font-weight:700;font-size:15px;line-height:1.45;pointer-events:none}
+.apb .holenote::before{content:"";position:absolute;left:22px;bottom:100%;border:8px solid transparent;border-bottom-color:var(--ink)}
 .apb .tip svg{width:34px;height:44px;flex:none;margin-right:calc(11.8% - 17px)}
 .apb .tip.on span{background:var(--berry)}
 .apb .tip.on svg{stroke:var(--berry)}
@@ -138,6 +156,8 @@
 .apb .wave i{display:block;width:4px;height:100%;border-radius:2px;background:var(--berry);transform:scaleY(.08);transform-origin:center}
 .apb .wave.off i{background:var(--line)}
 .apb .now-note{margin-top:6px;font-weight:700;color:var(--berry)}
+.apb .mute{margin-top:8px;padding:6px 12px;font-weight:700;font-size:15px;line-height:1.5;border-left:5px solid var(--berry);background:#fdecef;border-radius:0 7px 7px 0}
+.apb .mute small{display:block;font-weight:500;font-size:13.5px;color:var(--soft)}
 .apb .inbook{display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px;margin-top:12px;padding-top:12px;border-top:2px dashed var(--line)}
 .apb .inbook-label{font-weight:700;font-size:15px;color:var(--soft)}
 .apb .chips{display:flex;flex-wrap:wrap;gap:6px}
@@ -156,7 +176,7 @@
 .apb .padcol{min-width:0}
 .apb .pad{background:#1b1e30;border-radius:26px;padding:15px 15px 17px;box-shadow:0 3px 0 #0b0d18,0 16px 22px rgba(84,50,0,.34)}
 .apb .pad-cam{width:7px;height:7px;border-radius:50%;background:#3b3f58;margin:0 auto 9px}
-.apb .pad-screen{background:var(--cream);border-radius:9px;padding:14px 12px 14px}
+.apb .pad-screen{background:var(--cream);border-radius:9px;padding:14px 12px 14px;container-type:inline-size}
 .apb .pad-head{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 10px;margin:0 4px 8px}
 .apb .pad-head h2{font-size:20px;font-weight:800;line-height:1.35}
 .apb .pad-link{font-size:13.5px;font-weight:700;color:var(--soft)}
@@ -164,7 +184,7 @@
 .apb .pad-help{margin:0 4px 10px;font-size:14px;color:var(--soft)}
 .apb .slist{position:relative}
 .apb .srow{display:flex;align-items:center;gap:8px;padding:7px 6px 7px 10px;margin-bottom:7px;min-height:58px;position:relative;background:var(--paper);border-radius:9px;box-shadow:0 2px 0 rgba(168,111,23,.45)}
-.apb .srow .no{font:400 22px/1 var(--round);width:22px;text-align:center;flex:none}
+.apb .srow .no{font:400 22px/1 var(--round);min-width:26px;text-align:center;flex:none}
 .apb .playbtn{width:42px;height:42px;flex:none;border:0;padding:0;border-radius:50%;background:var(--desk);box-shadow:inset 0 4px 6px rgba(76,44,0,.55),inset 0 -1px 0 rgba(255,255,255,.5);display:grid;place-items:center;position:relative}
 .apb .playbtn svg{width:18px;height:18px;fill:var(--ink)}
 .apb .playbtn::after{content:"";position:absolute;inset:-5px;border-radius:50%;border:3px dashed var(--berry);opacity:0}
@@ -187,8 +207,24 @@
 .apb .pad-acts .btn{flex:1 1 130px}
 .apb .pad-state{margin:10px 4px 0;font-weight:700;font-size:15px}
 .apb .pad-state.dirty{color:#8f1838}
+.apb .pad-state.step{color:var(--leaf-dark)}
 .apb .pad-foot{margin:6px 4px 0;font-size:13px;color:var(--soft);line-height:1.55}
 .apb .padnote{margin:12px 6px 0;font-size:14px}
+/* 平板的畫面不夠寬時，名稱自己佔一行，12 個字才看得完；兩個小按鈕也放大到手指按得到 */
+@container (max-width:400px){
+  .apb .srow{display:grid;grid-template-columns:26px auto minmax(0,1fr) auto auto;grid-template-areas:"no name name name name" "play play secs del grip";gap:2px 8px;padding:8px 6px 6px 10px}
+  .apb .srow .no{grid-area:no;min-width:0}
+  .apb .srow .name{display:contents}
+  .apb .srow input{grid-area:name}
+  .apb .srow small{grid-area:secs}
+  .apb .srow .playbtn{grid-area:play}
+  .apb .srow .del{grid-area:del}
+  .apb .srow .grip{grid-area:grip}
+  .apb .srow .icon{width:44px;height:40px}
+}
+@container (max-width:256px){
+  .apb .srow input{font-size:14px}
+}
 
 /* 下半部的段落 */
 .apb .sec{margin-top:34px}
@@ -200,8 +236,26 @@
 .apb .dots li{position:relative;padding-left:16px;margin-bottom:5px}
 .apb .dots li::before{content:"";position:absolute;left:2px;top:.68em;width:6px;height:6px;border-radius:50%;background:var(--ink)}
 .apb .muted{color:var(--soft);font-size:14px}
+/* 段落下面補充的說明；warn 是要特別提醒的 */
+.apb .aside{margin:10px 2px 0;font-size:14.5px;line-height:1.65}
+.apb .aside.warn{margin:0 0 12px;padding:10px 14px;background:var(--paper);border-left:6px solid var(--berry);border-radius:8px;font-weight:700}
+.apb .aside.same{margin:0 0 12px;padding:10px 14px;background:var(--paper);border-left:6px solid var(--ink);border-radius:8px}
+.apb #cmpwarn{margin:12px 0 0}
 
 /* 兩種做法 */
+.apb .quick{padding:14px 18px 10px;margin-bottom:16px}
+.apb .quick h3{font-size:17px;font-weight:800;margin-bottom:4px}
+.apb .quick .cmp{font-size:15px}
+.apb .whatis{margin:2px 0 10px;display:grid;grid-template-columns:1fr 1fr;gap:6px 18px;font-size:15px}
+.apb .whatis dt{font-weight:800}
+.apb .whatis dd{margin:0;color:var(--soft)}
+.apb #whatisC{padding:14px 12px 4px}
+@media (max-width:640px){.apb .whatis{grid-template-columns:1fr}}
+.apb .quick .cmp th,.apb .quick .cmp td{padding:7px 10px}
+.apb .quick-foot{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:2px 12px;margin-top:4px;font-size:14px;color:var(--soft)}
+.apb .quick-foot .btn{color:var(--ink)}
+.apb .flow-say:focus{outline:none}
+.apb #cmph:focus{outline:none}
 .apb .seg{display:inline-flex;background:var(--paper);border-radius:10px;overflow:hidden;box-shadow:0 2px 0 var(--desk-dark)}
 .apb .seg button{border:0;background:none;padding:10px 20px;font-weight:800;font-size:17px;min-height:46px}
 .apb .seg button[aria-pressed=true]{background:var(--ink);color:#fff}
@@ -230,6 +284,11 @@
 .apb .costs li:last-child{border-bottom:0}
 .apb .costs b{display:block;font-size:17px}
 .apb .costs small{display:block;color:var(--soft);font-size:12.5px;line-height:1.45}
+.apb .costs .sum{border-top:2px solid var(--ink)}
+.apb .costs .sum+.per{border-top:2px dashed var(--line)}
+.apb .costs .perh{display:block;font-size:12.5px;font-weight:700;color:var(--soft)}
+.apb .costs .per b{font-size:16px}
+.apb .scope{margin-top:4px;font-size:13px;color:var(--soft)}
 
 /* 示意圖裡會動的東西（只有聲音傳輸相關） */
 .apb .scene .wifi path{animation:apb-blink 1.6s ease-in-out infinite}
@@ -242,7 +301,9 @@
 .apb .scene .pulse{animation:apb-blink 1.1s ease-in-out infinite}
 .apb .scene .moved{animation:apb-move .55s cubic-bezier(.3,.1,.3,1)}
 .apb .scene .mine{cursor:pointer}
-.apb .scene .mine:focus-visible{outline:3px solid var(--sky);outline-offset:4px}
+.apb .scene .mine:focus{outline:none}
+.apb .scene .mine .fb{opacity:0}
+.apb .scene .mine:focus .fb{opacity:1}
 @keyframes apb-blink{0%,100%{opacity:.25}50%{opacity:1}}
 @keyframes apb-run{0%{transform:translate(0,0);opacity:0}15%{opacity:1}85%{opacity:1}100%{transform:translate(var(--dx),var(--dy));opacity:0}}
 @keyframes apb-prog{to{stroke-dashoffset:0}}
@@ -262,6 +323,9 @@
 .apb .tl-track .a{background:#9db9e8}
 .apb .tl-track .w{background:repeating-linear-gradient(135deg,#f3c3ce 0 4px,#fbe6ea 4px 8px);border-radius:0}
 .apb .tl-track .x{background:var(--leaf)}
+.apb .tl-track.all{background:none}
+.apb .tl-track .r{background:repeating-linear-gradient(90deg,#f6d9a3 0 5px,#fbeccb 5px 10px);box-shadow:inset 0 0 0 1.5px var(--desk-dark)}
+.apb .tl-rows .unit{font-weight:500;font-size:12.5px;color:var(--soft)}
 .apb .tl-axis{position:relative;height:22px;margin-top:2px;font-size:12.5px;color:var(--soft)}
 .apb .tl-axis span{position:absolute;top:2px;transform:translateX(-50%);white-space:nowrap}
 .apb .tl-axis span:first-child{transform:none}
@@ -272,6 +336,7 @@
 .apb .legend .a{background:#9db9e8}
 .apb .legend .w{background:repeating-linear-gradient(135deg,#f3c3ce 0 4px,#fbe6ea 4px 8px)}
 .apb .legend .x{background:var(--leaf)}
+.apb .legend .r{background:repeating-linear-gradient(90deg,#f6d9a3 0 5px,#fbeccb 5px 10px);box-shadow:inset 0 0 0 1.5px var(--desk-dark)}
 
 /* 比一比 */
 .apb .cmp{width:100%;border-collapse:collapse;font-size:15.5px}
@@ -282,6 +347,8 @@
 .apb .cmp .sel{background:#fdf3d7}
 .apb .cmp td.b{width:1%;white-space:nowrap}
 .apb .cmp .who{display:none}
+.apb .cmp .pre{display:block;font-size:12.5px;color:var(--soft)}
+.apb .cmp tr.grp th,.apb .cmp tr.grp td{border-top:2px solid var(--ink)}
 .apb .two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
 .apb .two h2{font-size:20px;font-weight:800;margin-bottom:8px}
 
@@ -317,6 +384,7 @@
   .apb .tip{font-size:15.5px}
   .apb .tip svg{width:26px;height:36px;margin-right:calc(11.8% - 13px)}
   .apb .covernote{font-size:13.5px;line-height:1.5;top:24%;left:2%;max-width:44%;padding:7px 10px}
+  .apb .holenote{font-size:13px;max-width:46%;padding:6px 9px}
   .apb .booknav{gap:8px}
   .apb .booknav .btn{padding:7px 11px}
   .apb .pageno{min-width:4.6em}
@@ -326,10 +394,7 @@
   .apb .wave{gap:2px}
   .apb .wave i{width:2px}
   .apb .pad{border-radius:20px;padding:11px 10px 12px}
-  .apb .srow{gap:5px;padding-left:7px}
-  .apb .srow .no{width:17px;font-size:19px}
-  .apb .playbtn{width:38px;height:38px}
-  .apb .icon{width:32px}
+  .apb .srow .no{font-size:20px}
   .apb .seg{display:flex}
   .apb .seg button{flex:1;padding:10px 8px;font-size:16px}
   .apb .card{padding:14px 14px}
@@ -341,6 +406,10 @@
   .apb .cmp thead{display:none}
   .apb .cmp,.apb .cmp tbody,.apb .cmp tr,.apb .cmp th,.apb .cmp td{display:block;width:auto}
   .apb .cmp tr{padding:10px 0;border-bottom:1px solid var(--line)}
+  .apb .cmp tr.grp{border-top:2px solid var(--ink)}
+  .apb .cmp tr.grp th,.apb .cmp tr.grp td{border-top:0}
+  .apb .quick{padding:12px 12px 8px}
+  .apb .lite-note{text-align:left}
   .apb .cmp tr:last-child{border-bottom:0}
   .apb .cmp th,.apb .cmp td{border:0;padding:3px 8px}
   .apb .cmp tbody th{width:auto}
@@ -363,18 +432,19 @@
 
   <header class="top">
     <h1>有聲繪本模擬器</h1>
-    <p class="top-sub">在螢幕上先試一次：翻頁、按洞、聽聲音，再看聲音怎麼放進書裡。</p>
+    <p class="top-sub">「有聲繪本」是學生自己做的書：用平板錄下聲音、畫成圖，按書上的洞就會播出來。這裡可以在螢幕上先試一次：翻頁、按洞、聽聲音，再看聲音怎麼放進書裡。<button class="linkbtn" id="cmpjump" type="button">想先看兩種做法怎麼比，按這裡。</button></p>
     <div class="top-book">
       <span class="bookno">第 <b id="bookno"></b> 本</span>
       <button class="btn" id="newbook" type="button">換一本書</button>
     </div>
+    <p class="lite-note only-embed">這是內嵌版，音效比較少。同一個編號在完整版會是另一本書。</p>
   </header>
 
-  <p class="mute sheet" id="mute" role="status" hidden>這裡不能出聲，請用瀏覽器打開檔案。<small>畫面照樣可以操作，會用波形和文字告訴你正在播哪一段。</small></p>
+  <noscript><p class="noscript sheet">這個畫面要能執行程式才能操作。請改用瀏覽器（Chrome、Safari、Edge）打開「有聲繪本模擬器.html」。</p></noscript>
 
   <section class="stage" aria-label="書和平板">
-    <div class="bookcol">
-      <div class="bookwrap">
+    <div class="bookcol" id="bookcol">
+      <div class="bookwrap" id="bookwrap">
         <div class="book" id="book">
           <div class="tip" id="tip" aria-hidden="true"><span>按右上角的洞</span><svg viewBox="0 0 34 44" fill="none" stroke="#23284a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M19 3c-5 9 3 18-2 34"/><path d="M8 28l9 12 9-13"/></svg></div>
           <div class="stack stack-l" id="stackL"></div>
@@ -384,9 +454,12 @@
             <div class="well well-r" id="wellR"><div class="key" id="key"><svg id="artR" aria-hidden="true"></svg></div><div class="layers" id="layR"></div></div>
             <svg class="sheetsvg" id="sheet" aria-hidden="true"></svg>
             <div class="gutter" id="gutter"></div>
+            <div class="edge edge-l" id="edgeL" aria-hidden="true"></div>
+            <div class="edge edge-r" id="edgeR" aria-hidden="true"></div>
             <div class="coverpage" id="cover" hidden><svg id="coversvg" aria-hidden="true"></svg></div>
             <p class="covernote" id="covernote" hidden>這是封面。<br>翻開來，才按得到按鍵。</p>
             <i class="ring" id="ring"></i><i class="ripple" id="rip1"></i><i class="ripple late" id="rip2"></i>
+            <p class="holenote" id="hintL" aria-hidden="true" hidden></p>
             <button class="holebtn" id="holeL" type="button" aria-label="左上角的洞"></button>
             <button class="holebtn" id="holeR" type="button" aria-label="按右上角的洞，播下一段"></button>
           </div>
@@ -401,10 +474,11 @@
         <button class="btn btn-plain" id="partsjump" type="button">拆開來看</button>
       </div>
       <div class="bookinfo sheet">
-        <div class="now">
+        <div class="now" id="nowrow">
           <span class="wave off" id="wave" aria-hidden="true"></span>
           <p class="now-text" id="nowtext" aria-live="polite"></p>
         </div>
+        <p class="mute" id="mute" role="status" hidden>這裡不能出聲，請用瀏覽器打開檔案。<small>畫面照樣可以操作，會用波形和文字告訴你正在播哪一段。</small></p>
         <p class="now-note" id="nownote" hidden></p>
         <div class="inbook">
           <span class="inbook-label">書裡的聲音</span>
@@ -418,7 +492,7 @@
       </div>
     </div>
 
-    <div class="padcol">
+    <div class="padcol" id="padcol">
       <div class="pad">
         <div class="pad-cam"></div>
         <div class="pad-screen">
@@ -434,19 +508,25 @@
           <p class="pad-foot" id="padfoot"></p>
         </div>
       </div>
-      <p class="padnote">上課時，聲音是學生用平板的「語音備忘錄」錄的。這裡用音效代替。</p>
+      <p class="padnote">上課時，聲音是學生用平板的「語音備忘錄」錄的。這裡用音效代替。<span id="padpre"></span></p>
     </div>
   </section>
 
   <section class="sec" id="how">
     <div class="sec-h"><h2>聲音怎麼進到書裡</h2><p id="status"></p></div>
+    <div class="quick sheet" id="quickbox">
+      <h3>兩種做法，先看重點</h3>
+      <dl class="whatis" id="whatisQ"></dl>
+      <table class="cmp" id="quick"></table>
+      <p class="quick-foot"><span id="quicknote"></span><button class="btn btn-plain" id="cmpfull" type="button">看完整的比較</button></p>
+    </div>
     <div class="seg" id="optseg" role="group" aria-label="選一種做法"></div>
     <p class="how-one" id="oneline"></p>
     <div class="flow sheet">
       <div class="flow-pic">
         <svg class="scene" id="scene" viewBox="0 0 720 420" role="img" aria-label="教室示意圖"></svg>
         <div class="flow-now">
-          <p class="flow-say" id="flowsay" aria-live="polite"></p>
+          <p class="flow-say" id="flowsay" aria-live="polite" tabindex="-1"></p>
           <div class="flow-acts" id="flowacts"></div>
         </div>
       </div>
@@ -461,17 +541,22 @@
       </div>
     </div>
     <div class="facts" id="facts"></div>
+    <p class="aside" id="factsnote"></p>
   </section>
 
   <section class="sec" id="time">
-    <div class="sec-h"><h2>一班 6 組要多久</h2><p><span class="tag">推估</span> 還沒有實測。</p></div>
-    <p class="legend"><span><i class="a"></i>排聲音</span><span><i class="w"></i>等前面的組</span><span><i class="x"></i>放進書裡</span></p>
+    <div class="sec-h"><h2>一班 6 本書，放完聲音要多久</h2><p><span class="tag">推估</span> 還沒有實測。照一班 6 組、每組一本書（一班 6 本）畫。</p></div>
+    <p class="aside same" id="timenote" hidden></p>
+    <p class="legend"><span><i class="a"></i>排聲音</span><span><i class="w"></i>等前面的組</span><span><i class="x"></i>放進書裡</span><span id="legendall"><i class="r"></i>全班做完的時間，文字寫的範圍</span></p>
     <div class="times" id="times"></div>
+    <p class="aside" id="timefoot"></p>
   </section>
 
   <section class="sec" id="cmpsec">
-    <div class="sec-h"><h2>兩種做法比一比</h2></div>
-    <div class="card sheet"><table class="cmp" id="cmp"></table></div>
+    <div class="sec-h"><h2 id="cmph" tabindex="-1">兩種做法比一比</h2></div>
+    <div class="card sheet"><dl class="whatis" id="whatisC"></dl><table class="cmp" id="cmp"></table></div>
+    <p class="aside" id="cmpwarn" hidden></p>
+    <p class="aside" id="cmpnote"></p>
   </section>
 
   <section class="sec two">
@@ -500,105 +585,26 @@
 </div>
 </div>
 <script>
-/*
- * data-motifs.js：window.BOOK_MOTIFS
- *
- * 這是什麼
- *   從以前的有聲繪本課整理出來的題材和畫法，讓模擬器每次隨機產生一本「像以前學生畫的」書。
- *   這裡只有文字描述和顏色，沒有任何一張真的學生作品，也沒有學生姓名、校名、真實人名。
- *
- * 看了哪些東西（2026 年 12 月 23 日）
- *   1. simulator/ref/ 的官網課程照片和材料包照片，全部看過。
- *   2. 113 年結案報告（PDF，55 頁），取出內嵌照片來看。
- *   3. 114 年期中報告的文字，加上同一份報告檔裡的照片。
- *   4. 114 年度結案報告（Drive 上的檔名寫 115 結案報告書，內容是 115 年上半年的課）的文字和照片。
- *   5. 融聲創意官網的課程頁。抓網頁的工具只給摘要，沒有逐字核對。
- *   跨頁作品的照片大約看了 24 張，下面寫「常見」「多半」都是從這 24 張目測，不是統計。
- *
- * 給 doodle.js 作者的三個約定
- *   a. scenes[].elements 是這個場景裡有的東西。洞的角色如果是 sun、moon、ball、flower，
- *      elements 裡一定也有同名的元件：洞被畫成那個東西時，那個元件就不用再畫一次。
- *   b. themes[].scenes 的第一個是最能代表這個主題的場景，建議每本書都選到它。
- *      例如「火」這個主題只有第一個場景的聲音是火堆。
- *   c. captions.templates 的 {sound} 直接放聲音的顯示名稱（海浪、風聲、腳步聲）句子就通。
- *      想更像學生的說法，可以改放 captions.subjects[聲音 key]（例如「海浪的聲音」「鳥叫聲」）。
- *      規格範例的句型是「{sound}的聲音是」開頭，這裡沒有照用，因為風聲、腳步聲、笑聲
- *      放進去會變成「風聲的聲音」。句型裡請不要再加「的聲音」。
- *      captions.colorHints 是選用的：想讓顏色和聲音比較搭的時候，從裡面挑顏色名稱。
- *
- * scenes[].seen
- *   true：題材出自看到的學生畫作，或報告裡寫到學生實際去錄音的地點和聲音。
- *   false：照指定的題材（自然環境、蟲鳴鳥叫、城市聲響、人類活動、海洋、風、火、車子、遊樂場）
- *          延伸出來的，沒有在學生作品裡看到。
- *
- * 檢查：node simulator/tests/check_motifs.mjs
- */
+// 題材（已瘦身：整理題材時的工作紀錄不放進成品）
 window.BOOK_MOTIFS = {
-  sources: [
-    { what: "材料包：內頁紙 4 張，每張左上和右上各有一個圓洞；另有封面紙、兩片底板、電路板", from: "材料包照片" },
-    { what: "跨頁：左邊是校門（兩根綠色柱子和鐵門），右邊是木板和鋸子，右上的洞畫成足球；左下角用粉紅色筆框起來寫字，寫鋸子的聲音是紅色，理由是摩擦時有火花、覺得害怕", from: "融聲創意官網照片" },
-    { what: "跨頁：兩個洞都畫成向日葵的花心，最上面一條藍天，兩個小朋友面對面坐在桌子兩邊", from: "融聲創意官網照片" },
-    { what: "跨頁：整張只用紅筆和黑筆，畫坐在書桌前的小人，旁邊有寫字的方框", from: "融聲創意官網照片" },
-    { what: "跨頁：藍綠色的山坡、笑著的小女孩、紫色小花；右上的洞外面畫一圈橘黃色太陽，左上的洞變成一隻黃色小雞的頭", from: "融聲創意官網照片、113 年結案報告" },
-    { what: "封面紙：綠色雲朵框裡寫彩色的大字，旁邊畫一棵綠色的樹", from: "融聲創意官網照片" },
-    { what: "學生拿著完成的書：封面的書名是手寫的，看得清楚的有「有聲書」", from: "融聲創意官網照片" },
-    { what: "跨頁：左頁整片藍色的水和黑色的魚，右頁有咖啡色的橋、彩虹和藍色的雲，右上的洞畫成太陽；文字寫水的聲音是藍色，理由是生態池有漂亮的魚、覺得平靜", from: "113 年結案報告" },
-    { what: "跨頁：一整排彩色的琴鍵，粉紅、綠、藍、紫輪流塗", from: "113 年結案報告" },
-    { what: "跨頁：排球網和打球的火柴人，洞剛好在球網上方像一顆球，小人頭上有對話框", from: "113 年結案報告" },
-    { what: "跨頁：用蠟筆斜線塗滿的房子、草地和藍天", from: "113 年結案報告" },
-    { what: "跨頁：整張塗成粉紅色，上面只有黑色的線條和幾個小泡泡", from: "113 年結案報告" },
-    { what: "跨頁：鉛筆畫的房子和火柴人還沒上色，洞的周圍整塊塗黑，文字寫在白紙上剪下來貼", from: "113 年結案報告" },
-    { what: "學習單：四格「聲音、顏色、為什麼、我的感覺」，範例是嘆氣的聲音配灰色；學生自己填了走路的聲音，白色是因為走得很快，紫色是因為走得很慢", from: "113 年結案報告" },
-    { what: "聲音採集筆記：學生在校園裡記下水、走路、樹葉、石頭", from: "113 年結案報告" },
-    { what: "課堂練習：學生替「月光」發明狀聲詞，寫在紙上舉起來分享", from: "113 年結案報告" },
-    { what: "跨頁：水彩畫的夕陽、海和橘色跑道，天上一排小鳥，操場中間寫了地名；文字寫鳥叫聲是橙色，理由是夕陽時一直聽見鳥叫、覺得放鬆", from: "114 年期中報告" },
-    { what: "文字紀錄：海邊社區的踏查走過洗衣亭、柑仔店、戲台，最後到海邊錄音；照片裡學生蹲在流進海邊的小溪旁玩石頭", from: "114 年期中報告" },
-    { what: "文字紀錄：在高鐵站觀察大廳、售票口、驗票閘門、候車區、月台，錄了進站刷卡的聲音，還訪問趕路的上班族", from: "114 年期中報告" },
-    { what: "學習單範例句：呼吸的聲音是紅色的，因為放學跑去車站趕車，覺得很緊張", from: "114 年期中報告" },
-    { what: "跨頁：灰色的高架橋和火車、咖啡色的橋墩、綠色山丘，到處畫黃色音符；文字寫火車聲是黃色，理由是出去玩會先搭火車、覺得開心又期待", from: "114 年度結案報告" },
-    { what: "跨頁：左頁是灰色煙囪和齒輪，右頁是滿版的彩色色塊和彩色齒輪；文字寫齒輪和工廠", from: "114 年度結案報告" },
-    { what: "跨頁：深藍色的下雨天，小朋友張開手在水坑裡踩水，兩個洞外面都畫雲，字一個一個寫在雨滴裡；寫踩水聲是藍色", from: "114 年度結案報告" },
-    { what: "跨頁：整頁紅色，黃色雨鞋踩進藍色水坑，水花往外噴，旁邊有小小的笑臉", from: "114 年度結案報告" },
-    { what: "跨頁：菜市場的香腸攤和麥芽糖攤，老闆揮手，天上有雲和打勾形的小鳥，左上的洞畫成太陽；文字寫叫賣的聲音是藍綠色，理由是老闆很熱情、肚子餓了", from: "114 年度結案報告" },
-    { what: "跨頁：紫色的街道和彩色房子，兩個人在敲東西，四五個對話框寫很短的話和狀聲詞；文字寫敲擊的聲音是紫色，鏗鏗鏘鏘很熱鬧，像在逛夜市", from: "114 年度結案報告" },
-    { what: "跨頁：一棵樹、風的捲捲線、黃藍條紋的遊樂器材，對話框裡寫「噹噹噹」，右上的洞裡看得到按鍵的圓片，上面寫「按」", from: "114 年度結案報告" },
-    { what: "跨頁：直接畫在灰紙板上，綠色山坡、一棵樹、兩個戴帽子跑步的小朋友，後面有三條短線；文字寫跑步的聲音是綠色", from: "114 年度結案報告" },
-    { what: "跨頁：上面一條藍天、下面一根一根的長草，小朋友頭上有兩個對話框，右上的洞畫成太陽，洞裡的圓片寫「點」；文字寫踩樹葉的聲音是綠色，想跟家人去野餐", from: "114 年度結案報告" },
-    { what: "跨頁：一排很大很尖的綠草、粉紅色的山，兩個洞外面畫成雲，文字寫在圓角方框裡", from: "114 年度結案報告" },
-    { what: "跨頁：滿版彩色色塊畫的人和柱子，深藍色底，人的頭裡寫狀聲詞；文字寫敲桿子是深藍色", from: "114 年度結案報告" },
-    { what: "跨頁：廟裡拜拜，紅色對聯、供桌、拿香的手，一個洞看起來畫成紅燈籠（照片是橫的，不太確定）", from: "114 年度結案報告" },
-    { what: "封面：蠟筆塗的藍天、太陽、站在山坡上的小朋友，書名是彩色大字；另外看得清楚的書名有「聲音的世界」「快樂的野餐之旅」「有聲書」，書背上的字一個字換一個顏色", from: "114 年度結案報告" },
-    { what: "文字紀錄：橋下遊戲區錄到遊樂器材、小朋友玩、車聲、廣播和火車聲；步道上留意風吹、鳥叫和走路的聲音；河邊錄到雨打在傘上、水溝的流水、抽水站的水聲，還走了老市場", from: "114 年度結案報告" },
-    { what: "課程頁文字：聆聽練習舉的例子有樓上的腳步聲、樹葉聲、遠處的火車聲", from: "融聲創意官網課程頁（工具只給摘要，未逐字核對）" }
-  ],
+  sources: [],
 
-  // 從作品照片取樣的彩色筆顏色。照片會受燈光影響，所以是近似值。
   palette: [
-    "#d94f70", // 莓紅：彩色齒輪那張的紅色色塊
-    "#f9764a", // 橘：同一張的橘色色塊
-    "#ebe433", // 黃：同一張的黃色色塊
-    "#83d89d", // 淺綠：又大又尖的草
-    "#1d9673", // 深綠：橋和彩虹那張底下的草
-    "#57b9ac", // 藍綠：工廠那頁的地面，校門的柱子也很接近
-    "#78ddf0", // 天藍：尖草那張的天空
-    "#4278f5", // 寶藍：彩色色塊那張的底色
-    "#b072d5", // 紫：彩色齒輪那張的紫色色塊
-    "#f49fb1", // 粉紅：同一張的粉紅色塊
-    "#5a4138", // 咖啡：跑步那張的樹幹
-    "#a1a3a2"  // 灰：高架橋
+    "#d94f70",
+    "#f9764a",
+    "#ebe433",
+    "#83d89d",
+    "#1d9673",
+    "#57b9ac",
+    "#78ddf0",
+    "#4278f5",
+    "#b072d5",
+    "#f49fb1",
+    "#5a4138",
+    "#a1a3a2"
   ],
 
-  style: {
-    outline: "先用黑色簽字筆或深色彩色筆描邊，再塗顏色（黑線從照片取樣大約是 #242d3c）。線是一筆拉過去的，會抖、會斷，接頭對不準，轉角是圓的；粗的地方大約是細的地方的兩倍。草、雲朵框、彩色齒輪這類東西常常不用黑線，直接拿同一枝彩色筆描邊。也有整張只用黑筆加一個顏色的作品。也有只用鉛筆畫、還沒上色的作品。",
-    fill: "多半是水性彩色筆來回塗：同一塊的筆觸方向一致（斜的或橫的），一條一條看得出來，重疊的地方比較深，邊緣會塗出線外，或留一圈沒塗到的白。也有蠟筆（看得到紙的顆粒）和水彩（顏色淡、有水痕）。底色有兩種：一種整張紙留白，只塗東西本身；一種整頁塗滿一個顏色，看過深藍、紅、紫、粉紅。天空常常只是最上面的一條藍色，草地是最下面的一條綠色，上緣畫成鋸齒，或一根一根往上撇。顏色很直接：草是綠的，天是藍的，太陽是黃的或橘的；但也會出現粉紅色的山、彩色的琴鍵。",
-    text: "字用黑色細簽字筆寫，三到四行，每行長短不一，整段會慢慢往上或往下歪。字的大小不一樣，筆畫多的字特別大，或擠成一團。句子就是學習單的句型：某個聲音是某個顏色的，因為什麼，讓我覺得怎樣。放的位置有三種：直接寫在畫面的空白處；寫在另一張白紙上剪下來貼，或在字的外面用彩色筆框起來（看過粉紅色的框和圓角方框）；少數會把字一個一個寫進雨滴裡。看得清楚的句子裡，標點是逗號和句號。",
-    holes: "兩個洞在左上和右上。最常見的畫法是在洞的外面畫一圈東西，讓洞變成它的中心：太陽（洞外一圈黃色或橘色，再畫放射的短線）、向日葵（洞外一圈花瓣，洞是花心）、雲（洞外畫一朵雲的輪廓）。第二種是洞本身就是圓的東西：足球（洞裡看得到黑白花紋）、球網上方的排球。第三種是把洞當成動物的頭，身體畫在洞的下面，看過一隻小雞。右上的洞比較常被畫成東西，左上的洞很多人留著不畫。有兩本書直接在按鍵的圓片上寫「按」或「點」（從每一頁右上的洞都看得到），提醒別人按這裡。洞的旁邊不寫大段文字。",
-    onomatopoeia: "會寫狀聲詞。一種寫在對話框裡，同一個字會重複，例如遊樂器材旁邊的「噹噹噹」。一種直接寫在畫面裡，看過寫在人的頭裡面。說明文字裡也會用，例如「鏗鏗鏘鏘」。另外會畫黃色音符、往外噴的水花、跑步的人後面的三條短線，表示這裡有聲音、有東西在動。",
-    bubbles: "對話框是黑線畫的橢圓或圓角方框，裡面不塗色，尾巴是一個歪歪的小尖角。裡面只寫幾個字：狀聲詞，或一句很短的話。一個人的頭上可以同時有兩個對話框。",
-    people: "人畫得很簡單：圓圓的頭，眼睛是兩個點或兩條彎線，嘴巴是一條彎線，頭髮是一團塗黑的線。身體是一塊顏色，手往兩邊張開，腳是兩條線加橢圓的鞋子。也有只用黑筆畫、完全不塗色的火柴人。人常常比樹小不了多少，也常常只比花高一點。跑步的人後面會加三條短線。",
-    layout: "一個跨頁常常是一整張圖，橋、跑道、草地會直接畫過中間的摺線；也有左右兩頁各畫各的。主角放在中間偏下，天上補雲、音符，還有畫成打勾形狀的小鳥。不管遠近，東西的大小不合比例。",
-    cover: "封面的書名是手寫的彩色大字，書背上看過一個字換一個顏色。書名旁邊或下面畫一張圖，看過藍天、太陽和站在山坡上的小朋友，也看過一棵樹；還有把書名寫在綠色雲朵框裡的。看得清楚的書名有「聲音的世界」「有聲書」「快樂的野餐之旅」。真的封面會寫作者，模擬器只寫組別。校門的牌子只寫「我們的學校」，不寫真的校名。"
-  },
+  style: {},
 
   themes: [
     {
@@ -669,7 +675,6 @@ window.BOOK_MOTIFS = {
   ],
 
   scenes: [
-    // 校園
     {
       key: "school_gate_soccer", name: "校門口和足球場", seen: true,
       elements: ["school", "grass", "kid", "ball", "cloud", "sun", "sound_lines"],
@@ -720,7 +725,6 @@ window.BOOK_MOTIFS = {
       onomatopoeia: ["啾啾", "吱吱喳喳", "嘰嘰"]
     },
 
-    // 海邊的社區
     {
       key: "waves_rocks", name: "海浪和石頭", seen: true,
       elements: ["sky", "sun", "sea", "wave", "rock", "bird"],
@@ -771,7 +775,6 @@ window.BOOK_MOTIFS = {
       onomatopoeia: ["滋滋", "鏘鏘", "咕嚕"]
     },
 
-    // 車站
     {
       key: "train_viaduct", name: "高架橋上的火車", seen: true,
       elements: ["train", "track", "hill", "sky", "cloud", "sound_lines", "sun"],
@@ -815,7 +818,6 @@ window.BOOK_MOTIFS = {
       onomatopoeia: ["噗嘶", "叮咚", "嘰"]
     },
 
-    // 自然環境
     {
       key: "mountain_stream", name: "山裡的小溪", seen: false,
       elements: ["mountain", "river", "rock", "tree", "fish", "cloud", "sky"],
@@ -866,7 +868,6 @@ window.BOOK_MOTIFS = {
       onomatopoeia: ["啾啾", "嗡嗡", "沙沙"]
     },
 
-    // 蟲鳴鳥叫
     {
       key: "morning_birds", name: "早上的鳥叫", seen: false,
       elements: ["tree", "bird", "sun", "sky", "cloud", "house", "flower"],
@@ -903,7 +904,6 @@ window.BOOK_MOTIFS = {
       onomatopoeia: ["沙沙", "唧", "啾"]
     },
 
-    // 城市聲響
     {
       key: "busy_street", name: "大馬路", seen: false,
       elements: ["road", "car", "scooter", "bus", "building", "traffic_light", "cloud"],
@@ -947,7 +947,6 @@ window.BOOK_MOTIFS = {
       onomatopoeia: ["噗噗噗", "叭", "轟"]
     },
 
-    // 人們的活動
     {
       key: "friends_laughing", name: "和朋友聊天", seen: true,
       elements: ["kid", "person", "speech_bubble", "flower", "sky", "grass"],
@@ -998,7 +997,6 @@ window.BOOK_MOTIFS = {
       onomatopoeia: ["啾啾", "哈哈", "沙沙"]
     },
 
-    // 海洋
     {
       key: "seagulls_boat", name: "海鷗和小船", seen: false,
       elements: ["sea", "boat", "bird", "wave", "sky", "cloud", "sun"],
@@ -1035,7 +1033,6 @@ window.BOOK_MOTIFS = {
       onomatopoeia: ["咕嚕咕嚕", "啵啵", "嘩"]
     },
 
-    // 風
     {
       key: "typhoon_umbrella", name: "颱風天撐傘", seen: false,
       elements: ["cloud", "rain", "wind_lines", "umbrella", "kid", "tree"],
@@ -1058,7 +1055,6 @@ window.BOOK_MOTIFS = {
       onomatopoeia: ["叮鈴叮鈴", "喀啦喀啦", "咻"]
     },
 
-    // 火
     {
       key: "campfire_night", name: "晚上的營火", seen: false,
       elements: ["campfire", "moon", "stars", "kid", "person", "tree", "sound_lines"],
@@ -1081,7 +1077,6 @@ window.BOOK_MOTIFS = {
       onomatopoeia: ["啪啪啪", "啦啦啦", "哈哈"]
     },
 
-    // 車子
     {
       key: "family_car", name: "坐車出去玩", seen: false,
       elements: ["car", "road", "hill", "sun", "cloud", "person", "kid"],
@@ -1090,7 +1085,6 @@ window.BOOK_MOTIFS = {
       onomatopoeia: ["噗噗", "叭叭", "咻"]
     },
 
-    // 遊樂場
     {
       key: "slide_fun", name: "溜滑梯", seen: true,
       elements: ["slide", "kid", "tree", "grass", "sun", "cloud", "speech_bubble", "ball"],
@@ -1134,7 +1128,6 @@ window.BOOK_MOTIFS = {
       onomatopoeia: ["噠噠噠", "哇啊", "咻"]
     },
 
-    // 河邊的下雨天
     {
       key: "puddle_stomp", name: "踩水坑", seen: true,
       elements: ["cloud", "rain", "kid", "umbrella", "road", "sound_lines"],
@@ -1152,10 +1145,6 @@ window.BOOK_MOTIFS = {
   ],
 
   captions: {
-    // 學習單的四格是「聲音、顏色、為什麼、我的感覺」。
-    // 「我的感覺」寫在 reasons 的每一句裡面，所以句型只需要三個空格。
-    // 前三句不管 {sound} 放「海浪」還是「海浪的聲音」，都看得出來在講聲音。
-    // 第四句是學生自己最常寫的樣子（看過「敲桿子是深藍色」這種寫法）。
     templates: [
       "{sound}聽起來是{color}的，因為{reason}。",
       "我覺得{sound}聽起來是{color}的，因為{reason}。",
@@ -1163,7 +1152,6 @@ window.BOOK_MOTIFS = {
       "{sound}是{color}的，因為{reason}。"
     ],
 
-    // 顏色名稱只收學生的文字和學習單裡真的出現過的。
     colors: [
       { name: "紅色", hex: "#d94f70" },
       { name: "橙色", hex: "#f9764a" },
@@ -1177,7 +1165,6 @@ window.BOOK_MOTIFS = {
       { name: "黑色", hex: "#242d3c" }
     ],
 
-    // 選用：學生會怎麼稱呼這個聲音，放進 {sound}。
     subjects: {
       stream: "流水的聲音",
       rain: "下雨的聲音",
@@ -1210,7 +1197,6 @@ window.BOOK_MOTIFS = {
       ball: "拍球的聲音"
     },
 
-    // 選用：比較搭的顏色名稱（要和 colors 的 name 一樣）。
     colorHints: {
       stream: ["藍色", "藍綠色"],
       rain: ["藍色", "深藍色", "灰色"],
@@ -1243,8 +1229,6 @@ window.BOOK_MOTIFS = {
       ball: ["橙色", "紅色"]
     },
 
-    // 每一句都接在「因為」後面，句尾不加標點。口吻是五年級的小朋友。
-    // 這些是照學生的寫法新寫的，沒有照抄任何一位學生的句子。
     reasons: {
       stream: [
         "水一直流一直流，讓我覺得好平靜",
@@ -1353,7 +1337,7 @@ window.BOOK_MOTIFS = {
         "聽到炒菜的聲音就知道快要吃飯了，讓我覺得很期待"
       ],
       door: [
-        "聽到開門的聲音就知道家人回來了，讓我覺得很開心",
+        "聽到開門的聲音就知道有人來了，讓我覺得很開心",
         "門打開的時候會咿呀一聲，讓我覺得有點可怕"
       ],
       playground: [
@@ -1403,6 +1387,13 @@ window.BOOK_MOTIFS = {
     waves: "海浪", wind: "風聲", fire: "火堆", street: "馬路", market: "菜市場", crosswalk: "行人號誌", construction: "工地",
     car: "汽車", scooter: "機車", bus: "公車", train: "火車", bicycle: "腳踏車鈴", footsteps: "腳步聲", laugh: "笑聲", clap: "拍手",
     sweep: "掃地", cooking: "炒菜", door: "開門", playground: "遊樂場", swing: "盪鞦韆", ball: "拍球"
+  };
+  // 每種聲音的狀聲詞常用的字。場景有好幾個狀聲詞時，挑和句子裡那個聲音對得上的
+  var ONO_HINT = {
+    stream: "嘩淙", rain: "滴答嘩", thunder: "轟劈", forest: "沙窸", birds: "啾吱咕嘎", cicada: "知唧嗡", cricket: "唧嘰吱", frog: "呱嘓",
+    waves: "嘩轟唰", wind: "呼咻", fire: "劈啪", street: "叭", market: "來", crosswalk: "嗶", construction: "噠鏘喀轟",
+    car: "噗叭", scooter: "噗", bus: "噗嘶", train: "轟", bicycle: "叮", footsteps: "噠踏沙啪", laugh: "哈嘻呵", clap: "啪",
+    sweep: "唰刷", cooking: "滋鏘鏗", door: "砰咿叩喀", playground: "咻哇", swing: "嘰", ball: "咚砰"
   };
   // 每種聲音是畫面上哪個東西發出來的（狀聲詞寫在它旁邊）
   var SOURCE = {
@@ -1849,9 +1840,9 @@ window.BOOK_MOTIFS = {
   }
   function strs(a) { return (Array.isArray(a) ? a : []).filter(function (x) { return typeof x === "string" && x; }); }
 
-  // 幫場景配聲音：每個場景照清單順序找第一個有的，彼此不重複（不夠時會讓前面的場景改用它的下一個）
+  // 幫場景配聲音，彼此不重複。先挑「第一個聲音就有」的場景；湊不滿才照清單順序找下一個有的（必要時讓前面的場景改用它的下一個）
   function assign(list, ok, want) {
-    var owner = {}, got = 0, i, s, out = [];
+    var owner = {}, lead = {}, got = 0, i, s, out = [];
     function tryS(idx, seen) {
       var ss = strs(list[idx].sounds), j, k;
       for (j = 0; j < ss.length; j++) {
@@ -1862,13 +1853,43 @@ window.BOOK_MOTIFS = {
       }
       return false;
     }
-    for (i = 0; i < list.length && got < want; i++) if (tryS(i, {})) got++;
+    // 先只配每個場景最貼切的那個聲音（清單第一個），圖和句子才對得起來；湊不滿，剩下的場景才用後面的聲音
+    for (i = 0; i < list.length && got < want; i++) {
+      s = strs(list[i].sounds)[0];
+      if (s && ok(s) && owner[s] === undefined) { owner[s] = i; lead[i] = 1; got++; }
+    }
+    for (i = 0; i < list.length && got < want; i++) if (!lead[i] && tryS(i, {})) got++;
     for (s in owner) out.push({ idx: owner[s], sound: s });
     out.sort(function (a, b) { return a.idx - b.idx; });
     return out.map(function (x) { return { scene: list[x.idx], sound: x.sound }; });
   }
-  function pickRole(list, r, preferArt) {
-    var a = strs(list).filter(function (x) { return ROLES.indexOf(x) >= 0; }), b;
+  // ---------- 按鍵上的圓片、封面內側 ----------
+  // 洞是挖穿的，每一頁的洞都在同一個位置：整本書從右上的洞看到的是同一顆按鍵和貼在上面的同一張圓片，
+  // 從左上的洞看到的是封面內側的同一塊。所以這兩樣一本書只決定一次，每一頁洞的角色只能挑和它搭得起來的；
+  // 搭不起來的那一頁就當一般的圓（none）。
+  var BUTTON_STYLES = ["plain", "word", "face", "ball", "dot"], INSIDE_STYLES = ["blank", "plain"];
+  var FIT = {
+    plain: "sun moon ball flower wheel clock porthole eye drum bubble",      // 塗一個顏色
+    dot: "sun flower wheel clock eye drum",                                  // 一圈顏色，中間一個黑點
+    face: "sun moon ball flower clock porthole bubble",                      // 笑臉
+    word: "sun moon ball flower wheel clock porthole drum bubble",           // 寫一個字
+    ball: "ball",                                                            // 畫成球：只配球
+    blank: "sun moon ball flower wheel clock porthole drum bubble"           // 封面內側沒有塗：白白的
+  };
+  function isWarm(c) { var v = rgb(c); return v[0] > v[2] * 1.25 && v[0] >= v[1] * 0.85; }
+  function fits(role, b) {
+    var style = b && b.style, c = b && b.color;
+    if (role === "none") return true;
+    if (!style) return true;               // 沒有指定圓片（手寫的書）：不限制
+    if ((" " + (FIT[style] || "") + " ").indexOf(" " + role + " ") < 0) return false;
+    if ((style === "plain" || style === "dot" || style === "face") && isHex(c)) {
+      if ((role === "sun" || role === "moon") && !isWarm(c)) return false;      // 太陽、月亮的中間要是暖色
+      if (role === "bubble" && isWarm(c)) return false;                         // 泡泡是冷色
+    }
+    return true;
+  }
+  function pickRole(list, r, preferArt, fit) {
+    var a = strs(list).filter(function (x) { return ROLES.indexOf(x) >= 0 && fits(x, fit); }), b;
     if (!a.length) return "none";
     if (preferArt) { b = a.filter(function (x) { return x !== "none"; }); if (b.length && r() < 0.85) return r.pick(b); }
     return r.pick(a);
@@ -1892,6 +1913,7 @@ window.BOOK_MOTIFS = {
     };
   }
 
+  var NIGHT_RE = /晚上|夜/;
   // 同樣的 seed 和 soundKeys 一定得到同一本書
   function makeBook(seed, soundKeys) {
     var M = motifs(), r = rng("book:" + seed), allow = null, keys = strs(soundKeys), byKey = {}, best = null, i, t, own, ownSet, rest, res, ownN, cand;
@@ -1926,20 +1948,49 @@ window.BOOK_MOTIFS = {
       snd = ss.length ? ss[0] : keys.length ? keys[k++ % keys.length] : (strs(sc.sounds)[0] || null);
       used[sc.key] = 1; res.push({ scene: sc, sound: snd });
     }
+    // 這一組的按鍵圓片和封面內側。用另一串亂數，書的其他內容不受影響
+    var br = rng("book:" + seed + ":button"), bpal = strs(M.palette).filter(function (c) { return isHex(c) && lum(c) > 0.2 && lum(c) < 0.92; }), button = null, inside, bn = -1, bc, bq;
+    if (bpal.length < 4) bpal = PAL.slice();
+    function sceneRoles(x, side) { return strs(side === "left" ? x.scene.holeLeft : x.scene.holeRight).filter(function (n) { return ROLES.indexOf(n) > 0; }); }
+    function fitN(b, side) { return res.filter(function (x) { return sceneRoles(x, side).some(function (n) { return fits(n, b); }); }).length; }
+    function drawButton() {
+      var q = br(), style = q < 0.46 ? "plain" : q < 0.66 ? "face" : q < 0.84 ? "word" : "dot", warm = bpal.filter(isWarm);
+      if (style === "word") return { style: style, color: br.pick(bpal.filter(function (c) { return lum(c) < 0.62; }).concat(["#23284a"])), word: br.pick(["按", "按", "點"]) };
+      return { style: style, color: style === "face" && warm.length ? br.pick(warm) : br.pick(bpal) };
+    }
+    if (res.some(function (x) { return sceneRoles(x, "right").indexOf("ball") >= 0; }) && br() < 0.4) button = { style: "ball", color: "#26242a", kind: br() < 0.65 ? 0 : 1 };
+    else for (i = 0; i < 5; i++) { bc = drawButton(); bq = fitN(bc, "right"); if (bq > bn) { bn = bq; button = bc; } }     // 抽幾張，留下最多頁用得上的
+    inside = { style: "blank", color: "#f4efe4" };
+    if (br() < 0.35) { bc = { style: "plain", color: br.pick(bpal) }; if (fitN(bc, "left") >= fitN(inside, "left")) inside = bc; }
+    var colorN = {};
     var spreads = res.map(function (x, idx) {
       var s = x.scene, sr = rng("book:" + seed + ":spread:" + idx), name = SOUND_NAMES[x.sound] || x.sound || s.name || "聲音";
-      var cap = makeCaption(M.captions, sr, x.sound, name), ono = strs(s.onomatopoeia);
+      var cap = makeCaption(M.captions, sr, x.sound, name), ono = strs(s.onomatopoeia), hint = ONO_HINT[x.sound] || "", fit, n;
+      for (n = 0; n < 8 && colorN[cap.color.name] >= 2; n++) cap = makeCaption(M.captions, sr, x.sound, name);   // 一本書裡同一個顏色最多兩頁
+      colorN[cap.color.name] = (colorN[cap.color.name] || 0) + 1;
+      var onoAll = ono;
+      function inCap(o) { return cap.text.indexOf(chars(o)[0]) >= 0; }
+      fit = ono.filter(function (o) { return hint.split("").some(function (c) { return o.indexOf(c) >= 0; }); });
+      if (fit.length) ono = fit;
+      // 句子裡已經寫了狀聲詞（咚咚咚、嘩啦啦、咻的一聲）的話，畫上的狀聲詞就用同一個字開頭的，不要句子寫咻、畫上寫噗噗
+      fit = ono.filter(inCap);
+      if (!fit.length) fit = onoAll.filter(inCap);
+      if (fit.length) ono = fit;
       return {
         sceneKey: s.key, sceneName: s.name || s.key, soundKey: x.sound, soundName: name, caption: cap.text,
-        onomatopoeia: ono.length ? sr.pick(ono) : "", holeLeft: pickRole(s.holeLeft, sr, false), holeRight: pickRole(s.holeRight, sr, true),
+        onomatopoeia: ono.length ? sr.pick(ono) : "", holeLeft: pickRole(s.holeLeft, sr, false, inside), holeRight: pickRole(s.holeRight, sr, true, button),
         seed: hashSeed(seed + ":" + idx + ":" + s.key), color: cap.color
       };
     });
     t = best.theme;
+    // 書名寫「晚上」的，要有一半以上的跨頁真的是晚上（有月亮或星星）才用
+    var titles = strs(t.titles), nightN = res.filter(function (x) { return strs(x.scene.elements).some(function (n) { return n === "moon" || n === "stars"; }); }).length;
+    var dayTitles = titles.filter(function (x) { return !NIGHT_RE.test(x); });
+    if (nightN < 2 && dayTitles.length) titles = dayTitles;
     return {
       seed: seed, themeKey: t.key, themeName: t.name || t.key,
-      title: strs(t.titles).length ? r.pick(strs(t.titles)) : (t.name || "我們") + "的聲音",
-      group: "第 " + r.ri(1, 6) + " 組", spreads: spreads
+      title: titles.length ? r.pick(titles) : (t.name || "我們") + "的聲音",
+      group: "第 " + r.ri(1, 6) + " 組", spreads: spreads, button: button, inside: inside
     };
   }
 
@@ -2165,6 +2216,7 @@ window.BOOK_MOTIFS = {
   def("shop", "A", 204, 176, function (G, x, y, s) {
     var r = G.r, lw = G.st.lw, p = G.loc(x, y, s), wall = r() < 0.5 ? r.pick(G.st.pal) : null;
     var aw = r.pick([G.c("red"), G.c("green"), G.c("blue"), G.c("orange")]), sign = r.pick(SHOP_SIGNS), cols = [G.c("red"), G.c("orange"), G.c("yellow"), G.c("grass")], i, x0, q;
+    if (/^.{2,3}店$/.test(G.sceneName || "")) sign = G.sceneName;      // 場景本身就是一家店（柑仔店）：招牌寫它的名字，和文字說明一致
     G.shape(box(p, -88, -124, 88, 0), { fill: wall });
     if (r() < 0.75) { G.bl(p, 30, -72, 12, 12, { fill: G.c("skin") }); q = p(30, -71); face(G, q[0], q[1], 12 * s); }
     G.shape(box(p, -74, -46, 74, 0), { fill: G.c("trunk") });
@@ -2567,10 +2619,11 @@ window.BOOK_MOTIFS = {
     G.path(crD(ell(r, x, y, rad + 5, rad + 5, 0.025), true), G.c("black"), tw);
   }
   function irisColor(G, key) { return rng("iris:" + key).pick([G.c("brown"), G.c("blue"), G.c("green"), G.c("teal")]); }
-  function eyeBall(G, x, y, c) {           // 和洞裡看到的眼睛長得一樣
+  function eyeBall(G, x, y, c, flat) {     // 另一隻眼睛：照洞裡那張圓片的樣子畫。flat 是整片塗一個顏色、沒有黑點
     var r = G.r;
     G.shape(ell(r, x, y, 54, 54, 0.03), { smooth: true, w: G.st.lw * 0.8 });
-    G.blob(x, y, 35, 35, { fill: c, raw: true, neat: true, noUnder: true, w: G.st.lw });
+    G.blob(x, y, flat ? 44 : 35, flat ? 44 : 35, { fill: c, raw: true, neat: true, noUnder: true, w: G.st.lw });
+    if (flat) return;
     G.blob(x, y, 15, 15, { fill: G.c("black"), raw: true, mode: "solid", neat: true, noUnder: true });
     G.dot(x - 8, y - 9, 4.5, PAPER);
   }
@@ -2663,8 +2716,8 @@ window.BOOK_MOTIFS = {
       ring(71, {}); ring(54, { w: lw * 0.8 });
       for (i = 0; i < 8; i++) { q = pol(cx, cy, 62, i / 8 * TAU + 0.2); G.dot(q[0], q[1], 2.6, st.ink); }
     } else if (role === "eye" && env.eye && env.eye !== "eye") {
-      var mx = cx + d * 56, ex = cx + d * 112, kind = env.eye, m;
-      c = irisColor(G, String(G.seed).slice(2) + side);
+      var mx = cx + d * 56, ex = cx + d * 112, kind = env.eye, m, tw = side === "right" ? G.button : G.inside, flat = !!tw && tw.style !== "dot";
+      c = tw && isHex(tw.color) && (tw.style === "plain" || tw.style === "dot") ? tw.color : irisColor(G, String(G.seed).slice(2) + side);
       if (kind === "fish") {            // 大魚：洞是牠的眼睛
         B = r.pick([G.c("orange"), G.c("red"), G.c("yellow"), G.c("blue"), G.c("purple"), G.c("pink")]);
         G.shape([[cx + d * 236, cy + 6], [cx + d * 300, cy - 52], [cx + d * 288, cy + 8], [cx + d * 300, cy + 66]], { fill: B });
@@ -2708,7 +2761,7 @@ window.BOOK_MOTIFS = {
         for (m = -1; m <= 1; m += 2) for (i = 0; i < 3; i++) lines.push([[mx + m * 46, cy + 76 + i * 8], [mx + m * 148, cy + 62 + i * 22 + r.j(4)]]);
         G.many(lines, { w: lw * 0.9 });
       }
-      if (kind !== "fish") eyeBall(G, ex, cy, c);
+      if (kind !== "fish") eyeBall(G, ex, cy, c, flat && tw.style === "plain");
       ring(54, { w: lw * 0.8 });
     } else if (role === "eye") {
       c = env.dark ? G.c("moon") : st.ink;      // 背景塗成深色的時候，睫毛和眉毛改用亮的顏色
@@ -2744,65 +2797,31 @@ window.BOOK_MOTIFS = {
     }
   }
 
-  // ---------- 洞裡看得到的圖（viewBox 0 0 100 100） ----------
-  function holeArt(G, role) {
-    var r = G.r, st = G.st, lw = st.lw, c, i, a, q, pts, lines = [];
+  // ---------- 洞裡看得到的圖（viewBox 0 0 100 100）：按鍵上的圓片、封面內側那一塊 ----------
+  // 一本書各只有一張，不看翻到哪一頁。時鐘的數字、圓窗的框、眼睛的輪廓這些都畫在洞的外面（holeDecor）。
+  function stickerArt(G, b) {
+    var r = G.r, lw = G.st.lw, c = isHex(b.color) ? b.color : "#f6c915";
     function disc(rad) { return ell(r, 50, 50, rad, rad, 0.02); }
-    if (role === "sun") {
-      G.fill(disc(46), G.c("sun"), { neat: true });
+    if (b.style === "plain") {
+      G.fill(disc(46), c, { neat: true, mode: "solid" });
+    } else if (b.style === "face") {
+      G.fill(disc(46), c, { neat: true, mode: "solid" });
       face(G, 50, 52, 30);
       G.dot(27, 60, 4, G.c("pink")); G.dot(73, 60, 4, G.c("pink"));
-    } else if (role === "moon") {
-      c = G.c("moon"); G.fill(disc(46), c, { neat: true });
-      if (r() < 0.5) for (i = 0; i < 3; i++) G.blob(30 + i * 19 + r.j(4), 38 + (i % 2) * 24 + r.j(5), r.rr(5, 8), r.rr(5, 8), { ink: dark(c, 0.3), noUnder: true, w: lw * 0.8 });
-      else {      // 睡著的月亮
-        G.curve([[30, 46], [36, 50], [42, 46]], { w: lw }); G.curve([[58, 46], [64, 50], [70, 46]], { w: lw });
-        G.curve([[43, 63], [50, 67], [57, 63]], { w: lw });
-      }
-    } else if (role === "ball") {
-      ballArt(G, 50, 50, 45, r() < 0.65 ? 0 : 1, true);
-    } else if (role === "flower") {
-      G.fill(disc(46), r.pick([G.c("brown"), G.c("orange"), G.c("yellow")]), { neat: true });
-      if (r() < 0.45) face(G, 50, 52, 30);
-      else {      // 花心的種子
-        for (i = -3; i <= 3; i++) { a = Math.sqrt(1 - i * i / 14) * 38; lines.push([[50 + i * 11 - a * 0.5, 50 - a * 0.8], [50 + i * 11 + a * 0.5, 50 + a * 0.8]], [[50 + i * 11 + a * 0.5, 50 - a * 0.8], [50 + i * 11 - a * 0.5, 50 + a * 0.8]]); }
-        G.many(lines, { w: lw * 0.6, color: st.kind === "crayon" ? "#5a3b22" : st.ink });
-      }
-    } else if (role === "wheel") {
-      for (i = 0; i < 8; i++) { a = i * TAU / 8 + r.j(0.06); lines.push([pol(50, 50, 9, a), pol(50, 50, 46, a)]); }
-      G.many(lines, { w: lw * 0.8 });
-      G.blob(50, 50, 10, 10, { fill: G.c("gray"), raw: true });
-    } else if (role === "clock") {
-      for (i = 0; i < 12; i++) { a = i * TAU / 12; lines.push([pol(50, 50, 41, a), pol(50, 50, 46, a)]); }
-      G.many(lines, { w: lw * 0.7 });
-      a = r() * TAU; G.line([[50, 50], pol(50, 50, 22, a)], { w: lw * 1.4, wob: 0.5 });
-      a += r.rr(1.2, 4.4); G.line([[50, 50], pol(50, 50, 37, a)], { w: lw, wob: 0.5 });
-      G.dot(50, 50, 3.6, G.c("red"));
-    } else if (role === "porthole") {
-      pts = [];
-      for (i = 0; i <= 8; i++) pts.push([5 + i * 11.25, 55 + Math.sin(i * 1.5 + 1) * 3]);
-      for (i = 0; i <= 8; i++) pts.push(pol(50, 50, 46, 0.11 + i * (PI - 0.22) / 8));
-      G.fill(pts, G.c("sea"), { neat: true, angle: 0 });
-      G.curve(pts.slice(0, 9), { w: lw * 0.9 });
-      if (r() < 0.5) { G.shape([[38, 47], [62, 47], [56, 55], [43, 55]], { fill: G.c("red"), raw: true, w: lw * 0.7, wob: 0.5 }); G.shape([[50, 22], [50, 44], [63, 44]], { w: lw * 0.7, wob: 0.5 }); }
-      else { G.blob(54, 72, 9, 5, { fill: G.c("orange"), raw: true, w: lw * 0.7 }); G.shape([[45, 72], [38, 67], [38, 77]], { fill: G.c("orange"), raw: true, noUnder: true, w: lw * 0.7, wob: 0.4 }); G.dot(58, 71, 1.2); }
-      G.curve([[20, 30], [25, 25], [30, 30]], { w: lw * 0.7 }); G.curve([[30, 30], [35, 25], [40, 30]], { w: lw * 0.7 });
-    } else if (role === "eye") {
-      c = irisColor(G, String(G.seed).slice(2));
-      G.fill(disc(35), c, { neat: true });
+    } else if (b.style === "word") {
+      G.loop(disc(43), { color: c, w: lw * 0.9 });
+      G.label(chars(String(b.word || "按"))[0], 50, 50, 50, c, { rot: 5, keep: true, bold: 1.2 });
+    } else if (b.style === "ball") {
+      ballArt(G, 50, 50, 45, b.kind === 1 ? 1 : 0, true);
+    } else if (b.style === "dot") {
+      G.fill(disc(35), c, { neat: true, mode: "solid" });
       G.loop(disc(35), { w: lw });
       G.blob(50, 50, 15, 15, { fill: G.c("black"), raw: true, mode: "solid", neat: true });
       G.dot(42, 41, 4.5, PAPER);
-    } else if (role === "drum") {
-      G.loop(disc(40), { color: G.pen(G.c("gray")), w: lw * 0.8 });
-      for (i = 0; i < 6; i++) { a = i * TAU / 6 + r.j(0.2); lines.push([pol(50, 50, 7, a), pol(50, 50, r.rr(13, 19), a)]); }
-      G.many(lines, { w: lw * 0.9, color: G.pen(st.acc[0]) });
-    } else if (role === "bubble") {
-      G.fill(disc(46), light(G.c("sky"), 0.45), { neat: true, mode: "hatch", angle: 40 });
-      G.arc(50, 50, 36, -2.7, -1.8, { color: G.pen(G.c("sky")), w: lw });
-      G.arc(50, 50, 28, -2.5, -2.1, { color: G.pen(G.c("sky")), w: lw * 0.8 });
-      star(G, 66, 62, 6, G.c("sky"));
     }
+  }
+  function insideArt(G, b) {      // 封面內側被塗了顏色的那一塊，比洞大
+    G.fill([[-6, -6], [106, -6], [106, 106], [-6, 106]], isHex(b.color) ? b.color : "#f6c915", { neat: true, mode: "solid" });
   }
 
   // ---------- 字 ----------
@@ -3016,7 +3035,7 @@ window.BOOK_MOTIFS = {
       if (role === "eye") {
         q = r();
         e.eye = has.frog && q < 0.75 ? "frog" : (sea || has.river || has.fish) && q < 0.5 ? "fish" :
-          (has.bird || has.tree || has.cicada || has.cricket || night) && q < 0.62 ? "owl" : q < 0.3 ? "cat" : "eye";
+          (has.bird || has.tree || has.cicada || has.cricket || night) && q < 0.62 ? "owl" : q < 0.85 ? "cat" : "eye";
       }
       return e;
     }
@@ -3387,6 +3406,8 @@ window.BOOK_MOTIFS = {
     var M = motifs(), sp = spreadOf(book, index), scene = sceneOf(M, sp.sceneKey) || { elements: ["sun", "tree", "house", "kid", "grass"] };
     var st = makeStyle(sp.seed, M, sp.color && sp.color.hex), G = new Ctx("sp" + sp.seed, st), info, id;
     G.thumb = !!thumb;
+    G.button = book && book.button; G.inside = book && book.inside;
+    G.sceneName = String(scene.name || "");
     info = compose(G, sp, scene);
     id = maskId(svg, kind, book, index);
     svg.setAttribute("viewBox", "0 0 1000 700");
@@ -3405,16 +3426,20 @@ window.BOOK_MOTIFS = {
     spreadSVG(svg, book, index, "t", true);
     return { holes: holesCopy() };
   }
-  function renderHoleArt(svg, book, index, side) {
-    var sp = spreadOf(book, index), role = side === "right" ? sp.holeRight : sp.holeLeft, st, G;
+  // 洞裡看得到的那一小塊。一本書只有一組，不看翻到哪一頁：right 是貼在按鍵上的圓片（book.button），left 是封面內側那一塊（book.inside）。
+  // 以前的寫法 renderHoleArt(svg, book, 頁碼, side) 還是可以呼叫，但頁碼不會被用到。
+  function renderHoleArt(svg, book, side) {
+    if (arguments.length > 3) side = arguments[3];
+    var right = side !== "left", b = book && (right ? book.button : book.inside), where = right ? "right" : "left", st, G;
     svg.setAttribute("viewBox", "0 0 100 100");
-    if (ROLES.indexOf(role) < 1) { svg.innerHTML = ""; return { role: "none" }; }
-    st = makeStyle(sp.seed, motifs(), sp.color && sp.color.hex);
+    if (!b || (right ? BUTTON_STYLES : INSIDE_STYLES).indexOf(b.style) < 0) { svg.innerHTML = ""; return { side: where, style: "none" }; }
+    if (b.style === "blank") { svg.innerHTML = ""; return { side: where, style: "blank" }; }      // 封面內側沒有塗顏色：只看得到紙
+    st = makeStyle("hole:" + book.seed, motifs());
     st.lw = Math.min(st.lw, 3); st.fw = Math.min(st.fw, 9); st.over = Math.min(st.over, 3); st.wob = Math.min(st.wob, 1.2);
-    G = new Ctx("ha" + sp.seed + side, st);
-    holeArt(G, role);
-    svg.innerHTML = '<circle cx="50" cy="50" r="50" fill="' + (role === "eye" ? "#fff" : "#fbf6ea") + '"/><g fill="none" stroke-linecap="round" stroke-linejoin="round">' + G.o.join("") + "</g>";
-    return { role: role };
+    G = new Ctx("hole:" + book.seed + ":" + where, st);
+    if (right) stickerArt(G, b); else insideArt(G, b);
+    svg.innerHTML = (right ? '<circle cx="50" cy="50" r="50" fill="#fbf6ea"/>' : "") + '<g fill="none" stroke-linecap="round" stroke-linejoin="round">' + G.o.join("") + "</g>";
+    return { side: where, style: b.style };
   }
 
   // 封面：書名、組別、一個和主題有關的大圖
@@ -3446,7 +3471,10 @@ window.BOOK_MOTIFS = {
       top3 = top3.filter(function (x) { return x[1] >= top3[0][1] * 0.4; }).slice(0, 3).map(function (x) { return x[0]; });      // 只留跟主題最有關的
       if (top3.length) cands = [top3[0]].concat(top3);
     }
-    hero = cands.length ? r.pick(cands) : "sun"; e = EL[hero];
+    hero = cands.length ? r.pick(cands) : "sun";
+    var nightBook = NIGHT_RE.test(String(book.title || ""));      // 書名寫「晚上」：太陽改成月亮
+    if (nightBook && hero === "sun") hero = "moon";
+    e = EL[hero];
 
     if (layout === 1) {         // 整頁畫一個粗框
       G.use("frame"); G.outline([[16, 16], [484, 16], [484, 684], [16, 684]], { color: G.pen(r.pick(st.pal)), w: 9, over: 2 });
@@ -3501,6 +3529,7 @@ window.BOOK_MOTIFS = {
     // 上面的空白：音符，加上太陽、雲或小鳥
     G.use("notes");
     var topThing = e.row === "S" ? "" : r.pick(["sun", "sun", "cloud", "cloud", "bird", ""]), slot = r.ri(0, 2);
+    if (nightBook && topThing === "sun") topThing = "moon";
     if (hero === "sun" || hero === "moon") topThing = "";
     for (i = 0; i < 3; i++) {
       x = cx + (i - 1) * areaW * 0.36 + r.j(14); y = areaTop + 18 + r.rr(0, 36);
@@ -3509,7 +3538,7 @@ window.BOOK_MOTIFS = {
     }
     svg.setAttribute("viewBox", "0 0 500 700");
     svg.innerHTML = '<rect width="500" height="700" fill="' + PAPER + '"/><g fill="none" stroke-linecap="round" stroke-linejoin="round">' + G.o.join("") + "</g>";
-    return { hero: hero, layout: layout };
+    return { hero: hero, layout: layout, top: topThing };
   }
 
   // 測試用：單獨畫一個元件（viewBox 0 0 320 320）。名稱不在清單裡回傳 null
@@ -3541,8 +3570,8 @@ window.BOOK_MOTIFS = {
   }
 
   root.Doodle = {
-    rng: rng, makeBook: makeBook, renderSpread: renderSpread, renderHoleArt: renderHoleArt, renderCover: renderCover, renderThumb: renderThumb,
-    ELEMENTS: ELEMENTS.slice(), HOLE_ROLES: ROLES.slice(), SOUND_NAMES: SOUND_NAMES, HOLES: holesCopy(),
+    rng: rng, makeBook: makeBook, fits: fits, renderSpread: renderSpread, renderHoleArt: renderHoleArt, renderCover: renderCover, renderThumb: renderThumb,
+    ELEMENTS: ELEMENTS.slice(), HOLE_ROLES: ROLES.slice(), BUTTON_STYLES: BUTTON_STYLES.slice(), INSIDE_STYLES: INSIDE_STYLES.slice(), SOUND_NAMES: SOUND_NAMES, HOLES: holesCopy(),
     _debugElement: debugElement, _last: function () { return last; }
   };
 })(typeof window !== "undefined" ? window : this);
@@ -3619,6 +3648,7 @@ window.SOUND_CLIPS = {
   var ctx = null;
   var master = null;
   var analyser = null;
+  var speakers = null; // 聲音最後接到這裡：平常是喇叭，自動化測試時是一個音量 0 的節點
   var scope = null;           // 讀波形用的暫存
   var buffers = {};           // key -> 解開的聲音
   var decoding = {};          // key -> 正在解的 Promise
@@ -3693,12 +3723,20 @@ window.SOUND_CLIPS = {
       analyser = ctx.createAnalyser();
       analyser.fftSize = 1024;
       analyser.smoothingTimeConstant = 0;
+      // 自動化測試（navigator.webdriver）時不把聲音送到喇叭：播放和音量計都照常，只是電腦不出聲
+      speakers = ctx.destination;
+      if (global.navigator && global.navigator.webdriver) {
+        speakers = ctx.createGain();
+        speakers.gain.value = 0;
+        speakers.connect(ctx.destination);
+      }
       master.connect(analyser);
-      analyser.connect(ctx.destination);
+      analyser.connect(speakers);
     } catch (e) {
       ctx = null;
       master = null;
       analyser = null;
+      speakers = null;
       blocked = true;
       return false;
     }
@@ -3795,7 +3833,7 @@ window.SOUND_CLIPS = {
         // 播一個聽不到的極短聲音，讓 iPad 的 Safari 在使用者點下去的當下就開啟輸出
         var silent = ctx.createBufferSource();
         silent.buffer = ctx.createBuffer(1, 1, ctx.sampleRate);
-        silent.connect(ctx.destination);
+        silent.connect(speakers);
         silent.start(0);
       } catch (e) { /* 不影響後面 */ }
       if (ctx.state === "running") {
@@ -3958,7 +3996,7 @@ window.SOUND_CLIPS = {
       gain.gain.linearRampToValueAtTime(CUE_LEVEL, start + 0.006);
       gain.gain.exponentialRampToValueAtTime(0.0001, end);
       osc.connect(gain);
-      gain.connect(ctx.destination);
+      gain.connect(speakers);
       osc.onended = function () { disconnect(osc, gain); };
       osc.start(start);
       osc.stop(end + 0.02);
@@ -4032,6 +4070,11 @@ window.SOUND_CLIPS = {
 <script>
 // 兩種把聲音放進書的做法。由主對話維護，其他人不要改數字。
 // 每個數字都有 basis（「查證」或「推估」）和 source。詳細來源在 docs/ 底下 2026-12-23 的幾份文件。
+//
+// 2026-12-23 16:45 主對話更新（回應 PM 第 2 次檢查：費用照 1,000 本算、時間照一班 6 本算，不能並排比）：
+// compare 最前面四列改成「同一個前提」下的費用和時間，兩個前提各一組：每組一本（一班 6 本）、每位學生一本（一班 25 本）。
+// 畫面上要並排比較費用和時間時，請用這四列；「1,000 位學生、40 班」那一列是總價，只和總價比。
+// 時間軸的動畫仍然是一班 6 本，請在標題寫明「一班 6 本」。單價都是照一次做 1,000 片算的。
 window.BOOK_OPTIONS = {
   updated: "2026-12-23",
   status: "紀柏豪和 Fifi 還在比較這兩種做法，還沒有定案。",
@@ -4050,7 +4093,7 @@ window.BOOK_OPTIONS = {
       ],
       needs: [
         "每本書裡多一個無線零件。",
-        "力道夠的電池：薄的充電電池，或兩顆四號電池。一般的鈕扣電池推不動無線。"
+        "力道夠的電池：暫定用三顆四號電池，放在書背，老師自己買。一般的鈕扣電池推不動無線。"
       ],
       pros: [
         "不用傳輸座，也不用傳輸線。",
@@ -4124,10 +4167,14 @@ window.BOOK_OPTIONS = {
     }
   ],
   compare: [
-    { item: "1,000 位學生、40 班的電路費用", A: "約 12.1 萬到 13.7 萬元", B: "約 14.1 萬到 18.6 萬元（含 40 臺傳輸座）", basis: "推估" },
+    { item: "每組一本、一班 6 本：一班的電路費用", A: "約 730 到 820 元", B: "約 1,420 到 2,290 元（含 1 臺傳輸座）", basis: "推估", source: "A：6 × 121 到 137 = 726 到 822。B：6 × 111 到 124，加 1 臺傳輸座 750 到 1,550 = 1,416 到 2,294" },
+    { item: "每組一本、一班 6 本：全班放完聲音", A: "約 5 到 8 分鐘", B: "約 9 到 12 分鐘，最後一組要多等約 4 分鐘", basis: "推估", source: "排聲音 4 分鐘（各組同時）。A 每本 40 秒、同時放；B 每本 50 秒、輪流：4 分 + 6 × 50 秒 = 9 分" },
+    { item: "每位學生一本、一班 25 本：一班的電路費用", A: "約 3,030 到 3,430 元", B: "約 3,530 到 4,650 元（含 1 臺傳輸座）", basis: "推估", source: "A：25 × 121 到 137 = 3,025 到 3,425。B：25 × 111 到 124，加 1 臺傳輸座 750 到 1,550 = 3,525 到 4,650" },
+    { item: "每位學生一本、一班 25 本：全班放完聲音", A: "每本書各有一臺平板時約 5 到 8 分鐘；一組共用一臺平板時約 19 到 23 分鐘", B: "約 25 到 28 分鐘，最後一本要多等約 20 分鐘", basis: "推估", source: "A 共用平板：一臺平板輪 4 到 5 本，每本 4 分 40 秒 = 18.7 到 23.3 分。B：4 分 + 25 × 50 秒 = 24.8 分；最後一本前面有 24 本 × 50 秒 = 20 分" },
+    { item: "1,000 位學生、40 班、每位學生一本：全部的電路費用", A: "約 12.1 萬到 13.7 萬元", B: "約 14.1 萬到 18.6 萬元（含 40 臺傳輸座）", basis: "推估", source: "上面「一班 25 本」的費用 × 40 班" },
     { item: "要開發的東西", A: "一樣：書", B: "兩樣：書和傳輸座", basis: "查證" },
     { item: "上課時", A: "各組同時放聲音", B: "同時排聲音，輪流插書", basis: "查證" },
-    { item: "要不要線", A: "放聲音不用線；充電電池要充電線", B: "放聲音要一條線", basis: "查證" },
+    { item: "要不要線", A: "放聲音不用線；暫定用四號電池，也不用充電線", B: "放聲音要一條線", basis: "查證" },
     { item: "會不會傳錯書", A: "有可能，靠確認避免", B: "不會", basis: "推估" },
     { item: "之後改網頁", A: "一本一本更新", B: "只更新傳輸座", basis: "查證" },
     { item: "平板連不上 Wi-Fi 時", A: "沒有退路，除非每片多花約 33 元", B: "書可以用線直接接電腦", basis: "推估" }
@@ -4140,10 +4187,12 @@ window.BOOK_OPTIONS = {
       "傳輸座壞了：改用線直接接電腦，或向別班借傳輸座。"
     ]
   },
-  battery: "電池還沒決定。書裡有 Wi-Fi 的話，要用薄的充電電池或兩顆四號電池。",
+  battery: "電池暫定用三顆四號電池，放在書背，老師自己買，不用充電（2026-12-23 紀柏豪決定）。書背會變成約 1.3 到 1.4 公分粗的硬管，尺寸是推估，要等 Fifi 量尺寸、做紙樣才算成立。備案是薄的充電電池。",
   unknowns: [
     "學校的平板能不能連學校以外的 Wi-Fi。兩種做法都會受影響，要最先確認。",
-    "一班 6 本書同時開 Wi-Fi，會不會連錯或斷線。",
+    "書是每位學生一本還是每組一本，一班有幾臺平板。這會同時改變價錢和放聲音的時間，也要最先確認。",
+    "一班 6 本書同時開 Wi-Fi，會不會連錯或斷線；25 本同時開更沒有把握。",
+    "單價是照一次做 1,000 片算的。如果每組一本、總共只做 240 片，每片會比較貴，還沒有算。",
     "無線審驗手續怎麼辦、要多少錢。",
     "這份教具包算不算要檢驗的玩具。",
     "所有時間和價錢。目前沒有實體的板子，也沒有向任何廠商詢價。"
@@ -4163,6 +4212,9 @@ window.BOOK_OPTIONS = {
  *   書照 st.inBook 播（上一次放進書裡的順序），平板上的清單是 st.pad。
  *   兩個不一樣的時候，畫面會說「書還是舊的」。走完「放進書裡」的示範，才把 st.pad 抄進 st.inBook。
  *   不能出聲的時候 Sounds 會照秒數假裝播完，這裡只要把波形改成自己算的就好。
+ *   下半部的說明有幾句是這裡寫的（費用不含什麼、標籤的意思、哪幾列可以並排比）。它們只引用 BOOK_OPTIONS 裡已經有的數字和句子，
+ *   不另外寫新的數字，也不自己推論「會變多久、會變多貴」。資料裡沒有寫的事一律寫「未確認」。
+ *   洞裡看到的東西一本書只有一組（按鍵上的圓片、封面內側），不看翻到哪一頁：Doodle.renderHoleArt(svg, book, side)。
  */
 (function () {
   "use strict";
@@ -4180,9 +4232,20 @@ window.BOOK_OPTIONS = {
   var st = {
     seed: 0, book: null, me: 1, page: 0,
     pad: [], inBook: [], pos: 0, playing: null, msg: "", hint: "", pressed: false,
-    opt: O.defaultKey, ph: 0, wrong: false, auto: false, linked: false, last: {}, uid: 0
+    opt: O.defaultKey, ph: 0, wrong: false, auto: false, paused: false, linked: false, last: {}, uid: 0,
+    sending: null                          // 按下「放進書裡」那一刻的清單。放的途中平板再改，書收到的還是這一份
   };
   var sheetPage = null, turn = null, flowTimer = 0, waveRaf = 0, hist = [], bars = [], partsOpen = false, drag = null;
+  var sceneSeen = null;                    // 示意圖有多少比例在看得到的地方（0 到 1）。null 是還不知道
+  var flowHtml = null;                     // 示範區現在的按鈕（一樣就不重做，免得按到一半的按鈕被換掉）
+  var swipedAt = 0;                        // 剛剛用滑的翻過頁：緊接著的那一下點擊不算
+  var LEFT_HINT = "左邊的洞沒有按鍵，看到的是封面的內側，每一頁都一樣。";
+  // 書睡著之後 Wi-Fi 會不會關，資料裡沒有寫：這裡先這樣演，並且寫明是假設
+  var SLEEP_HINT = "這裡先假設書睡著之後 Wi-Fi 會關掉，下次要放聲音，要再長按、再連一次。真的書會不會這樣，還沒有確認（未確認）。";
+  var TRIP_SAY = "帶你到下面看教室裡怎麼放，走完會回到書這裡。";
+  var STEP_MS = 4200, WAIT_MS = 3000;      // 自動示範每一步停多久；會自己往下走的那幾格停多久
+  var padTrip = null;                      // 按平板的「放進書裡」被帶去看示範的這一趟。scrolled 是捲過去了沒，moved 是使用者自己動過了沒
+  var sleepTimer = 0;
 
   function $(id) { return doc.getElementById(id); }
   function el(tag, cls, html) { var e = doc.createElement(tag); if (cls) e.className = cls; if (html != null) e.innerHTML = html; return e; }
@@ -4192,13 +4255,11 @@ window.BOOK_OPTIONS = {
   function f1(n) { return Math.round(n * 10) / 10; }
   function clamp(v, a, b) { return v < a ? a : v > b ? b : v; }
   function optOf(k) { return O.options.filter(function (o) { return o.key === k; })[0] || O.options[0]; }
-  function tint(hex, t) {
-    var m = /^#([0-9a-f]{6})$/i.exec(hex || ""), n, out = "#", i, v;
-    if (!m) return COVER_BACK;
-    n = parseInt(m[1], 16);
-    for (i = 16; i >= 0; i -= 8) { v = Math.round(((n >> i) & 255) * (1 - t) + 255 * t); out += (v < 16 ? "0" : "") + v.toString(16); }
-    return out;
-  }
+  // 畫面上的字：「Wi-Fi」包起來，換行的時候不會從連字號切成兩半
+  function txt(s) { return esc(s == null ? "" : s).replace(/Wi-Fi/g, '<span class="nw">Wi-Fi</span>'); }
+  function put(node, s) { var h = txt(s); if (node.__h !== h) { node.__h = h; node.innerHTML = h; } }
+  function focusQuiet(n) { try { n.focus({ preventScroll: true }); } catch (e) { n.focus(); } }
+  function scrollToNode(n, block) { try { n.scrollIntoView({ behavior: still() ? "auto" : "smooth", block: block }); } catch (e) { n.scrollIntoView(); } }
 
   var ICON = {
     play: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4l13 8-13 8z"/></svg>',
@@ -4218,6 +4279,7 @@ window.BOOK_OPTIONS = {
     var c = clipInfo(key);
     return { id: ++st.uid, key: key, base: c ? c.name : (D.SOUND_NAMES[key] || key), name: c ? c.name : (D.SOUND_NAMES[key] || key), secs: c ? c.seconds : 0 };
   }
+  // 提示放在書下面「正在播」那一塊裡。按下去那一刻才發現不能出聲時，書和洞的位置都不會動
   function checkMute() { $("mute").hidden = !!S.available; }
   function unlock() {
     var p = S.unlock();
@@ -4317,13 +4379,15 @@ window.BOOK_OPTIONS = {
     well.dataset.page = page == null ? "" : page;
     if (page == null) return;
     w = well.getBoundingClientRect().width || 80;
+    // 洞是打穿的：右邊看到的是按鍵上的圓片，左邊看到的是封面內側的同一塊。這兩樣一本書只有一組，翻到哪一頁都一樣，
+    // 所以這裡不把頁碼交給 Doodle。會跟著頁數變的只有洞口那幾層紙的邊（翻得越後面，右邊剩下的紙越少、左邊疊的紙越多）
     if (side === "r") {
-      res = D.renderHoleArt($("artR"), st.book, page, "right");
-      $("key").classList.toggle("has-art", res.role !== "none");
+      res = D.renderHoleArt($("artR"), st.book, "right");
+      $("key").classList.toggle("has-art", res.style !== "none");
       $("layR").style.boxShadow = crescents((3 - page) * 2, w);
     } else {
-      res = D.renderHoleArt($("artL"), st.book, page, "left");
-      $("prevL").style.setProperty("--c", page === 0 ? COVER_BACK : tint(st.book.spreads[page - 1].color && st.book.spreads[page - 1].color.hex, 0.45));
+      D.renderHoleArt($("artL"), st.book, "left");
+      $("prevL").style.setProperty("--c", COVER_BACK);
       $("layL").style.boxShadow = crescents(page, w);
     }
   }
@@ -4373,6 +4437,8 @@ window.BOOK_OPTIONS = {
     $("cover").hidden = open;
     $("covernote").hidden = open;
     $("holeL").hidden = $("holeR").hidden = !open;
+    $("edgeL").hidden = !open;
+    $("edgeR").hidden = p >= 3;
     setWell("r", open ? p : null);
     setWell("l", open ? p : null);
     setStacks(p);
@@ -4384,24 +4450,43 @@ window.BOOK_OPTIONS = {
     renderPlay();
   }
 
+  // 翻頁前焦點在哪一顆按鈕上。翻完之後那顆按鈕如果不見了（翻回封面，洞收起來）或不能按了（最後一頁的「下一頁」），
+  // 就把焦點交給還能用的那一顆，不然用鍵盤的人會卡住
+  function focusId() {
+    var a = doc.activeElement, id = a && a.id;
+    return id === "holeR" || id === "holeL" || id === "next" || id === "prev" || id === "toCover" ? id : "";
+  }
+  function fixFocus(id) {
+    var a = doc.activeElement, n;
+    if (!id) return;
+    n = $(id);
+    if (a && a !== doc.body && a !== doc.documentElement && a !== n) return;      // 這中間使用者自己把焦點移到別的地方：不要搶
+    if (n.hidden || n.disabled) n = id === "next" ? $("prev") : id === "prev" || id === "toCover" ? $("next") : st.page < 0 ? $("next") : $("holeR");
+    if (n && !n.hidden && !n.disabled && doc.activeElement !== n) focusQuiet(n);
+  }
+
   function endTurn() {
+    var fid;
     if (!turn) return;
+    fid = turn.focus;
     W.clearTimeout(turn.timer);
     turn.nodes.forEach(function (n) { if (n.parentNode) n.parentNode.removeChild(n); });
     $("spread").classList.remove("turn-f", "turn-b");
     turn = null;
     showPage();
+    fixFocus(fid);
   }
 
   // 翻頁。前後只差一頁的時候演翻過去的樣子：右半張連著下一張的左半張一起翻（真的書是背對背黏起來的）
   function goPage(to) {
-    var from = st.page, dir, sheet = $("sheet"), spread = $("spread"), old, flap, front, back, half, nodes = [];
+    var from = st.page, dir, sheet = $("sheet"), spread = $("spread"), old, flap, front, back, half, nodes = [], fid;
     to = clamp(to, -1, 3);
     endTurn();
     if (to === from) return;
+    fid = focusId();
     st.page = to;
     st.hint = "";
-    if (still() || Math.abs(to - from) !== 1) { showPage(); return; }
+    if (still() || Math.abs(to - from) !== 1) { showPage(); fixFocus(fid); return; }
     dir = to > from ? 1 : -1;
     function copy(node) { var c = node.cloneNode(true); c.removeAttribute("id"); c.removeAttribute("class"); c.style.visibility = ""; return c; }
     old = from >= 0 ? copy(sheet) : null;
@@ -4429,9 +4514,30 @@ window.BOOK_OPTIONS = {
     if (dir > 0) setWell("r", to); else setWell("l", to < 0 ? null : to);
     $("holeL").hidden = $("holeR").hidden = true;
     $("tip").hidden = true;
-    turn = { nodes: nodes, timer: W.setTimeout(endTurn, 680) };
+    turn = { nodes: nodes, focus: fid, timer: W.setTimeout(endTurn, 680) };
     $("pageno").innerHTML = to >= 0 ? "跨頁 <b>" + (to + 1) + "</b>／4" : "封面";
     $("pagedesc").textContent = describePage();
+  }
+
+  function turnBy(d) { goPage(st.page + d); }
+  // 完整版：視窗比較矮（一般筆電）時把書縮小一點，讓書、翻頁的按鈕和「正在播」那一行不用捲就看得到。
+  // 內嵌版不做：內嵌的框架常常跟內容一樣高，量到的高度不是看得到的高度
+  function fitBook() {
+    var wrap = $("bookwrap"), cs, padX, padT, padB, r, vh, tail, top, below, natural, maxH;
+    if (!root.classList.contains("apb-page") || !W.getComputedStyle) return;
+    wrap.style.maxWidth = "";
+    if ($("padcol").getBoundingClientRect().top >= $("bookcol").getBoundingClientRect().bottom - 1) return;      // 排成一欄的時候不縮
+    cs = W.getComputedStyle(wrap);
+    padX = parseFloat(cs.paddingLeft) + parseFloat(cs.paddingRight); padT = parseFloat(cs.paddingTop); padB = parseFloat(cs.paddingBottom);
+    r = wrap.getBoundingClientRect();
+    vh = W.innerHeight || doc.documentElement.clientHeight;
+    tail = $("mute").hidden ? $("nowrow") : $("mute");
+    top = r.top + (W.pageYOffset || 0) + padT;
+    below = tail.getBoundingClientRect().bottom - (r.bottom - padB);
+    natural = (r.width - padX) * 0.7;
+    maxH = vh - top - below - 12;
+    if (!(vh > 0) || maxH >= natural) return;
+    wrap.style.maxWidth = f1(Math.max(maxH, 300) / 0.7 + padX) + "px";
   }
 
   function flashKey() {
@@ -4463,10 +4569,26 @@ window.BOOK_OPTIONS = {
   }
 
   function sleepBook() {
+    var i = phaseIndex("sleep"), book = $("book");
     stopPlay();
     st.pos = 0;
     st.hint = "";
     st.msg = "書睡著又醒來了。再按右上角的洞，會從第 1 段開始。";
+    // 按下去要看得出有反應：書暗一下再亮回來
+    W.clearTimeout(sleepTimer);
+    book.classList.add("asleep");
+    sleepTimer = W.setTimeout(function () { book.classList.remove("asleep"); }, ms(900));
+    // 「書自己開 Wi-Fi」：長按才會開 Wi-Fi。這裡假設書睡著之後 Wi-Fi 也跟著關，平板要重新連（真的書會不會這樣還沒確認，畫面上有寫）。
+    // 傳輸座那邊平板連的是傳輸座，不受影響
+    if (st.opt === "A" && (st.linked || st.ph > i)) {
+      W.clearTimeout(flowTimer);
+      endTrip();
+      if (st.linked) st.hint = SLEEP_HINT;
+      st.linked = false; st.auto = false; st.paused = false; st.wrong = false; st.last = {}; st.sending = null;
+      if (st.ph > i) st.ph = i;
+      renderPhase();
+      renderPadState();
+    }
     renderPlay();
   }
 
@@ -4479,13 +4601,16 @@ window.BOOK_OPTIONS = {
   function renderTip() {
     var tip = $("tip"), p = st.playing, onBook = !!p && p.src === "book", n = st.inBook.length, text = "";
     if (st.page >= 0 && !turn) {
-      if (onBook) text = "正在播第 " + (p.i + 1) + " 段";
+      if (onBook) text = "正在播第 " + (p.i + 1) + " 段：" + p.name;
       else if (!st.pressed) text = "按右上角的洞";
       else if (n) text = "再按一次，播第 " + (st.pos % n + 1) + " 段";
     }
     tip.hidden = !text;
     tip.classList.toggle("on", onBook);
     tip.querySelector("span").textContent = text;
+    // 按了左邊的洞：說明直接寫在洞的下面
+    $("hintL").hidden = !(st.hint === LEFT_HINT && st.page >= 0 && !turn);
+    put($("hintL"), LEFT_HINT);
   }
 
   // 「正在播」那一塊、書裡的順序、平板上哪一列在試聽
@@ -4500,7 +4625,7 @@ window.BOOK_OPTIONS = {
     if (st.hint) note = st.hint;
     $("nowtext").textContent = text;
     $("nownote").hidden = !note;
-    $("nownote").textContent = note;
+    put($("nownote"), note);
     $("spread").classList.toggle("is-playing", !!onBook && st.page >= 0);
     $("chips").innerHTML = st.inBook.map(function (it, i) {
       var on = onBook && p.i === i;
@@ -4528,14 +4653,18 @@ window.BOOK_OPTIONS = {
   }
 
   function renderPadState() {
-    var dirty = isDirty(), free = unusedKeys(), total = padTotal(), o = optOf(st.opt), full;
+    var dirty = isDirty(), free = unusedKeys(), total = padTotal(), o = optOf(st.opt), p = cur(), full, step;
     full = free.length > 0 && free.every(function (c) { return total + c.seconds > MAX_TOTAL; });
+    // 示範走到一半時，平板上直接寫現在到哪一步（就算沒捲到下面的示範也看得懂）。排聲音的那幾格照舊寫改過了沒有
+    step = st.pad.length && p.pad && (p.busy || p.id === "wrong" || st.ph < phaseIndex("list") || !dirty) ? p.pad : "";
     $("padempty").hidden = st.pad.length > 0;
-    $("send").disabled = st.pad.length === 0;
+    $("send").disabled = st.pad.length === 0 || !!p.busy;
     $("add").disabled = free.length === 0 || full;
     $("add").textContent = free.length === 0 ? "音效都用過了" : full ? "書放不下了" : "再錄一個聲音";
-    $("padstate").textContent = !st.pad.length ? "" : dirty ? "改過了，還沒放進書裡。" : "和書裡的一樣。";
-    $("padstate").classList.toggle("dirty", dirty && st.pad.length > 0);
+    // 快要被帶去下面看示範的時候，先在平板上說一聲
+    put($("padstate"), (!st.pad.length ? "" : step ? fill(step) : dirty ? "改過了，還沒放進書裡。" : "和書裡的一樣。") + (padTrip && !padTrip.scrolled ? TRIP_SAY : ""));
+    $("padstate").classList.toggle("dirty", dirty && st.pad.length > 0 && !step);
+    $("padstate").classList.toggle("step", !!step);
     $("padfoot").textContent = (total ? "合計 " + Math.round(total) + " 秒。" : "") + "每段最長 " + MAX_EACH + " 秒，一本合計約 " + MAX_TOTAL + " 秒。";
     $("padlink").textContent = st.linked ? (o.key === "A" ? "已連上這本書" : "已連上傳輸座") : "還沒連上";
     $("padlink").classList.toggle("on", st.linked);
@@ -4557,6 +4686,7 @@ window.BOOK_OPTIONS = {
     });
     renderPadState();
     renderPlay();
+    renderFlowCtl();
     if (focus) { var f = ol.querySelector('[data-id="' + focus.id + '"] ' + focus.sel); if (f) f.focus(); }
   }
 
@@ -4602,51 +4732,64 @@ window.BOOK_OPTIONS = {
     drag.j = j;
     drag.li.style.transform = "translateY(" + f1(dy) + "px)";
     drag.rows.forEach(function (r, k) {
+      var up = k > drag.i && k <= j, down = k < drag.i && k >= j;
+      r.querySelector(".no").textContent = (r === drag.li ? j : up ? k - 1 : down ? k + 1 : k) + 1;      // 拖的時候編號就跟著變，放手之前就知道會排第幾
       if (r === drag.li) return;
-      r.style.transform = k > drag.i && k <= j ? "translateY(" + (-drag.h) + "px)" : k < drag.i && k >= j ? "translateY(" + drag.h + "px)" : "";
+      r.style.transform = up ? "translateY(" + (-drag.h) + "px)" : down ? "translateY(" + drag.h + "px)" : "";
     });
   }
-  function endDrag(e) {
+  // 放手才算數。拖到一半被系統取消（來電、系統手勢）就放回原來的位置
+  function endDrag(e, cancelled) {
     var d = drag;
     if (!d || (e && e.pointerId !== d.id)) return;
     drag = null;
     $("slist").classList.remove("dragging");
-    d.rows.forEach(function (r) { r.style.transform = ""; r.classList.remove("drag"); });
-    if (d.j !== d.i) movePad(d.i, d.j, ".grip");
+    d.rows.forEach(function (r, k) { r.style.transform = ""; r.classList.remove("drag"); r.querySelector(".no").textContent = k + 1; });
+    if (!cancelled && d.j !== d.i) movePad(d.i, d.j, ".grip");
   }
 
   // ------------------------------------------------------------ 兩種做法的示範
 
-  // 每一格：step 是 BOOK_OPTIONS 步驟的第幾步，say 是畫面上現在看到什麼，ask 是下一個要做的動作（按鈕上的字）
+  // 每一格：step 是 BOOK_OPTIONS 步驟的第幾步，say 是畫面上現在看到什麼，ask 是下一個要做的動作（按鈕上的字）。
+  // pad 是這時候平板上那一行要寫什麼；busy 是正在放、平板上的「放進書裡」先不能按；quiet 是書這時候不出聲。
+  // 同一個動作全程同一個名字：把聲音送進書叫「放進書裡」，選錄音、改名、排順序合起來叫「排聲音」
   var FLOW = {
     A: [
       { id: "rec", step: 0, say: "每一組先用平板錄音。", ask: "錄好了" },
-      { id: "sleep", step: 1, say: "書還在睡，Wi-Fi 沒有開。", ask: "長按書上的按鍵" },
-      { id: "wifi", step: 2, say: "書說「我準備好了」，Wi-Fi 打開了。旁邊幾組的書也開著。", ask: "掃書背的 QR Code", cue: "ready" },
-      { id: "ask", step: 2, say: "平板連上一本書，那本書出聲了。平板問：「剛剛是你的書在說話嗎？」", ask: "是我的書", alt: "不是我的書", cue: "ready" },
-      { id: "list", step: 3, say: "連好了。各組同時在平板上選錄音、改名、排順序。", ask: "放進書裡", link: true },
-      { id: "send", step: 4, say: "聲音正從平板進到書裡，不用線。各組可以同時放。", wait: 2600 },
-      { id: "done", step: 4, say: "放好了。書自己播第一段。", ask: "再看一次", commit: true, first: true, cue: "done" }
+      { id: "sleep", step: 1, say: "書還在睡，Wi-Fi 沒有開。", ask: "長按書上的按鍵", pad: "還沒連上書。先長按書上的按鍵。" },
+      { id: "wifi", step: 2, say: "書說「我準備好了」，Wi-Fi 打開了。旁邊幾組的書也開著。", ask: "{qr}", cue: "ready", pad: "書的 Wi-Fi 開了。{qr}，連上它。" },
+      { id: "ask", step: 2, say: "平板連上一本書，那本書出聲了。平板問：「剛剛是你的書在說話嗎？」", ask: "是我的書", alt: "不是我的書", cue: "ready", pad: "連上一本書了。先確認出聲的是不是你們的書。" },
+      { id: "list", step: 3, say: "連好了。各組同時在平板上排聲音：選錄音、改名、排順序。", ask: "放進書裡", link: true },
+      { id: "send", step: 4, say: "聲音正從平板進到書裡，不用線。照設計各組可以同時放，還沒有在教室實測。", wait: WAIT_MS, busy: true, quiet: true, pad: "正在放進書裡，請等一下。" },
+      { id: "done", step: 4, say: "放好了。書自己播第一段。", ask: "再看一次", commit: true, first: true, cue: "done", pad: "放好了。書自己播第一段。" }
     ],
     B: [
       { id: "rec", step: 0, say: "每一組先用平板錄音。", ask: "錄好了" },
-      { id: "off", step: 1, say: "傳輸座放在教室裡，平板還沒連上它。", ask: "掃傳輸座上的 QR Code" },
+      { id: "off", step: 1, say: "傳輸座放在教室裡，平板還沒連上它。", ask: "{qr}", pad: "還沒連上傳輸座。先{qr}。" },
       { id: "list", step: 2, say: "全班的平板都連上傳輸座了，整班連一次就好。各組同時排聲音。", ask: "放進書裡", link: true, cue: "ready" },
-      { id: "queue", step: 3, say: "排隊中。前面那一組的書正插在傳輸座上。", wait: 2400 },
-      { id: "turn", step: 3, say: "輪到你們了。把書插上傳輸座。", ask: "把書插上傳輸座", cue: "ready" },
-      { id: "write", step: 4, say: "正在把聲音寫進書裡，先不要拔。", wait: 2600, cue: "plug" },
-      { id: "pull", step: 4, say: "好了，拔起來。", ask: "把書拔起來", commit: true, cue: "done" },
-      { id: "done", step: 4, say: "書自己播第一段。下一組把書插上去。", ask: "再看一次", first: true, cue: "plug" }
+      { id: "queue", step: 3, say: "排隊中。前面那一組的書正插在傳輸座上。", wait: WAIT_MS, busy: true, pad: "排隊中。等前面那一組放完。" },
+      { id: "turn", step: 3, say: "輪到你們了。把書插上傳輸座。", ask: "把書插上傳輸座", cue: "ready", busy: true, pad: "輪到你們了。把書插上傳輸座。" },
+      { id: "write", step: 4, say: "正在把聲音放進書裡，先不要拔。", wait: WAIT_MS, cue: "plug", busy: true, quiet: true, pad: "正在放進書裡，先不要拔。" },
+      { id: "pull", step: 4, say: "好了，拔起來。", ask: "把書拔起來", commit: true, cue: "done", busy: true, pad: "放好了。把書拔起來。" },
+      { id: "done", step: 4, say: "書自己播第一段。下一組把書插上去。", ask: "再看一次", first: true, cue: "plug", pad: "放好了。書自己播第一段。" }
     ]
   };
-  var WRONG = { id: "wrong", step: 2, say: "出聲的如果是隔壁組的書，就是連錯了。靠近自己的書，再連一次。", ask: "再掃一次" };
+  var WRONG = { id: "wrong", step: 2, say: "出聲的如果是隔壁組的書，就是連錯了。靠近自己的書，再連一次。", ask: "再掃一次", pad: "連到別組的書了。靠近自己的書，再連一次。" };
+  var EMPTY_SAY = "清單是空的。先在上面的平板再錄一個聲音。";
+
+  // 「掃哪裡的 QR Code」照 BOOK_OPTIONS 的步驟寫：QR Code 貼在哪裡由資料決定，這裡不另外寫一個說法
+  function qrAsk() { var m = /掃[^，。、；]{0,12}?QR Code/.exec(optOf(st.opt).steps.join("。")); return m ? m[0] : "掃 QR Code"; }
+  function fill(s) { return String(s).replace(/\{qr\}/g, qrAsk()); }
 
   function phases() { return FLOW[st.opt] || FLOW.A; }
   function cur() { return st.wrong ? WRONG : phases()[st.ph]; }
   function phaseIndex(id) { var P = phases(), i; for (i = 0; i < P.length; i++) if (P[i].id === id) return i; return 0; }
 
+  function snapPad() { return st.pad.map(function (it) { return { id: it.id, key: it.key, name: it.name, secs: it.secs }; }); }
+  // 書收到的是按下「放進書裡」那一刻的清單（st.sending）。放的途中平板又改了，書裡不會跟著變，畫面會說「書還是舊的」
   function commitBook() {
-    st.inBook = st.pad.map(function (it) { return { id: it.id, key: it.key, name: it.name, secs: it.secs }; });
+    st.inBook = st.sending || snapPad();
+    st.sending = null;
     st.pos = 0;
     st.msg = "";
   }
@@ -4657,13 +4800,15 @@ window.BOOK_OPTIONS = {
     play("book", st.inBook[0], 0);
   }
 
+  // 走到「放進書裡」那一格，可是平板的清單是空的：沒有東西可以放
+  function listEmpty() { return cur().ask === "放進書裡" && !st.pad.length; }
   function schedule() {
     var p = cur();
     W.clearTimeout(flowTimer);
     if (p.wait) flowTimer = W.setTimeout(function () { enter(st.ph + 1); }, ms(p.wait));
     else if (st.auto) {
-      if (st.ph >= phases().length - 1 && !st.wrong) { st.auto = false; renderPhase(); }
-      else flowTimer = W.setTimeout(function () { act(false); }, ms(2100));
+      if ((st.ph >= phases().length - 1 && !st.wrong) || listEmpty()) { st.auto = false; renderPhase(); }
+      else flowTimer = W.setTimeout(function () { act(false); }, ms(STEP_MS));
     }
   }
   function enter(i) {
@@ -4671,14 +4816,19 @@ window.BOOK_OPTIONS = {
     st.ph = clamp(i, 0, phases().length - 1);
     st.wrong = false;
     p = cur();
+    if (st.ph === 0 || st.ph >= phases().length - 1) st.paused = false;
     if (p.cue) S.cue(p.cue);
     if (p.link) st.linked = true;
+    if (p.quiet && st.playing && st.playing.src === "book") { stopPlay(); st.msg = ""; }      // 書正在收聲音，先安靜下來
+    if (p.busy && !st.sending) st.sending = snapPad();
+    else if (!p.busy && !p.commit) st.sending = null;
     if (p.commit) commitBook();
     if (p.first) playFirst();
     renderPhase();
     renderPadState();
     renderPlay();
     schedule();
+    if (padTrip && st.ph >= phases().length - 1) tripBack();
   }
   // 按下現在這一格的按鈕。alt 是另一個選擇（不是我的書）
   function act(alt) {
@@ -4694,35 +4844,65 @@ window.BOOK_OPTIONS = {
     }
     if (p.id === "wrong") { enter(st.ph); return; }
     if (st.ph >= phases().length - 1) { st.auto = false; st.last = {}; enter(0); return; }
-    if (p.ask === "放進書裡" && !st.pad.length) return;
+    if (listEmpty()) { st.auto = false; W.clearTimeout(flowTimer); renderPhase(); return; }
     enter(st.ph + 1);
   }
   function resetFlow() {
     W.clearTimeout(flowTimer);
-    st.ph = 0; st.wrong = false; st.auto = false; st.last = {};
+    endTrip();
+    st.ph = 0; st.wrong = false; st.auto = false; st.paused = false; st.last = {}; st.sending = null;
     renderPhase();
   }
   function toggleDemo() {
     unlock();
-    if (st.auto) { st.auto = false; W.clearTimeout(flowTimer); if (cur().wait) schedule(); renderPhase(); return; }
-    st.auto = true;
+    // 走到一半按暫停：按鈕改寫「繼續」，再按就從停下來的那一步接著走
+    if (st.auto) { st.auto = false; st.paused = st.ph > 0 && st.ph < phases().length - 1; W.clearTimeout(flowTimer); if (cur().wait) schedule(); renderPhase(); return; }
+    st.auto = true; st.paused = false;
     if (st.ph >= phases().length - 1) { st.last = {}; enter(0); return; }
     renderPhase();
     schedule();
   }
-  // 平板上的「放進書裡」：還沒連上就從連線開始示範，連上了就直接放
+  // 平板上的「放進書裡」：還沒連上就從連線開始示範，連上了就直接放。和示範區那顆「放進書裡」是同一件事，這裡會自己一路走完
   function sendFromPad() {
-    var iList = phaseIndex("list"), sec = $("how"), r;
-    if (!st.pad.length) return;
+    var iList = phaseIndex("list"), far, t;
+    if (!st.pad.length || cur().busy) return;
     unlock();
-    st.auto = true;
+    endTrip();
+    st.auto = true; st.paused = false;
+    // 示範不在看得到的地方：先在平板上說一聲，停一下再捲過去，走完再帶回書這裡。
+    // 看得到多少是瀏覽器告訴我們的（內嵌在別的頁面裡也算得對）；不知道的時候一律捲
+    far = sceneSeen == null || sceneSeen < 0.6;
+    if (far) padTrip = t = { scrolled: false, moved: false, timer: 0 };
     if (cur().id === "list") act(false);
     else if (st.linked) { st.ph = iList; st.wrong = false; st.last = {}; act(false); }
+    else if (st.ph > 0 && st.ph < iList) { renderPhase(); schedule(); }      // 連線連到一半：接著往下走
     else { st.last = {}; enter(1); }
-    r = $("scene").getBoundingClientRect();
-    if (r.top < 0 || r.bottom > (W.innerHeight || doc.documentElement.clientHeight)) {
-      try { sec.scrollIntoView({ behavior: still() ? "auto" : "smooth", block: "start" }); } catch (e) { sec.scrollIntoView(); }
+    if (t && padTrip === t) {
+      renderPadState();
+      t.timer = W.setTimeout(function () {
+        if (padTrip !== t) return;
+        t.scrolled = true;
+        scrollToNode($("optseg"), "start");
+        renderPadState();
+        if (st.ph >= phases().length - 1) tripBack();
+      }, ms(900));
     }
+  }
+  function endTrip() {
+    if (!padTrip) return;
+    W.clearTimeout(padTrip.timer);
+    padTrip = null;
+  }
+  // 被帶去看的示範走完了：停一下讓人看到「放好了」，再回到書這裡。這中間使用者自己捲過、按過，就不帶（他已經在看別的地方）
+  function tripBack() {
+    var t = padTrip;
+    if (!t.scrolled) return;               // 還沒捲過去：等捲過去那一下之後再說（示範走得比捲動快的時候）
+    W.clearTimeout(t.timer);
+    t.timer = W.setTimeout(function () {
+      if (padTrip !== t) return;
+      padTrip = null;
+      if (!t.moved && st.ph >= phases().length - 1) scrollToNode($("book"), "center");
+    }, ms(2600));
   }
 
   // ---------------- 示意圖
@@ -4770,6 +4950,7 @@ window.BOOK_OPTIONS = {
     return "<g" + (o.more || "") + ' class="' + (mv ? "moved " : "") + (o.cls || "") + '"' + mv + '><rect x="' + (x - 20) + '" y="' + (y - 28) + '" width="46" height="62" rx="3" fill="#b9ad9d"/>' +
       '<rect x="' + (x - 23) + '" y="' + (y - 31) + '" width="46" height="62" rx="3" fill="#fff" stroke="' + (o.ring ? BERRY : INK) + '" stroke-width="' + (o.ring ? 4 : 2.2) + '"/>' +
       '<path d="M' + (x - 21.9) + " " + (y - 29.9) + 'h7v59.8h-7z" fill="' + c + '"/><text class="dig" x="' + (x + 4) + '" y="' + (y + 8) + '" font-size="22" text-anchor="middle">' + n + "</text>" +
+      (o.cls === "mine" ? '<rect class="fb" x="' + (x - 31) + '" y="' + (y - 39) + '" width="65" height="81" rx="8" fill="none" stroke="' + SKY + '" stroke-width="3.5"/>' : "") +
       (o.note ? note(x + 30, y - 22) : "") +
       (o.check ? '<circle cx="' + (x + 21) + '" cy="' + (y - 29) + '" r="12" fill="' + LEAF + '"/><path d="M' + (x + 15) + " " + (y - 29) + 'l4.5 4.5 8-9" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>' : "") + "</g>";
   }
@@ -4782,13 +4963,20 @@ window.BOOK_OPTIONS = {
       '<rect x="' + x + '" y="' + y + '" width="' + w + '" height="36" rx="13" fill="#fff" stroke="' + INK + '" stroke-width="2.2"/><path d="M' + (bx + 2) + " " + (y + 34.9) + 'h13" stroke="#fff" stroke-width="3.4"/>' +
       '<text x="' + (x + w / 2) + '" y="' + (y + 25) + '" font-size="18" text-anchor="middle">' + text + "</text>";
   }
+  // 書出聲了：對話框裡只畫喇叭和聲波。書實際上會發出什麼聲音還沒決定，所以不寫字
+  function soundBubble(x, y, px, py) {
+    var cx = x + 22, cy = y + 18;
+    return bubble(x, y, 64, "", px, py) +
+      '<path d="M' + (cx - 8) + " " + (cy - 4) + "h6l7-6v20l-7-6h-6z" + '" fill="' + INK + '"/>' +
+      '<path d="M' + (cx + 11) + " " + (cy - 6) + "q5 6 0 12M" + (cx + 17) + " " + (cy - 10) + 'q9 10 0 20" fill="none" stroke="' + INK + '" stroke-width="2.6" stroke-linecap="round"/>';
+  }
   function dots(x1, y1, x2, y2) {
     var c = '<circle class="dot" cx="' + x1 + '" cy="' + y1 + '" r="5.5" fill="' + LEAF + '" style="--dx:' + (x2 - x1) + "px;--dy:" + (y2 - y1) + 'px"/>';
     return "<g>" + c + c + c + "</g>";
   }
   function bar(x, y, done) {
     return '<path d="M' + (x - 21) + " " + y + 'h42" stroke="#fff" stroke-width="9" stroke-linecap="round"/><path' + (done ? "" : ' class="prog"') + ' d="M' + (x - 21) + " " + y + 'h42" stroke="' + LEAF +
-      '" stroke-width="9" stroke-linecap="round" stroke-dasharray="42" stroke-dashoffset="' + (done || still() ? 0 : 42) + '" style="--dur:' + ms(2400) + 'ms"/>';
+      '" stroke-width="9" stroke-linecap="round" stroke-dasharray="42" stroke-dashoffset="' + (done || still() ? 0 : 42) + '" style="--dur:' + ms(WAIT_MS - 300) + 'ms"/>';
   }
 
   // A：每一組的平板直接連自己的書
@@ -4806,7 +4994,7 @@ window.BOOK_OPTIONS = {
       if (id === "send") dev += dots(tx + 42, y, bx - 24, y);
       if (on) dev += wifi(bx, y - 41);
       if (mine && id === "wifi") top += bubble(p.x + 6, p.y + 33, 130, "「我準備好了」", bx - 14, y - 34);
-      if ((mine && id === "ask") || (n === nb && id === "wrong")) top += bubble(p.x + 40, p.y + 33, 84, "嗶嗶！", bx - 14, y - 34);
+      if ((mine && id === "ask") || (n === nb && id === "wrong")) top += soundBubble(p.x + 60, p.y + 33, bx - 14, y - 34);
     }
     if (id === "wrong") {
       p = tpos(me, false); q = tpos(nb, false); sg = q.x > p.x ? 1 : -1;
@@ -4860,22 +5048,33 @@ window.BOOK_OPTIONS = {
   }
 
   function renderPhase() {
-    var p = cur(), o = optOf(st.opt), acts = $("flowacts"), had = acts.contains(doc.activeElement), html = "", last = st.ph >= phases().length - 1 && !st.wrong, b;
+    var p = cur();
     narrow = isNarrow();
     $("scene").setAttribute("viewBox", sceneBox(st.opt === "B"));
     $("scene").innerHTML = st.opt === "B" ? sceneB(p.id) : sceneA(p.id);
     $("scene").dataset.ph = p.id;
-    $("flowsay").textContent = p.say;
-    if (p.ask) html += '<button class="btn ' + (last ? "" : "btn-go") + '" type="button" data-act="go"' + (p.ask === "放進書裡" && !st.pad.length ? " disabled" : "") + ">" + esc(p.ask) + "</button>";
-    if (p.alt) html += '<button class="btn" type="button" data-act="alt">' + esc(p.alt) + "</button>";
+    renderFlowCtl();
+    renderPadState();
+  }
+  // 示意圖下面那句話和按鈕、右邊的步驟。平板的清單有變動時只更新這一塊，圖不用重畫
+  function renderFlowCtl() {
+    var p = cur(), o = optOf(st.opt), acts = $("flowacts"), say = $("flowsay"), was = doc.activeElement, had = acts.contains(was) || was === say, html = "", last = st.ph >= phases().length - 1 && !st.wrong, empty = listEmpty(), b;
+    put(say, empty ? EMPTY_SAY : fill(p.say));
+    if (p.ask) html += '<button class="btn ' + (last ? "" : "btn-go") + '" type="button" data-act="go"' + (empty ? " disabled" : "") + ">" + txt(fill(p.ask)) + "</button>";
+    if (p.alt) html += '<button class="btn" type="button" data-act="alt">' + txt(p.alt) + "</button>";
     if (last) html += '<button class="btn btn-go" type="button" data-act="book">回到書</button>';
-    acts.innerHTML = html;
-    if (had) { b = acts.querySelector("button:not(:disabled)"); if (b) b.focus(); }
+    if (flowHtml !== html) { flowHtml = html; acts.innerHTML = html; }
+    // 焦點原本在這裡的按鈕上：按鈕換了就交給新的按鈕。這一格沒有按鈕（等一下會自己往下走）就先放在那句話上，
+    // 按鈕回來再還給按鈕。不這樣做的話，用鍵盤的人按一下焦點就掉回頁面最上面
+    if (had && !acts.contains(doc.activeElement)) {
+      b = acts.querySelector("button:not(:disabled)");
+      if (b) focusQuiet(b); else if (doc.activeElement !== say) focusQuiet(say);
+    }
     Array.prototype.forEach.call($("steps").children, function (li, i) {
       li.className = i < p.step || (last && i === p.step) ? "done" : i === p.step ? "cur" : "";
       if (i === p.step && !last) li.setAttribute("aria-current", "step"); else li.removeAttribute("aria-current");
     });
-    $("demo").textContent = st.auto ? "暫停" : "示範";
+    $("demo").textContent = st.auto ? "暫停" : st.paused ? "繼續" : "示範";
     $("demo").setAttribute("aria-pressed", String(st.auto));
     $("padlink").textContent = st.linked ? (o.key === "A" ? "已連上這本書" : "已連上傳輸座") : "還沒連上";
     $("padlink").classList.toggle("on", st.linked);
@@ -4883,22 +5082,31 @@ window.BOOK_OPTIONS = {
 
   // 換做法：示範從頭來，但書裡的聲音不動
   function renderOption() {
-    var o = optOf(st.opt);
+    var o = optOf(st.opt), sum = costRow(o), per = classCostRows();
     $("optseg").innerHTML = O.options.map(function (x) {
-      return '<button type="button" data-k="' + esc(x.key) + '" aria-pressed="' + (x.key === o.key) + '">' + esc(x.name) + "</button>";
+      return '<button type="button" data-k="' + esc(x.key) + '" aria-pressed="' + (x.key === o.key) + '">' + txt(x.name) + "</button>";
     }).join("");
-    $("oneline").textContent = o.oneLine;
-    $("steps").innerHTML = o.steps.map(function (s) { return "<li>" + esc(s) + "</li>"; }).join("");
-    function list(a) { return '<ul class="dots">' + a.map(function (s) { return "<li>" + esc(s) + "</li>"; }).join("") + "</ul>"; }
+    put($("oneline"), o.oneLine);
+    $("steps").innerHTML = o.steps.map(function (s) { return "<li>" + txt(s) + "</li>"; }).join("");
+    function list(a) { return '<ul class="dots">' + a.map(function (s) { return "<li>" + txt(s) + "</li>"; }).join("") + "</ul>"; }
+    // 費用卡片：上面幾列照資料寫；合計用比較表裡「同一個數量」的那一列（見 costRow）；再往下是換成一班來算的費用，
+    // 和時間軸、比較表是同一組前提，才能和時間放在一起看
     $("facts").innerHTML =
       '<div class="card sheet"><h3>需要的東西</h3>' + list(o.needs.concat([o.devices])) + "</div>" +
       '<div class="card sheet"><h3>好處</h3>' + list(o.pros) + "</div>" +
       '<div class="card sheet"><h3>要注意的事</h3>' + list(o.cons) + "</div>" +
       '<div class="card sheet"><h3>費用</h3><ul class="costs">' + o.costs.map(function (c) {
-        return "<li>" + esc(c.label) + " " + tag(c.basis) + "<b>" + esc(c.value) + "</b><small>來源：" + esc(c.source) + "</small></li>";
-      }).join("") + "</ul></div>";
+        return "<li>" + txt(c.label) + " " + tag(c.basis) + "<b>" + txt(c.value) + "</b><small>來源：" + txt(c.source) + "</small></li>";
+      }).join("") +
+      (sum ? '<li class="sum">合計：' + txt(sum.what) + " " + tag(sum.row.basis) + "<b>" + txt(sum.row[o.key]) + "</b><small>" +
+        (sum.pre ? "算的是：" + txt(sum.pre) + "。" : "") + (sum.row.source ? "來源：" + txt(sum.row.source) : "") + "</small></li>" : "") +
+      per.map(function (x, i) {
+        return '<li class="per">' + (i ? "" : '<span class="perh">換成一班來算：' + txt(x.what) + "</span>") + txt(x.pre) + " " + tag(x.row.basis) + "<b>" + txt(x.row[o.key]) + "</b></li>";
+      }).join("") +
+      '</ul><p class="scope">只算電路，不是整批教具包的總價。「要注意的事」和「還沒確認的事」裡提到的其他花費，都沒有算在這裡。</p></div>';
+    put($("padpre"), "真的上課時，平板要先連上" + (o.key === "A" ? "書" : "傳輸座") + "，才打得開這一頁。這裡先讓你排。");
     Array.prototype.forEach.call($("times").children, function (n) { n.classList.toggle("dim", n.dataset.k !== o.key); });
-    Array.prototype.forEach.call($("cmp").querySelectorAll("[data-k]"), function (n) { n.classList.toggle("sel", n.dataset.k === o.key); });
+    Array.prototype.forEach.call(root.querySelectorAll("#cmp [data-k], #quick [data-k]"), function (n) { n.classList.toggle("sel", n.dataset.k === o.key); });
     renderPhase();
     renderPadState();
   }
@@ -4907,7 +5115,8 @@ window.BOOK_OPTIONS = {
     st.opt = optOf(k).key;
     st.linked = false;
     W.clearTimeout(flowTimer);
-    st.ph = 0; st.wrong = false; st.auto = false; st.last = {};
+    endTrip();
+    st.ph = 0; st.wrong = false; st.auto = false; st.paused = false; st.last = {}; st.sending = null;
     renderOption();
   }
 
@@ -4927,48 +5136,142 @@ window.BOOK_OPTIONS = {
     }
     return out;
   }
+  // 「全班約 5 到 8 分鐘」這種寫法裡的兩個數字。讀不出來就不畫那一段
+  function rangeOf(t) {
+    var m = /(\d+(?:\.\d+)?)\s*到\s*(\d+(?:\.\d+)?)\s*分鐘/.exec(String(t.totalText || ""));
+    return m && +m[2] >= +m[1] ? { lo: +m[1], hi: +m[2] } : null;
+  }
   function renderTimes() {
-    var all = O.options.map(function (o) { return groupTimes(o.timeline); }), end = 0, max, ticks = "", i;
-    all.forEach(function (rows) { rows.forEach(function (r) { end = Math.max(end, r.x1); }); });
-    max = Math.max(2, Math.ceil(end / 2) * 2);
+    var all = O.options.map(function (o) { return groupTimes(o.timeline); }), ranges = O.options.map(function (o) { return rangeOf(o.timeline); });
+    var end = 0, max, step = 2, ticks = "", i, anyRange = ranges.some(Boolean), longer = false, foot;
+    all.forEach(function (rows, k) {
+      var last = 0;
+      rows.forEach(function (r) { end = Math.max(end, r.x1); last = Math.max(last, r.x1); });
+      if (ranges[k] && ranges[k].hi > last + 0.01) longer = true;
+    });
+    ranges.forEach(function (r) { if (r) end = Math.max(end, r.hi); });      // 橫條只畫得到最快的情況，軸要夠長才放得下文字寫的上限
+    while (end / step > 7) step *= 2;
+    max = Math.max(step, Math.ceil(end / step) * step);
     function pc(v) { return f1(v / max * 100) + "%"; }
-    for (i = 0; i <= max; i += 2) ticks += '<span style="left:' + pc(i) + '">' + i + (i === max ? " 分鐘" : "") + "</span>";
+    for (i = 0; i <= max; i += step) ticks += '<span style="left:' + pc(i) + '">' + i + "</span>";      // 單位寫在軸的左邊，數字才不會在窄畫面擠在一起
     $("times").innerHTML = O.options.map(function (o, k) {
-      var t = o.timeline, rows = all[k].map(function (r, g) {
+      var t = o.timeline, rg = ranges[k], rows = all[k].map(function (r, g) {
         return '<span class="g">第 ' + (g + 1) + ' 組</span><span class="tl-track"><i class="a" style="left:' + pc(r.a0) + ";width:" + pc(r.a1 - r.a0) + '"></i>' +
           (r.x0 > r.a1 ? '<i class="w" style="left:' + pc(r.a1) + ";width:" + pc(r.x0 - r.a1) + '"></i>' : "") +
           '<i class="x" style="left:' + pc(r.x0) + ";width:" + pc(r.x1 - r.x0) + '"></i></span>';
       }).join("");
-      return '<div class="tl sheet" data-k="' + esc(o.key) + '"><div class="tl-h"><h3>' + esc(o.name) + "</h3><b>" + esc(t.totalText) + '</b></div><div class="tl-rows" role="img" aria-label="' +
-        esc(o.name + "：" + t.totalText) + '">' + rows + '<span class="g"></span><div class="tl-axis">' + ticks + '</div></div><p class="tl-note">每組排聲音約 ' + t.arrangeMinutes + " 分鐘，" +
+      if (rg) rows += '<span class="g">全班</span><span class="tl-track all"><i class="r" style="left:' + pc(rg.lo) + ";width:" + pc(rg.hi - rg.lo) + '"></i></span>';
+      return '<div class="tl sheet" data-k="' + esc(o.key) + '"><div class="tl-h"><h3>' + txt(o.name) + "</h3><b>" + txt(t.totalText) + '</b></div><div class="tl-rows" role="img" aria-label="' +
+        esc(o.name + "：" + t.totalText) + '">' + rows + '<span class="g unit">分鐘</span><div class="tl-axis">' + ticks + '</div></div><p class="tl-note">每組排聲音約 ' + t.arrangeMinutes + " 分鐘，" +
         (t.arrangeTogether ? "各組同時" : "一組一組輪流") + "。放進書裡每本約 " + t.transferSecondsEach + " 秒，" + (t.transferTogether ? "各組同時" : "一本一本輪流") +
-        '。</p><p class="muted">' + esc(t.basis) + "。依據：" + esc(t.source) + "。</p></div>";
+        '。</p><p class="muted">' + txt(t.basis) + "。依據：" + txt(t.source) + "。</p></div>";
     }).join("");
+    $("legendall").hidden = !anyRange;
+    // 下面這段只說圖是怎麼畫的。文字寫的範圍為什麼比橫條長，資料裡沒有寫，這裡不替它找理由
+    foot = "橫條只畫兩段：排聲音和放進書裡。長度照每張圖下面寫的分鐘數和秒數畫。";
+    if (longer) foot += "「全班」那一條是文字寫的範圍，上限比橫條長；多出來的時間是怎麼估的，資料裡還沒有寫（未確認）。";
+    // 步驟裡寫的秒數和時間軸用的秒數不一樣的時候，照實說，不猜原因
+    O.options.forEach(function (o) {
+      var m = /[^，。、；]*?(\d+)\s*秒[^，。、；]*/.exec(o.steps.join("。"));
+      if (m && +m[1] !== o.timeline.transferSecondsEach) {
+        foot += "「" + o.name + "」的步驟寫「" + m[0] + "」，這張圖用的是每本約 " + o.timeline.transferSecondsEach + " 秒。兩個數字差在哪裡，資料裡還沒有寫（未確認）。";
+      }
+    });
+    put($("timefoot"), foot);
   }
 
+  // ------------------------------------------------------------ 這裡自己加的說明（只引用 BOOK_OPTIONS 已經有的數字和句子）
+
+  // 比較表的每一列拆成「前提」和「比什麼」。「每組一本、一班 6 本：一班的電路費用」的前提是冒號前面那一段；沒有冒號的整句都是「比什麼」
+  function cmpRows() {
+    return O.compare.map(function (r) {
+      var t = String(r.item), i = t.indexOf("：");
+      return { row: r, pre: i < 0 ? "" : t.slice(0, i), what: i < 0 ? t : t.slice(i + 1) };
+    });
+  }
+  function hasNum(text, n) { return new RegExp("(^|[^\\d,.])" + n.replace(/[.,]/g, "\\$&") + "(?![\\d,.])").test(text); }
+  // 費用卡片的合計：比較表裡講費用、而且數量和卡片上面幾列一樣的那一列。
+  // 卡片寫「1,000 本」「40 班」，就找前提裡也寫 1,000、40 的那一列；找不到數量一樣的就不寫合計（不可以拿別的數量的總價來當合計）
+  function costRow(o) {
+    var nums = [], best = null, bn = 0;
+    (o.costs || []).forEach(function (c) { (String(c.label).match(/\d[\d,]*/g) || []).forEach(function (n) { if (nums.indexOf(n) < 0) nums.push(n); }); });
+    cmpRows().forEach(function (x) {
+      var n;
+      if (!/費用/.test(x.what)) return;
+      n = nums.filter(function (v) { return hasNum(x.pre, v); }).length;
+      if (n > bn) { bn = n; best = x; }
+    });
+    return best;
+  }
+  // 換成一班來算的費用（前提寫「一班 N 本」的那幾列）
+  function classCostRows() { return cmpRows().filter(function (x) { return /一班\s*[\d,]+\s*本/.test(x.pre) && /費用/.test(x.what); }); }
+  // 選項旁邊的重點比較：第一組前提的費用和時間，加上「要開發的東西」「上課時」。完整的在下面的比較表
+  function renderQuick() {
+    var a = O.options[0], b = O.options[1], rows = cmpRows(), first = rows.filter(function (x) { return x.pre; })[0], pick;
+    pick = rows.filter(function (x) { return first ? x.pre === first.pre || (!x.pre && /^(要開發|上課時)/.test(x.what)) : /費用|要開發|上課時/.test(x.what); });
+    $("quickbox").hidden = !pick.length || !b;
+    if (!pick.length || !b) return;
+    $("quick").innerHTML = '<thead><tr><th scope="col">比什麼</th><th scope="col" data-k="' + esc(a.key) + '">' + txt(a.name) + '</th><th scope="col" data-k="' + esc(b.key) + '">' + txt(b.name) +
+      '</th><th scope="col"><span class="vh">依據</span></th></tr></thead><tbody>' + pick.map(function (x) {
+        return '<tr><th scope="row">' + txt(x.what) + '</th><td data-k="' + esc(a.key) + '"><span class="who">' + txt(a.name) + "</span>" + txt(x.row[a.key]) + '</td><td data-k="' + esc(b.key) +
+          '"><span class="who">' + txt(b.name) + "</span>" + txt(x.row[b.key]) + '</td><td class="b">' + tag(x.row.basis) + "</td></tr>";
+      }).join("") + "</tbody>";
+    put($("quicknote"), first ? "費用和時間都照「" + first.pre + "」算。別的數量和其他項目在完整的比較裡。" : "");
+  }
+  function renderNotes() {
+    var rows = cmpRows(), same = rows.filter(function (x) { return new RegExp("一班\\s*" + GROUPS + "\\s*本").test(x.pre) && /費用/.test(x.what); })[0];
+    var pres = [], total = costRow(O.options[0]), note = "";
+    put($("factsnote"), "這幾張卡片裡的價錢和時間都是推估，沒有實測，也沒有向廠商詢價。費用只算電路：電池、喇叭、書的印刷和組裝、運費、稅和開發的費用都沒有算進來。");
+    // 時間軸照一班 GROUPS 本畫。比較表裡有同一個數量的費用，就寫在圖的上面，費用和時間才是同一個前提
+    if (same) {
+      put($("timenote"), "這張圖照「" + same.pre + "」畫。照同一個數量算（" + same.row.basis + "），" + same.what + "：" +
+        O.options.map(function (o) { return "「" + o.name + "」" + same.row[o.key]; }).join("；") + "。別的數量在下面的比較表。");
+    }
+    $("timenote").hidden = !same;
+    // 比較表下面：哪幾列是同一個前提、可以並排比；哪一列是全部加起來的總價
+    rows.forEach(function (x) { if (x.pre && pres.indexOf(x.pre) < 0 && rows.filter(function (y) { return y.pre === x.pre; }).length > 1) pres.push(x.pre); });
+    if (pres.length) {
+      note = "前面寫「" + pres.join("」和「") + "」的那幾列，同一個前提下的費用和時間可以並排比。";
+      if (total && pres.indexOf(total.pre) < 0) note += "「" + total.row.item + "」是全部加起來的總價，只和總價比。";
+    }
+    put($("cmpwarn"), note);
+    $("cmpwarn").hidden = !note;
+    put($("cmpnote"), "「查證」是查得到出處，或做法本身就是這樣，不是在教室試過；「推估」是算出來的。兩種都還沒有實測。黃色底只是標出你現在看的做法，不代表建議選它。");
+  }
+
+  // 兩張比較表的上面都先說這兩種做法各是什麼（從標題的捷徑跳下來的人沒看過選項頁籤裡的說明）
+  function renderWhatIs() {
+    var h = O.options.slice(0, 2).map(function (o) { return o.oneLine ? "<div><dt>" + txt(o.name) + "</dt><dd>" + txt(o.oneLine) + "</dd></div>" : ""; }).join("");
+    ["whatisQ", "whatisC"].forEach(function (id) { var n = $(id); if (n) { n.innerHTML = h; n.hidden = !h; } });
+  }
   function renderStatic() {
     var a = O.options[0], b = O.options[1];
-    $("status").textContent = O.status;
-    $("cmp").innerHTML = '<thead><tr><th scope="col">比什麼</th><th scope="col" data-k="' + esc(a.key) + '">' + esc(a.name) + '</th><th scope="col" data-k="' + esc(b.key) + '">' + esc(b.name) +
-      '</th><th scope="col"><span class="vh">依據</span></th></tr></thead><tbody>' + O.compare.map(function (r) {
-        return '<tr><th scope="row">' + esc(r.item) + '</th><td data-k="' + esc(a.key) + '"><span class="who">' + esc(a.name) + "</span>" + esc(r[a.key]) + '</td><td data-k="' + esc(b.key) +
-          '"><span class="who">' + esc(b.name) + "</span>" + esc(r[b.key]) + '</td><td class="b">' + tag(r.basis) + "</td></tr>";
+    put($("status"), O.status);
+    renderWhatIs();
+    // 同一個前提的幾列排在一起：前提換了，那一列上面畫一條粗線（.grp）
+    $("cmp").innerHTML = '<thead><tr><th scope="col">比什麼</th><th scope="col" data-k="' + esc(a.key) + '">' + txt(a.name) + '</th><th scope="col" data-k="' + esc(b.key) + '">' + txt(b.name) +
+      '</th><th scope="col"><span class="vh">依據</span></th></tr></thead><tbody>' + cmpRows().map(function (x, i, all) {
+        var r = x.row, head = x.pre ? '<span class="pre">' + txt(x.pre) + "：</span>" + txt(x.what) : txt(x.what);
+        return "<tr" + (i && all[i - 1].pre !== x.pre ? ' class="grp"' : "") + '><th scope="row">' + head + '</th><td data-k="' + esc(a.key) + '"><span class="who">' + txt(a.name) + "</span>" + txt(r[a.key]) + '</td><td data-k="' + esc(b.key) +
+          '"><span class="who">' + txt(b.name) + "</span>" + txt(r[b.key]) + '</td><td class="b">' + tag(r.basis) + "</td></tr>";
       }).join("") + "</tbody>";
-    $("fbtitle").textContent = O.fallback.title;
-    $("fallback").innerHTML = O.fallback.items.map(function (s) { return "<li>" + esc(s) + "</li>"; }).join("");
-    $("unknowns").innerHTML = O.unknowns.concat([O.battery]).map(function (s) { return "<li>" + esc(s) + "</li>"; }).join("");
-    $("inner").textContent = O.internalNote;
+    put($("fbtitle"), O.fallback.title);
+    $("fallback").innerHTML = O.fallback.items.map(function (s) { return "<li>" + txt(s) + "</li>"; }).join("");
+    $("unknowns").innerHTML = O.unknowns.concat([O.battery]).map(function (s) { return "<li>" + txt(s) + "</li>"; }).join("");
+    put($("inner"), O.internalNote);
+    renderQuick();
+    renderNotes();
     renderTimes();
     $("partlist").innerHTML = [
       ["內頁 4 張", "一位學生畫一張。每張左上、右上各有一個洞，疊起來洞會對齊。"],
       ["按鍵", "整本書只有一顆，在右上角那排洞的正下方，所以翻到哪一頁都按得到。"],
       ["電路板", "存聲音、播聲音。由工廠裝好，學生不用接線。"],
       ["喇叭", "聲音從這裡出來。"],
-      ["電池", O.battery],
-      ["插線的孔", "在封底的側邊。要用線的時候，線插這裡。"],
-      ["底板", "厚紙板，中間挖空，把電路板、喇叭和電池收在裡面。"],
+      ["電池", O.battery + "圖上的虛線框只是先標一個位置，不是電池真的樣子和位置。"],
+      ["插線的孔（Type-C）", "在封底的側邊。要用線的時候，線插這裡。"],
+      ["底板", "厚紙板，中間挖空，把電路板和喇叭收在裡面。"],
       ["封面紙", "包住整本書，中間有壓線，好摺。"]
-    ].map(function (x, i) { return '<li><span class="num">' + (i + 1) + "</span><b>" + x[0] + "</b>：" + esc(x[1]) + "</li>"; }).join("");
+    ].map(function (x, i) { return '<li><span class="num">' + (i + 1) + "</span><b>" + x[0] + "</b>：" + txt(x[1]) + "</li>"; }).join("");
   }
 
   // ------------------------------------------------------------ 拆開來看
@@ -4992,7 +5295,7 @@ window.BOOK_OPTIONS = {
       '<rect x="962" y="212" width="38" height="66" rx="4" fill="#d9dce6"' + line + "/>" +
       '<circle cx="882" cy="112" r="40" fill="#f3f3f6"' + line + '/><circle cx="882" cy="112" r="25" fill="' + INK + '"/>' +
       '<circle cx="690" cy="476" r="108" fill="#3a3d52"' + line + '/><circle cx="690" cy="476" r="78" fill="none" stroke="#6f7390" stroke-width="2"' + ns + '/><circle cx="690" cy="476" r="34" fill="#6f7390"/>' +
-      '<rect x="822" y="352" width="100" height="282" rx="14" fill="#e8c14a"' + line + '/><rect x="822" y="352" width="100" height="60" rx="14" fill="#d9dce6"' + line + '/><path d="M858 382h28M872 368v28" stroke="' + INK + '" stroke-width="2.5"' + ns + "/></g>";
+      '<rect data-part="battery" x="822" y="352" width="100" height="282" rx="14" fill="#f3f3f6" fill-opacity=".5" stroke="#f3f3f6" stroke-width="2.5" stroke-dasharray="10 8"' + ns + "/></g>";
     // 4 張內頁：最上面是第 1 張，底下幾張往後排，露出各自的洞
     for (k = 3; k >= 0; k--) {
       s += '<g transform="' + mat(pageTop[k]) + '"><rect width="1000" height="700" fill="#fff"/><circle cx="118" cy="112" r="52" fill="#5b4a2a" fill-opacity=".62"/><circle cx="882" cy="112" r="52" fill="#5b4a2a" fill-opacity=".62"/>' +
@@ -5033,8 +5336,10 @@ window.BOOK_OPTIONS = {
     st.me = clamp(parseInt((String(st.book.group).match(/\d+/) || ["1"])[0], 10) || 1, 1, GROUPS);
     st.pad = st.book.spreads.map(function (sp) { return soundItem(sp.soundKey); });
     commitBook();
+    endTrip();
+    st.sending = null;
     st.page = 0; st.pressed = false; st.hint = ""; st.linked = false;
-    st.ph = 0; st.wrong = false; st.auto = false; st.last = {};
+    st.ph = 0; st.wrong = false; st.auto = false; st.paused = false; st.last = {};
     sheetPage = null;
     D.renderCover($("coversvg"), st.book);
     $("bookno").textContent = seed;
@@ -5049,8 +5354,10 @@ window.BOOK_OPTIONS = {
     try { n = parseInt(String(W.location.hash || "").replace(/^#/, ""), 10); } catch (e) { n = 0; }
     return n >= 1 && n <= 999999 ? n : 0;
   }
+  // 把編號寫進網址。用 history 來改：不會讓頁面跳動或重新載入，上一頁照樣回得到前一本書。
+  // 隔開的框架這類不能改網址的環境會失敗，那就不改，畫面上的編號照樣是對的
   function setHash(seed) {
-    try { W.location.hash = String(seed); } catch (e) { /* 有些內嵌的環境不能改網址，不影響使用 */ }
+    try { W.history.pushState(null, "", "#" + seed); } catch (e) { /* 不能改網址，不影響使用 */ }
   }
   function newBook() {
     var n;
@@ -5080,10 +5387,44 @@ window.BOOK_OPTIONS = {
     $("holeR").addEventListener("click", pressHole);
     $("holeR").addEventListener("pointerdown", function () { $("wellR").classList.add("is-down"); });
     ["pointerup", "pointerleave", "pointercancel"].forEach(function (t) { $("holeR").addEventListener(t, function () { $("wellR").classList.remove("is-down"); }); });
-    $("holeL").addEventListener("click", function () { st.hint = "左邊的洞沒有按鍵，只是看得到底下那一頁。"; renderPlay(); });
-    $("next").addEventListener("click", function () { goPage(st.page + 1); });
-    $("prev").addEventListener("click", function () { goPage(st.page - 1); });
+    $("holeL").addEventListener("click", function () { st.hint = LEFT_HINT; renderPlay(); });
+    // 頁首的「直接看比較」和重點比較下面的「看完整的比較」：捲到比較表，焦點放在標題上（鍵盤和報讀軟體從那裡接著讀）
+    function toCompare() { scrollToNode($("cmpsec"), "start"); focusQuiet($("cmph")); }
+    $("cmpjump").addEventListener("click", toCompare);
+    $("cmpfull").addEventListener("click", toCompare);
+    $("next").addEventListener("click", function () { turnBy(1); });
+    $("prev").addEventListener("click", function () { turnBy(-1); });
     $("toCover").addEventListener("click", function () { goPage(-1); });
+    // 書本身也能翻：點書頁的左右邊緣、在書上左右滑、點封面、按鍵盤的左右鍵
+    function tapTurn(d) { return function () { if (Date.now() - swipedAt > 400) turnBy(d); }; }
+    $("edgeL").addEventListener("click", tapTurn(-1));
+    $("edgeR").addEventListener("click", tapTurn(1));
+    $("cover").addEventListener("click", tapTurn(1));
+    var swipe = null, spreadEl = $("spread");
+    spreadEl.addEventListener("pointerdown", function (e) {
+      if (e.button || (e.target.closest && e.target.closest(".holebtn"))) { swipe = null; return; }
+      swipe = { x: e.clientX, y: e.clientY, id: e.pointerId };
+    });
+    doc.addEventListener("pointerup", function (e) {          // 放手的地方可能已經滑出書外面，所以聽整個頁面
+      var sw = swipe, dx, dy;
+      swipe = null;
+      if (!sw || sw.id !== e.pointerId) return;
+      dx = e.clientX - sw.x; dy = e.clientY - sw.y;
+      if (Math.abs(dx) < 36 || Math.abs(dx) < Math.abs(dy) * 1.5) return;
+      swipedAt = Date.now();
+      turnBy(dx < 0 ? 1 : -1);
+    });
+    doc.addEventListener("pointercancel", function () { swipe = null; });
+    doc.addEventListener("keydown", function (e) {
+      var t = e.target, tag = t && t.tagName, b;
+      if (e.defaultPrevented || e.altKey || e.ctrlKey || e.metaKey || e.shiftKey || (e.key !== "ArrowLeft" && e.key !== "ArrowRight")) return;
+      if (tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT" || (t && t.isContentEditable)) return;
+      if (t && t !== doc.body && t !== doc.documentElement && !(t.closest && t.closest(".bookcol"))) return;      // 焦點在別的地方（平板、示範）就不管
+      b = $("book").getBoundingClientRect();
+      if (b.bottom <= 0 || b.top >= (W.innerHeight || doc.documentElement.clientHeight)) return;                  // 書不在畫面裡也不管
+      e.preventDefault();
+      turnBy(e.key === "ArrowRight" ? 1 : -1);
+    });
     $("sleep").addEventListener("click", sleepBook);
     $("newbook").addEventListener("click", newBook);
 
@@ -5127,15 +5468,16 @@ window.BOOK_OPTIONS = {
     $("slist").addEventListener("pointerdown", function (e) { var g = e.target.closest(".grip"); if (g && e.button === 0) startDrag(e, g); });
     $("slist").addEventListener("pointermove", moveDrag);
     $("slist").addEventListener("pointerup", endDrag);
-    $("slist").addEventListener("pointercancel", endDrag);
+    $("slist").addEventListener("pointercancel", function (e) { endDrag(e, true); });
 
     // 示範
     $("flowacts").addEventListener("click", function (e) {
       var b = e.target.closest("button");
       if (!b) return;
       if (b.dataset.act === "book") {
-        try { $("book").scrollIntoView({ behavior: still() ? "auto" : "smooth", block: "center" }); } catch (err) { $("book").scrollIntoView(); }
-        $("holeR").focus({ preventScroll: true });
+        endTrip();
+        scrollToNode($("book"), "center");
+        focusQuiet(st.page < 0 ? $("next") : $("holeR"));
       } else act(b.dataset.act === "alt");
     });
     $("demo").addEventListener("click", toggleDemo);
@@ -5176,10 +5518,14 @@ window.BOOK_OPTIONS = {
     $("partsbtn").addEventListener("click", function () { toggleParts(); });
     $("partsjump").addEventListener("click", function () {
       toggleParts(true);
-      try { $("partsec").scrollIntoView({ behavior: still() ? "auto" : "smooth", block: "start" }); } catch (e) { $("partsec").scrollIntoView(); }
-      $("partsbtn").focus({ preventScroll: true });
+      scrollToNode($("partsec"), "start");
+      focusQuiet($("partsbtn"));
     });
 
+    // 被平板的「放進書裡」帶去看示範的途中，使用者自己捲了、按了：走完就不要再把他帶回書那裡
+    ["wheel", "touchmove", "pointerdown", "keydown"].forEach(function (t) {
+      W.addEventListener(t, function () { if (padTrip && padTrip.scrolled) padTrip.moved = true; }, { passive: true });
+    });
     // 第一次點畫面或按鍵盤時，請瀏覽器開啟聲音
     ["pointerdown", "keydown"].forEach(function (t) { root.addEventListener(t, function once() { root.removeEventListener(t, once); unlock(); }); });
     W.addEventListener("hashchange", function () { var n = seedFromHash(); if (n && n !== st.seed) loadBook(n); });
@@ -5190,6 +5536,13 @@ window.BOOK_OPTIONS = {
       if (isNarrow() !== narrow) { st.last = {}; renderPhase(); if (partsOpen) drawParts(); }
     }
     if (W.ResizeObserver) { ro = new W.ResizeObserver(resized); ro.observe($("book")); } else W.addEventListener("resize", resized);
+    W.addEventListener("resize", fitBook);
+    // 示意圖現在看得到多少，由瀏覽器回報。內嵌在跟內容一樣高的框架裡時，自己量會永遠以為看得到
+    if (W.IntersectionObserver) {
+      try {
+        new W.IntersectionObserver(function (es) { es.forEach(function (x) { sceneSeen = x.isIntersecting ? x.intersectionRatio : 0; }); }, { threshold: [0, 0.2, 0.4, 0.6, 0.8, 1] }).observe($("scene"));
+      } catch (e) { sceneSeen = null; }
+    }
 
     seed = seedFromHash() || 1 + Math.floor(Math.random() * 9999);
     loadBook(seed);
@@ -5197,6 +5550,7 @@ window.BOOK_OPTIONS = {
       try { W.history.replaceState(null, "", "#" + seed); } catch (e) { setHash(seed); }
     }
     checkMute();
+    fitBook();
     root.dataset.ready = "1";
   }
 
@@ -5209,7 +5563,9 @@ window.BOOK_OPTIONS = {
         seed: st.seed, page: st.page, title: st.book.title, group: st.book.group, me: st.me,
         pad: st.pad.map(function (x) { return { key: x.key, name: x.name }; }),
         inBook: st.inBook.map(function (x) { return { key: x.key, name: x.name }; }),
-        pos: st.pos, dirty: isDirty(), option: st.opt, phase: cur().id, step: cur().step, auto: st.auto, linked: st.linked,
+        pos: st.pos, dirty: isDirty(), option: st.opt, phase: cur().id, step: cur().step, auto: st.auto, paused: st.paused, linked: st.linked,
+        trip: padTrip ? { scrolled: padTrip.scrolled, moved: padTrip.moved } : null,
+        button: st.book.button || null, inside: st.book.inside || null,
         playing: p ? { src: p.src, key: p.key, name: p.name, index: p.i } : null,
         available: !!S.available
       };
