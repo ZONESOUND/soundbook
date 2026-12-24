@@ -508,6 +508,11 @@ footer{border:0;margin:13px 0 0;padding:0;font-size:14px}
  .controls #count{display:none}
  nav button{font-size:13px}nav small{font-size:10px}
 }
+@media(max-width:760px){
+ .bar{justify-content:flex-start;gap:8px 16px}
+ .bar .home{flex:1 0 calc(100% - 132px);order:-2}
+ .bar .sound{order:-1}
+}
 
     html,body{margin:0;background:#fcfdfb}
     .apb.apb-page{--desk:#e7efea;--desk-dark:#b1c9bb;--ink:#163835;--leaf:#14564b;--cream:#f6f9f6;background:#e7efea}
@@ -517,15 +522,18 @@ footer{border:0;margin:13px 0 0;padding:0;font-size:14px}
     .apb .foot{font-size:13px}
     </style></head>
 <body><div class="wrap"><div class="bar">
-  <a class="home" href="./#kit">
+  <a class="home" href="./">
     <svg viewBox="0 0 42 32" aria-hidden="true">
       <path d="M1 3Q11 0 20 5V31Q10 26 1 29Z" fill="#114f4a"/>
       <path d="M22 5Q31 0 41 3V29Q32 26 22 31Z" fill="#71b2a0"/>
       <circle cx="7" cy="9" r="3.4" fill="#fcfdfb"/><circle cx="35" cy="9" r="4" fill="#ffad45"/>
     </svg>有聲繪本教具包
   </a>
-  <a href="./#discussion">討論重點</a>
-  <a class="sound" href="./#board">看組裝 ↗</a>
+  <a href="./#hardware">零件拆解</a>
+  <a href="./#cost">估價</a>
+  <a href="./#vendors">發包廠商</a>
+  <a href="lesson.html#board">課堂組裝</a>
+  <a class="sound" href="./">回到零件圖 ↗</a>
 </div>
 </div>
 <div class="apb apb-page" id="apb">

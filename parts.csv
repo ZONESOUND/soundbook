@@ -1,0 +1,24 @@
+﻿成本試算用候選料號（非下單檔）,型號,每組數量,250 組 USD 單價,1000 組 USD 單價,查詢日庫存,備註,來源（2026-12-24）
+C2934560,ESP32-C3-WROOM-02-N4,1,2.1932,2.0962,7410,4 MB，總長 120 秒須驗證壓縮後音質與容量,https://www.lcsc.com/product-detail/C2934560.html
+C59461,CL10A226MQ8NRNC,2,0.0148,0.0116,4460,沿用舊板估算，需工程覆核,https://www.lcsc.com/product-detail/C59461.html
+C14663,CC0603KRX7R9BB104,4,0.0035,0.0029,418700,沿用舊板估算，需工程覆核,https://www.lcsc.com/product-detail/C14663.html
+C25804,0603WAF1002T5E,6,0.0013,0.0012,3531800,沿用舊板估算，需工程覆核,https://www.lcsc.com/product-detail/C25804.html
+C59782,CL10B105KO8NNNC,3,0.0045,0.0039,346140,沿用舊板估算，需工程覆核,https://www.lcsc.com/product-detail/C59782.html
+C21190,0603WAF1001T5E,5,0.0012,0.001,5725100,沿用舊板估算，需工程覆核,https://www.lcsc.com/product-detail/C21190.html
+C25803,0603WAF1003T5E,6,0.0016,0.0014,7832600,沿用舊板估算，需工程覆核,https://www.lcsc.com/product-detail/C25803.html
+C910588,NS4168,1,0.4451,0.3597,8748,沿用舊板估算，需工程覆核,https://www.lcsc.com/product-detail/C910588.html
+C841192,RT9080-33GJ5,2,0.0772,0.0772,4390,沿用舊板估算，需工程覆核,https://www.lcsc.com/product-detail/C841192.html
+C19702,CL10A106KP8NNNC,5,0.0095,0.0088,0,需替代料，核對有效電容與庫存,https://www.lcsc.com/product-detail/C19702.html
+C15127,AO3401A,3,0.0469,0.0445,1100640,沿用舊板估算，需工程覆核,https://www.lcsc.com/product-detail/C15127.html
+C95872,M7,1,0.0102,0.0084,4382700,沿用舊板估算，需工程覆核,https://www.lcsc.com/product-detail/C95872.html
+C23186,0603WAF5101T5E,3,0.0015,0.0011,6791100,沿用舊板估算，需工程覆核,https://www.lcsc.com/product-detail/C23186.html
+C22935,0603WAF1004T5E,2,0.0016,0.0012,1793900,沿用舊板估算，需工程覆核,https://www.lcsc.com/product-detail/C22935.html
+C165948,TYPE-C-31-M-12,1,0.1296,0.1051,169205,沿用舊板估算，需工程覆核,https://www.lcsc.com/product-detail/C165948.html
+C2827654,USBLC6-2SC6,1,0.0359,0.0312,197090,沿用舊板估算，需工程覆核,https://www.lcsc.com/product-detail/C2827654.html
+C23162,0603WAF4701T5E,1,0.0016,0.0013,9560800,沿用舊板估算，需工程覆核,https://www.lcsc.com/product-detail/C23162.html
+C2286,KT-0603R,1,0.0077,0.0059,6589400,沿用舊板估算，需工程覆核,https://www.lcsc.com/product-detail/C2286.html
+C8545,2N7002,1,0.0154,0.0117,3898350,沿用舊板估算，需工程覆核,https://www.lcsc.com/product-detail/C8545.html
+C2888968,TSC003B0810A,3,0.0158,0.0133,9300,單一圓鈕下 3 顆，按力與行程待樣品確認,https://www.lcsc.com/product-detail/C2888968.html
+C7430469,ZX-MX1.25-3PWT,1,0.0294,0.0265,43840,須與電池廠核對線序、插頭與額定電流,https://www.lcsc.com/product-detail/C7430469.html
+C16581,TP4056-42-ESOP8,1,0.127,0.11,112235,僅為計價參考，電流、電芯測溫與保護電路待設計,https://www.lcsc.com/product-detail/C16581.html
+C530556,GSPK3020035PN-8R1.0W-L100,1,0.3671,0.3147,289,另行採購，工廠焊線，需確認交期或替代料,https://www.lcsc.com/product-detail/C530556.html
