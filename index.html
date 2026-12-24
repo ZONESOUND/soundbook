@@ -3,7 +3,7 @@
 <head><meta name="robots" content="noindex,nofollow,noarchive">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>電路板、電池與發包估價｜有聲繪本教具包</title>
+<title>模組比較、電池與發包估價｜有聲繪本教具包</title>
 <style>:root{--primary:#114f4a;--secondary:#eff5f2;--background:#fcfdfb;--foreground:#142f30;--muted-foreground:#4d6865;--border:#cfded8;--radius:8px}
 body{margin:0;color:#142f30;background:#fcfdfb;font-family:"PingFang TC","Noto Sans TC",system-ui,sans-serif;-webkit-text-size-adjust:100%}
 button{font-family:inherit}
@@ -153,6 +153,68 @@ output{display:block;background:var(--pad);padding:12px;border-left:4px solid #e
  .bar .home{order:-2;flex-basis:calc(100% - 127px)}
  .bar .sound{order:-1}
 }
+#compare{scroll-margin:80px}
+#compare header{margin:15px 0 12px}
+#compare h1{font-size:27px}
+#compare header span{font-weight:600;color:var(--green);font-size:15px}
+.options{display:grid;grid-template-columns:222px 1fr;align-items:center;gap:26px}
+.oldpic{display:block;position:relative;border-radius:9px;overflow:hidden}
+.oldpic img{width:100%;height:auto;display:block}
+.oldpic span{position:absolute;inset:auto 0 0;padding:6px 9px;background:#0a302ee6;color:white;font-size:14px;text-align:center}
+.choices p{font-size:15px;margin-bottom:7px}
+.choices strong{background:linear-gradient(transparent 64%,#ffdf9d 64%)}
+.choices table{text-align:left;font-size:14px}
+.choices th,.choices td{padding:5px 12px}
+.choices th,.choices td:first-of-type{font-weight:650;white-space:nowrap;width:19%}
+.choices td:first-of-type{color:var(--green);font-variant-numeric:tabular-nums}
+.choices tr:first-child{background:var(--pad)}
+.sources{display:flex;align-items:center;gap:20px;margin-top:7px;font-size:14px}
+.sources a{font-weight:600}
+.sources a:after{content:" ＋";display:inline-block}
+.sources a[aria-expanded=true]:after{content:" −"}
+.sources span{margin-left:auto;font-size:13px;color:#49665e}
+.evidence{padding:0 16px 4px;background:var(--pad);border:0;border-radius:7px;scroll-margin:15px}
+@media(scripting:enabled){.evidence:not([open]){display:none}}
+.evidence summary{padding-top:12px}
+#hardware{padding-top:18px;border-top:1px solid var(--border);margin-top:18px;scroll-margin:6px}
+@media(max-width:960px){
+ .options{grid-template-columns:186px 1fr;gap:18px}
+ .oldpic span{font-size:12px}
+ .choices td,.choices th{padding:5px 7px}
+ .sources{gap:10px;flex-wrap:wrap}
+}
+@media(max-width:800px){
+ .options{grid-template-columns:145px 1fr;gap:12px}
+ .oldpic span{font-size:11px;padding:4px 2px}
+ .choices th,.choices td{font-size:13px}
+ .sources span{margin:0}
+ #hardware span{font-size:11px}
+}
+@media(max-width:670px){
+ .options{grid-template-columns:106px 1fr;gap:8px 12px}
+ .choices{display:contents}
+ .oldpic span{position:static;display:block;line-height:1.25;padding:4px 2px}
+ .oldpic img{height:auto}
+ .choices p{font-size:14px;margin:0}
+ .choices table,.sources{grid-column:1/-1}
+ .choices th,.choices td{padding:5px;line-height:1.45}
+ #compare header{margin:13px 0 9px;gap:7px}
+ #compare h1{font-size:20px}
+ #compare header span{font-size:12px;text-align:right;max-width:140px}
+ .sources{margin:0;justify-content:space-between;gap:5px 12px;font-size:13px}
+ .sources span{font-size:12px}
+ #hardware{margin:12px 0 10px;padding-top:12px}
+ #hardware h2{font-size:18px}
+ #hardware span{max-width:75px;text-align:right;line-height:1.35}
+ .evidence{padding-inline:12px}
+ .evidence p{font-size:14px}
+}
+@media(max-width:374px){
+ .choices th,.choices td{padding:4px 3px;font-size:12px}
+ .choices p{font-size:13px}
+ #hardware span{display:none}
+ #compare h1,#hardware h2{font-size:16px}
+}
 </style>
 <script>
 const lessonKeys='kit art cover demo board fold align attach test finish assembly bk-kit bk-make bk-lesson bk-s-asm'.split(' ')
@@ -175,15 +237,50 @@ addEventListener('hashchange',route)
       <circle cx="7" cy="9" r="3.4" fill="#fcfdfb"/><circle cx="35" cy="9" r="4" fill="#ffad45"/>
     </svg>有聲繪本教具包
   </a>
+  <a href="./#compare">模組比較</a>
   <a href="./#hardware">零件拆解</a>
   <a href="./#cost">估價</a>
   <a href="./#vendors">發包廠商</a>
   <a class="sound" href="rfq.html">詢價規格單 ↗</a></div>
 <main>
-<header id="hardware">
- <h1>發聲底板拆解</h1>
- <span>設計討論稿　2026.12.24</span>
-</header>
+<div id="compare">
+ <header><h1>發聲模組比較</h1><span>1,000 組 · 每組預算 100–200 TWD</span></header>
+ <div class="options">
+  <a class="oldpic" href="usb-module.jpg" data-name="舊教具的電路板與電池">
+    <img width="1500" height="1100" src="usb-module.jpg" alt="2024 年課堂用的綠色電路板，兩顆銀色鈕扣電池直接裝在板上，喇叭在右上方">
+    <span>兩顆鈕扣電池 ⤢</span>
+  </a>
+  <div class="choices">
+   <p><strong>建議先打樣 USB 版。</strong>按每組 200 TWD 計，扣掉模組和裝配，還剩 43–58 TWD。</p>
+   <table aria-label="三種方案的費用範圍與錄音更新方式">
+    <tbody>
+     <tr><th>舊款 USB</th><td>估 142–157</td><td>電腦換 MP3。金額含預估裝配費。</td></tr>
+     <tr><th>現成 Wi-Fi</th><td>約 1,258</td><td><a href="https://www.sparkfun.com/wvr-audio-development-board.html">WVR</a> 單板零售價。可用網頁上傳錄音。</td></tr>
+     <tr><th><a href="#hardware">自製 Wi-Fi</a></th><td>估 236–309</td><td>規劃用 iPad 排序、上傳。電子零件含裝配。</td></tr>
+    </tbody>
+   </table>
+   <div class="sources"><a href="#usb">舊板與單價算法</a><a href="#wifi">現成 Wi-Fi 選項</a><span>單位 TWD · 未含紙材等費用，整組待報價</span></div>
+  </div>
+ </div>
+ <details id="usb" class="evidence">
+  <summary>舊教具的供電、換檔與成本</summary>
+  <p>2024 年 10 月 15 日的課堂照片中，兩顆鈕扣電池就裝在板上。外觀相近的 <a href="https://www.icstation.com/mobile/voice-record-module-programmable-voice-playback-module-button-control-update-music-with-charging-circuit-p-15925.html">ICStation 8 MB 模組</a>標示可用 USB 換檔、充電，使用 LIR2032。舊批次的確切型號與電池規格仍待核對。</p>
+  <p><b>舊款估 142–157 TWD。</b> 依兩年帳上總額及預算組數推算，模組約 117 TWD，實購數量待確認。按每片 5–8 分鐘、時薪 300 TWD 另估裝配 25–40 TWD，1,000 組合計 142,000–157,000 TWD，未計打樣、電池防護、測試、紙材、包裝及運稅。</p>
+  <p><b>另一款估 121–136 TWD。</b> <a href="https://www.alibaba.com/product-introduction/Factory-directly-Press-button-Control-Activated_1600162625148.html">JR1650 按鍵模組</a>千組牌價每片 2.90 USD，約 96 TWD，加上相同裝配費試算。是否同款、是否含電池與喇叭均待供應商確認。</p>
+  <p>先用電腦將各組 MP3 寫入樣品，拔線後測播放順序、換檔時間與續航。依<a href="https://www.cpsc.gov/Safety-Education/Safety-Education-Centers/Button-Cell-Coin-Battery-Information-Center">鈕扣電池安全指引</a>，要求工廠加裝須用工具才能開啟的電池蓋，封合後再測跌落。</p>
+ </details>
+ <details id="wifi" class="evidence">
+  <summary>現成 Wi-Fi 模組能做什麼</summary>
+  <p><b><a href="https://www.sparkfun.com/wvr-audio-development-board.html">WVR 開發板</a> · 約 1,258 TWD</b>　SparkFun 特價 38 USD。內建 8 GB 儲存空間，可經 Wi-Fi 網頁上傳音檔、設定按鍵觸發播放。電池、充電、喇叭與裝配另估。</p>
+  <p><b><a href="https://en.hoerbert.com/buy/hoerbert-electronics-kit-v3-with-bluetooth-wifi-and-microphone/">hörbert V3 電子套件</a> · 約 5,619 TWD</b>　原廠含稅價 159 EUR。依<a href="https://en.hoerbert.com/instructions/browser-set-mode-of-hoerbert-for-all-settings-and-editing-playlists/">操作說明</a>，可透過 Wi-Fi 用瀏覽器把音檔存到記憶卡並編輯播放清單。</p>
+  <p><b>可洽詢客製整合</b>　<a href="https://www.wtchip.com/m/view.php?aid=302">唯創知音 WT2605</a> 是音訊晶片，原廠範例另接 Wi-Fi 模組和伺服器。需另問能否由 iPad 直接傳檔，並請廠商報整片交貨價。</p>
+  <p>上面兩款零售價都超過 200 TWD。千組價格、iPad 錄音相容性、按一下播下一段和裝入原紙件的尺寸都待確認。<a href="https://open.er-api.com/v6/latest/USD">匯率</a>暫按 1 USD 換 33.10 TWD、1 EUR 換 35.34 TWD。</p>
+ </details>
+</div>
+<div class="heading" id="hardware">
+ <h2>自製 Wi-Fi 版 · 發聲底板拆解</h2>
+ <span>2026.12.24</span>
+</div>
 <div class="showcase">
  <div>
   <div class="stage">
@@ -220,7 +317,7 @@ addEventListener('hashchange',route)
 </div>
 <p class="warning"><b>還要重新畫板。</b> 現有 42 × 34 mm 單面裝件檔不適用。圖中是新版雙面配置，走線、電池型號和實機測試都待完成。</p>
 <section id="cost">
- <div class="heading"><h2>電子部分估價</h2><span>TWD · 詢價前試算</span></div>
+ <div class="heading"><h2>自製 Wi-Fi 版估價</h2><span>TWD · 詢價前試算</span></div>
  <div class="cols">
   <div class="money">
    <table>
@@ -273,21 +370,21 @@ addEventListener('hashchange',route)
 </section>
 <section id="vendors">
  <div class="heading"><h2>發包與比價</h2><a class="cta" href="rfq.html">開啟詢價規格單 ↗</a></div>
- <p>優先請科音報整片交貨價，同步請杰炘報改板費，搭配 JLCPCB 的製板價比對。下列廠商尚未詢價，承接範圍與交期待確認。</p>
+ <p>先問科音能否採購現成 USB 模組，連同電池防護、裝配與測試整片交貨。Wi-Fi 版另報現成模組整合及改板費。各家承接範圍與交期都待詢價。</p>
  <div class="vendors">
-   <div><h3><a href="https://www.soundland.com.tw/edcontent_d.php?id=472&amp;lang=tw&amp;tb=4">科音國際 ↗</a></h3><b>整片交貨優先</b><p>有錄音設備代工、燒錄及整機測試經驗。請報改板、代購電池、焊喇叭、裝入現有底板與逐片測試。</p></div>
+   <div><h3><a href="https://www.soundland.com.tw/edcontent_d.php?id=472&amp;lang=tw&amp;tb=4">科音國際 ↗</a></h3><b>整片交貨優先</b><p>有錄音設備代工、燒錄及整機測試經驗。請報 5 片樣品與 1,000 片同規格成品價，列出電池、喇叭、按鍵及封裝費。</p></div>
    <div><h3><a href="https://www.topthink.com.tw/zh-TW/產品資訊/服務">杰炘電子 ↗</a></h3><b>電路與韌體設計</b><p>可分項委託設計及板件生產。請分報改板、充電保護、韌體整合與交付可編輯原始檔的費用。</p></div>
    <div><h3><a href="https://jlcpcb.com/help/article/pcb-assembly-price">JLCPCB ↗</a></h3><b>製板、雙面焊件</b><p>待新版製造檔、料表和貼片座標齊備再比價。<a href="https://jlcpcb.com/help/article/consignment-part-terms-conditions">不收客供電池</a>，<a href="https://jlcpcb.com/blog/turnkey-pcb-assembly">整機組裝</a>另找協力廠。</p></div>
    <div><h3><a href="https://www.chariot.com.tw/cpage_cg999.php">承彥科技 ↗</a></h3><b>客製電池與線組</b><p>請報含保護板、溫度感測線與插頭的成品尺寸，核對 3.5 mm 厚度上限和瞬間供電能力。</p></div>
  </div>
 </section>
 <div class="more">
- <div><h3>已估工期約 15–22 週，交期待確認</h3>
+ <div><h3>自製 Wi-Fi 版暫估 15–22 週</h3>
   <ol><li>改板與打樣約 12–18 週，含零件確認及實機測試。</li>
   <li>50 組試產驗收後，底板裝配再抓 2–3 週，另留 1 週驗收。</li></ol>
   <p class="small">上述工期尚未計入試產排程、量產備料、檢驗與運送的等待時間。交貨日待廠商排程確認。</p>
  </div>
- <div><h3>量產前要通過的三項測試</h3>
+ <div><h3>自製 Wi-Fi 版量產前確認事項</h3>
   <ul><li>電池含保護板放得下，封合後測溫升、受壓及跌落。</li>
   <li>實測 4 段各 30 秒的上傳、排序與離線播放。現有格式約只能存 55 秒。</li>
   <li>確認喇叭與電容替代料。候選喇叭庫存 289 顆，10 µF 電容 C19702 查詢時缺貨。</li></ul>
@@ -347,14 +444,15 @@ $('#specs').onclick=e=>{
 }
 const dialog=$('#large')
 const notes=['這是前一版整本分層圖，用來看零件上下關係。現在的教具包另加遮面紙與背膠墊片，學生只拿到封好的底板。','新板以 38 × 75 mm 為設計外框。圖中僅示意主要零件位置，電路圖和走線仍需重做。','這張原圖的 11.2 mm 為前一版整本厚度。分組教具包加上背膠墊片與遮面紙等，四張內頁模型約 12.5 mm。兩者都還沒打樣。']
-all('.figures a').forEach((a,i)=>a.onclick=e=>{
+const oldModuleNote='2024 年 10 月 15 日課堂照片。兩顆銀色鈕扣電池裝在電路板上，右上方是 8 Ω、0.5 W 喇叭。電池型號仍待確認。'
+all('.figures a, .oldpic').forEach(a=>a.onclick=e=>{
  if(!dialog.showModal||e.ctrlKey||e.metaKey)return
  e.preventDefault()
  $('#large strong').textContent=a.dataset.name
  $('#large a').href=a.href
  $('#large img').src=a.href
  $('#large img').alt=a.dataset.name
- $('#large p').textContent=notes[i]
+ $('#large p').textContent=a.classList.contains('oldpic') ? oldModuleNote : notes[all('.figures a').indexOf(a)]
  dialog.showModal()
 })
 $('#large button').onclick=()=>dialog.close()
@@ -387,6 +485,37 @@ form.addEventListener('input',sumCost)
 form.addEventListener('submit',e=>e.preventDefault())
 form.addEventListener('reset',()=>requestAnimationFrame(sumCost))
 sumCost()
+
+// Keep the comparison compact, with shareable links to the two source notes.
+const sourceLinks=all('.sources a')
+function showSource(){
+ for(const link of sourceLinks){
+  const block=$(link.hash)
+  link.setAttribute('aria-controls',block.id)
+  block.open=location.hash===link.hash
+  link.setAttribute('aria-expanded',String(block.open))
+ }
+ if(sourceLinks.some(a=>a.hash===location.hash)) $(location.hash).scrollIntoView()
+}
+for(const link of sourceLinks){
+ const block=$(link.hash)
+ link.addEventListener('click',event=>{
+  if(block.open&&!event.ctrlKey&&!event.metaKey){
+   event.preventDefault()
+   block.open=false
+  }
+ })
+ block.addEventListener('toggle',()=>{
+  link.setAttribute('aria-expanded',String(block.open))
+  if(!block.open&&location.hash===link.hash){
+   history.replaceState(null,'','#compare')
+   link.focus({preventScroll:true})
+   $('#compare').scrollIntoView()
+  }
+ })
+}
+window.addEventListener('hashchange',showSource)
+showSource()
 </script>
 <script>/* The MIT License
 
