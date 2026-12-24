@@ -215,6 +215,21 @@ output{display:block;background:var(--pad);padding:12px;border-left:4px solid #e
  #hardware span{display:none}
  #compare h1,#hardware h2{font-size:16px}
 }
+#compare .offers{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px;margin:13px 0}
+.offers>div{display:flex;flex-direction:column;border-top:1px solid #a1bfb3;padding-top:13px}
+.offers h3{margin-bottom:4px}
+.offers p{margin:5px 0}
+.refs{margin-top:auto;display:flex;gap:4px 16px;flex-wrap:wrap;padding:6px 0;font-size:14px}
+.takeaway{border-left:4px solid #df9c25;background:#fffaf0;padding:10px 14px}
+#wifi .currency{font-size:13px;color:#49665e}
+#wifi .bench{margin:8px 0 3px}
+#wifi .bench summary{font-size:14px;padding:8px 0}
+@media(max-width:760px){
+ #compare .offers{grid-template-columns:1fr;gap:12px}
+ .refs{font-size:13px;gap:5px 10px}
+ .offers h3{font-size:17px}
+ #wifi .takeaway{padding:9px 10px}
+}
 </style>
 <script>
 const lessonKeys='kit art cover demo board fold align attach test finish assembly bk-kit bk-make bk-lesson bk-s-asm'.split(' ')
@@ -255,11 +270,11 @@ addEventListener('hashchange',route)
    <table aria-label="三種方案的費用範圍與錄音更新方式">
     <tbody>
      <tr><th>舊款 USB</th><td>估 142–157</td><td>電腦換 MP3。金額含預估裝配費。</td></tr>
-     <tr><th>現成 Wi-Fi</th><td>約 1,258</td><td><a href="https://www.sparkfun.com/wvr-audio-development-board.html">WVR</a> 單板零售價。可用網頁上傳錄音。</td></tr>
+     <tr><th><a href="#wifi">中國 Wi-Fi</a></th><td>約 247–262</td><td>斑梨套件加裝配。iPad 換檔待驗證。</td></tr>
      <tr><th><a href="#hardware">自製 Wi-Fi</a></th><td>估 236–309</td><td>規劃用 iPad 排序、上傳。電子零件含裝配。</td></tr>
     </tbody>
    </table>
-   <div class="sources"><a href="#usb">舊板與單價算法</a><a href="#wifi">現成 Wi-Fi 選項</a><span>單位 TWD · 未含紙材等費用，整組待報價</span></div>
+   <div class="sources"><a href="#usb">舊板與單價算法</a><a href="#wifi">中國 Wi-Fi 板與實照</a><span>單位 TWD · 未含紙材等費用，整組待報價</span></div>
   </div>
  </div>
  <details id="usb" class="evidence">
@@ -270,11 +285,32 @@ addEventListener('hashchange',route)
   <p>先用電腦將各組 MP3 寫入樣品，拔線後測播放順序、換檔時間與續航。依<a href="https://www.cpsc.gov/Safety-Education/Safety-Education-Centers/Button-Cell-Coin-Battery-Information-Center">鈕扣電池安全指引</a>，要求工廠加裝須用工具才能開啟的電池蓋，封合後再測跌落。</p>
  </details>
  <details id="wifi" class="evidence">
-  <summary>現成 Wi-Fi 模組能做什麼</summary>
-  <p><b><a href="https://www.sparkfun.com/wvr-audio-development-board.html">WVR 開發板</a> · 約 1,258 TWD</b>　SparkFun 特價 38 USD。內建 8 GB 儲存空間，可經 Wi-Fi 網頁上傳音檔、設定按鍵觸發播放。電池、充電、喇叭與裝配另估。</p>
-  <p><b><a href="https://en.hoerbert.com/buy/hoerbert-electronics-kit-v3-with-bluetooth-wifi-and-microphone/">hörbert V3 電子套件</a> · 約 5,619 TWD</b>　原廠含稅價 159 EUR。依<a href="https://en.hoerbert.com/instructions/browser-set-mode-of-hoerbert-for-all-settings-and-editing-playlists/">操作說明</a>，可透過 Wi-Fi 用瀏覽器把音檔存到記憶卡並編輯播放清單。</p>
-  <p><b>可洽詢客製整合</b>　<a href="https://www.wtchip.com/m/view.php?aid=302">唯創知音 WT2605</a> 是音訊晶片，原廠範例另接 Wi-Fi 模組和伺服器。需另問能否由 iPad 直接傳檔，並請廠商報整片交貨價。</p>
-  <p>上面兩款零售價都超過 200 TWD。千組價格、iPad 錄音相容性、按一下播下一段和裝入原紙件的尺寸都待確認。<a href="https://open.er-api.com/v6/latest/USD">匯率</a>暫按 1 USD 換 33.10 TWD、1 EUR 換 35.34 TWD。</p>
+  <summary>中國 Wi-Fi 語音板比較 · 2026.12.24</summary>
+  <p><strong>優先向深圳斑梨電子詢價。</strong>這兩款板原本用來做語音對話。原廠文件都未確認可直接用 iPad 網頁換錄音，須另估韌體修改與測試費。</p>
+  <div class="offers">
+   <div>
+    <h3>斑梨 Toy-AI-Core C3 Mini</h3>
+    <p><a href="https://spotpear.cn/index.php/shop/ESP32-mini-C3-AI-Toy-AI-Core-DeepSeek-XiaoZhi-DouBao-1.54-1.28-0.71-inch-LCD/Toy-AI-Core-ESP32-C3-MINI.html">核心板</a> 人民幣 33 元，約 <b>163 TWD</b>，不含喇叭、電池和麥克風。板上有 16 MB 儲存空間、喇叭和電池接座。板寬約 30 mm，含 USB-C 長約 32.5 mm，厚度待確認。</p>
+    <p><a href="https://spotpear.cn/index.php/shop/ESP32-mini-C3-AI-Toy-AI-Core-DeepSeek-XiaoZhi-DouBao-1.54-1.28-0.71-inch-LCD/Toy-AI-Core-ESP32-C3-MINI-SPK-BAT.html">SPK-BAT 套件</a> 人民幣 45 元，約 <b>222 TWD</b>，含喇叭、電池和麥克風。可請廠商改報免麥克風、加外接播放鍵的版本，附上電池與喇叭的厚度。</p>
+    <div class="refs"><a href="https://cdn-static.spotpear.cn/uploads/picture/product/esp32/Toy-AI-Core-C3-MINI/WEB-Toy-AI-Core-ESP32-C3-MINI-SPK-BAT.jpg">套件實照 ↗</a><a href="https://cdn-static.spotpear.cn/uploads/picture/product/esp32/Toy-AI-Core-C3-MINI/ESP32-C3-Toy-AI-Core-C3-MINI-details-03-4.jpg">尺寸圖 ↗</a><a href="https://spotpear.cn/index.php/wiki/ESP32-mini-C3-AI-Toy-AI-Core-DeepSeek-XiaoZhi-DouBao-1.54-1.28-0.71-inch-LCD.html">原廠操作說明 ↗</a></div>
+   </div>
+   <div>
+    <h3>啟明 ZXAIEC43</h3>
+    <p><a href="https://www.10100.com/article/37157959">2025 年雙 11 促銷</a>曾售人民幣 29.9 元，約 <b>147 TWD</b>。現價、千組價格及電池與充電配件待確認。</p>
+    <p>主板 35 × 40 mm，支援 USB-C 供電和外接按鍵。規格書的喇叭厚 9.9 mm，超過教具的 3.5 mm 目標。若採用，須另選薄喇叭並測試音量。</p>
+    <div class="refs"><a href="https://img03.71360.com/w3/4e1e0o/20250225/f5b03d5cb5d7aa733d03b91a5afe195c.pdf#page=5">供電與按鍵規格 ↗</a><a href="https://img03.71360.com/w3/4e1e0o/20250225/f5b03d5cb5d7aa733d03b91a5afe195c.pdf#page=11">主板尺寸 ↗</a><a href="https://img03.71360.com/w3/4e1e0o/20250225/f5b03d5cb5d7aa733d03b91a5afe195c.pdf#page=13">喇叭尺寸 ↗</a></div>
+   </div>
+  </div>
+  <p class="takeaway"><b>千組預算</b>　斑梨套件按零售價每組約 222 TWD，加裝配 25–40 TWD，合計每組約 <b>247–262 TWD</b>，1,000 組約 24.7–26.2 萬 TWD。尚未計入改程式、外接按鍵、打樣、測試、紙材、包裝及運稅。</p>
+  <p><b>詢價條件</b>　若裝配抓 40 TWD，200 TWD 扣掉裝配後剩 160 TWD，還得支付紙材等費用。先請<a href="https://spotpear.cn/index.php/index/contact/index.html">斑梨業務</a>分報 5 組樣品和 1,000 組。用 iPad 直接傳 4 段各 30 秒的錄音、調整順序，拔線斷網再開機後按一下播下一段。<a href="rfq.html">開啟詢價單 ↗</a></p>
+  <p class="currency">金額依<a href="https://open.er-api.com/v6/latest/USD">查價日匯率</a>換算，人民幣 1 元約 4.93 TWD。以上為商品頁標價或歷史促銷，千組採購價待詢。</p>
+  <details class="bench">
+   <summary>其他參考板與套件 · Xmini-C3、WT2605、WVR、hörbert</summary>
+   <p><b><a href="https://spotpear.cn/shop/ESP32-Xmini-C3-AI-DeepSeek-XiaoZhi-XiaGe-Qwen-DouBao/Xmini-C3-CN.html">斑梨 Xmini-C3-CN</a> · 約 286 TWD</b>　另一款 36 × 36 mm 的語音板。人民幣 58 元，具充電電路和喇叭放大器，未附電池與喇叭。iPad 換檔功能待確認。</p>
+   <p><a href="https://www.wtchip.com/m/view.php?aid=302">唯創知音 WT2605</a> 是音訊晶片，原廠範例另接 Wi-Fi 模組和伺服器。需另問能否由 iPad 直接傳檔，並請廠商報整片交貨價。</p>
+   <p><b><a href="https://www.sparkfun.com/wvr-audio-development-board.html">WVR 開發板</a> · 約 1,258 TWD</b>　SparkFun 特價 38 USD。支援多軌播放、Wi-Fi 網頁上傳音檔和按鍵觸發。電池、充電、喇叭與裝配另估。</p>
+   <p><b><a href="https://en.hoerbert.com/buy/hoerbert-electronics-kit-v3-with-bluetooth-wifi-and-microphone/">hörbert V3 電子套件</a> · 約 5,619 TWD</b>　原廠含稅價 159 EUR。依<a href="https://en.hoerbert.com/instructions/browser-set-mode-of-hoerbert-for-all-settings-and-editing-playlists/">操作說明</a>，可透過 Wi-Fi 用瀏覽器把音檔存到記憶卡並編輯播放清單。</p>
+  </details>
  </details>
 </div>
 <div class="heading" id="hardware">
@@ -370,7 +406,7 @@ addEventListener('hashchange',route)
 </section>
 <section id="vendors">
  <div class="heading"><h2>發包與比價</h2><a class="cta" href="rfq.html">開啟詢價規格單 ↗</a></div>
- <p>先問科音能否採購現成 USB 模組，連同電池防護、裝配與測試整片交貨。Wi-Fi 版另報現成模組整合及改板費。各家承接範圍與交期都待詢價。</p>
+ <p>先問科音能否採購現成 USB 模組，連同電池防護、裝配與測試整片交貨。Wi-Fi 版先向<a href="https://spotpear.cn/index.php/index/contact/index.html">深圳斑梨電子</a>詢問千組套件價與韌體修改費，再和改板費比較。各家承接範圍與交期都待詢價。</p>
  <div class="vendors">
    <div><h3><a href="https://www.soundland.com.tw/edcontent_d.php?id=472&amp;lang=tw&amp;tb=4">科音國際 ↗</a></h3><b>整片交貨優先</b><p>有錄音設備代工、燒錄及整機測試經驗。請報 5 片樣品與 1,000 片同規格成品價，列出電池、喇叭、按鍵及封裝費。</p></div>
    <div><h3><a href="https://www.topthink.com.tw/zh-TW/產品資訊/服務">杰炘電子 ↗</a></h3><b>電路與韌體設計</b><p>可分項委託設計及板件生產。請分報改板、充電保護、韌體整合與交付可編輯原始檔的費用。</p></div>
